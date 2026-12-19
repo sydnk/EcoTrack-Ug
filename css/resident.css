@@ -1,0 +1,201 @@
+/* resident.css — Dedicated Stylesheet for EcoTrack UG Resident Portal */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navigation Bar */
+.navbar {
+    background-color: #15803d;
+    color: #ffffff;
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.nav-brand {
+    font-size: 1.15rem;
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 18px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.nav-links a:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Main Grid Layout */
+.container {
+    max-width: 1180px;
+    margin: 28px auto;
+    padding: 0 20px;
+}
+
+.resident-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+/* Cards */
+.card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e2e8f0;
+}
+
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 6px;
+    color: #0f172a;
+    font-size: 1.3rem;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 0.92rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* Form Elements */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    color: #1e293b;
+    font-size: 0.95rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: #ffffff;
+    color: #0f172a;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+}
+
+.btn-primary {
+    width: 100%;
+    background-color: #16a34a;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.btn-primary:hover {
+    background-color: #15803d;
+}
+
+/* On-Device AI Classification Preview Box */
+.ai-preview-box {
+    border: 2px dashed #cbd5e1;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 14px 0;
+    background-color: #f8fafc;
+    display: none;
+}
+
+.ai-preview-box img {
+    max-width: 100%;
+    max-height: 220px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.ai-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.badge-safe { background-color: #16a34a; }
+.badge-warn { background-color: #d97706; }
+.badge-danger { background-color: #dc2626; }
+
+#aiConfidenceText {
+    font-size: 0.85rem;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.guidance-card {
+    background-color: #ffffff;
+    border-left: 4px solid #16a34a;
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: #1e293b;
+}
+
+.guidance-danger {
+    border-left-color: #dc2626;
+    background-color: #fef2f2;
+    color: #991b1b;
+}
+
+/* Report Missed Collection Button */
+.btn-missed {
+    background-color: #dc2626;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.btn-missed:hover {
+    background-color: #b91c1c;
+}
+
+@media (max-width: 768px) {
+    .resident-grid {
+        grid-template-columns: 1fr;
+    }
+}

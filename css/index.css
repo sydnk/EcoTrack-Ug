@@ -87,6 +87,19 @@
 }
 @media (max-width: 420px) {
   .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; }
   .float-chip.one { right: 0; }
   .float-chip.two { left: 0; }
+  .float-chip { max-width: calc(100% - 12px); font-size: .72rem; }
+  .custody { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-chip,
+  .loop-step,
+  .channel-card,
+  .ai-row {
+    animation: none;
+    transition: none;
+  }
 }

@@ -11,6 +11,9 @@
 .dash-head h1 { font-size: 1.6rem; margin: 0; }
 .dash-head .sub { color: var(--muted); font-size: .9rem; margin-top: .2rem; }
 .dash-head-actions { display: flex; gap: .75rem; align-items: center; }
+.dash-menu-toggle { display: none; width: 40px; height: 40px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); color: var(--g-800); }
+.field input[aria-invalid="true"] { border-color: var(--danger); background: var(--danger-soft); }
+.dash-menu-toggle { display: none; width: 40px; height: 40px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); color: var(--g-800); font-size: 1.1rem; }
 .icon-btn { width: 40px; height: 40px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; transition: var(--t); position: relative; }
 .icon-btn:hover { background: var(--leaf-soft); }
 .icon-btn .badge { position: absolute; top: -4px; right: -4px; width: 18px; height: 18px; border-radius: 50%; background: var(--danger); color: #fff; font-size: .65rem; font-weight: 700; display: grid; place-items: center; border: 2px solid var(--surface); }
@@ -59,6 +62,7 @@
 .cal-day.today { border: 1.5px solid var(--g-500); }
 .cal-day.selected { background: var(--g-700); color: #fff; }
 .cal-day.selected:hover { background: var(--g-800); }
+.cal-day:disabled { cursor: not-allowed; opacity: .38; }
 
 .time-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .75rem; margin-bottom: 1.5rem; }
 .time-slot { padding: .85rem; border-radius: 10px; background: var(--surface); border: 1.5px solid var(--line); text-align: center; font-size: .88rem; font-weight: 550; cursor: pointer; transition: var(--t); }
@@ -159,6 +163,8 @@
 
 @media (max-width: 900px) {
   .dashboard { grid-template-columns: 1fr; }
+  .dash-menu-toggle { display: grid; place-items: center; flex-shrink: 0; }
+  .dash-menu-toggle { display: grid; place-items: center; flex-shrink: 0; }
   .dash-sidebar { position: fixed; top: 65px; left: 0; right: 0; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 1rem; z-index: 50; transform: translateY(-100%); opacity: 0; pointer-events: none; transition: var(--t); }
   .dash-sidebar.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
   .dash-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }

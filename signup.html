@@ -47,9 +47,9 @@
 
         <!-- Role Tabs -->
         <div class="auth-role-tabs" role="tablist">
-          <button class="auth-role-tab active" data-role="resident" role="tab">Resident</button>
-          <button class="auth-role-tab" data-role="collector" role="tab">Collector</button>
-          <button class="auth-role-tab" data-role="org" role="tab">Organization</button>
+          <button type="button" class="auth-role-tab active" data-role="resident" role="tab" aria-selected="true" aria-controls="section-resident" id="tab-resident">Resident</button>
+          <button type="button" class="auth-role-tab" data-role="collector" role="tab" aria-selected="false" aria-controls="section-collector" id="tab-collector">Collector</button>
+          <button type="button" class="auth-role-tab" data-role="org" role="tab" aria-selected="false" aria-controls="section-org" id="tab-org">Organization</button>
         </div>
 
         <form class="auth-form" id="signup-form">
@@ -58,22 +58,22 @@
           <div class="form-row">
             <div class="field">
               <label for="su-name">Full Name <span style="color:var(--danger)">*</span></label>
-              <input id="su-name" type="text" required placeholder="e.g. Sarah Namusoke" />
+              <input id="su-name" name="fullName" type="text" required autocomplete="name" placeholder="e.g. Sarah Namusoke" />
             </div>
             <div class="field">
               <label for="su-phone">Phone Number <span style="color:var(--danger)">*</span></label>
-              <input id="su-phone" type="tel" required placeholder="+256 7XX XXX XXX" />
+              <input id="su-phone" name="phone" type="tel" required autocomplete="tel" pattern="(?:\+?256|0)(?:[0-9][ -]?){9,10}" title="Enter a Ugandan phone number, for example +256 700 000 000" placeholder="+256 7XX XXX XXX" />
             </div>
           </div>
 
           <div class="field">
             <label for="su-email">Email Address</label>
-            <input id="su-email" type="email" placeholder="you@example.com" />
+            <input id="su-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
             <div class="hint" style="font-size:.72rem;color:var(--muted);margin-top:.25rem">Optional for residents, required for organizations.</div>
           </div>
 
           <!-- Resident Specific -->
-          <div class="role-section active" id="section-resident">
+          <div class="role-section active" id="section-resident" role="tabpanel" aria-labelledby="tab-resident">
             <div class="form-row">
               <div class="field">
                 <label for="su-division">Kampala Division <span style="color:var(--danger)">*</span></label>
@@ -91,7 +91,7 @@
           </div>
 
           <!-- Collector Specific -->
-          <div class="role-section" id="section-collector">
+          <div class="role-section" id="section-collector" role="tabpanel" aria-labelledby="tab-collector">
             <div class="form-row">
               <div class="field">
                 <label for="su-coop">Cooperative Name</label>
@@ -119,7 +119,7 @@
           </div>
 
           <!-- Organization Specific -->
-          <div class="role-section" id="section-org">
+          <div class="role-section" id="section-org" role="tabpanel" aria-labelledby="tab-org">
             <div class="form-row">
               <div class="field">
                 <label for="su-orgname">Organization Name <span style="color:var(--danger)">*</span></label>
@@ -137,7 +137,7 @@
           </div>
 
           <div class="auth-extras" style="margin-top:1rem">
-            <label><input type="checkbox" required /> I agree to the <a href="#">Terms of Service</a></label>
+            <label><input type="checkbox" required /> I agree to the <a href="#terms" id="terms-link">Terms of Service</a></label>
           </div>
 
           <button type="submit" class="btn btn-primary auth-submit" id="su-submit-btn">Request Resident Access →</button>
@@ -156,10 +156,10 @@
       </div>
 
       <!-- Success State -->
-      <div class="auth-success" id="signup-success">
+      <div class="auth-success" id="signup-success" role="status" aria-live="polite" tabindex="-1">
         <div class="success-icon">✓</div>
         <h3>Access Requested!</h3>
-        <p id="success-message">Thank you. We have received your details. Our team will verify your account and send you login credentials via SMS within 24 hours.</p>
+        <p id="success-message">Your prototype request is complete. No account has been created and no SMS credentials have been sent.</p>
         <a href="login.html" class="btn btn-primary" style="width:100%">Go to Login →</a>
       </div>
 
@@ -179,26 +179,64 @@
     org: 'Request Organization Access →'
   };
 
+  function setRole(role) {
+    currentRole = role;
+    $$('.auth-role-tab').forEach(t => {
+      const active = t.dataset.role === role;
+      t.classList.toggle('active', active);
+      t.setAttribute('aria-selected', String(active));
+      t.tabIndex = active ? 0 : -1;
+    });
+
+    $$('.role-section').forEach(section => {
+      const active = section.id === `section-${role}`;
+      section.classList.toggle('active', active);
+      section.hidden = !active;
+      section.querySelectorAll('input, select, textarea').forEach(field => {
+        field.disabled = !active;
+      });
+    });
+
+    const email = $('#su-email');
+    email.required = role === 'org';
+    const emailHint = email.nextElementSibling;
+    emailHint.textContent = role === 'org'
+      ? 'Required for organizations.'
+      : 'Optional for residents, required for organizations.';
+
+    $('#su-submit-btn').textContent = ROLE_TEXT[role];
+  }
+
   // Role tab switching & form adaptation
   let currentRole = 'resident';
   $$('.auth-role-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      $$('.auth-role-tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      currentRole = tab.dataset.role;
-
-      // Toggle form sections
-      $$('.role-section').forEach(s => s.classList.remove('active'));
-      $(`#section-${currentRole}`).classList.add('active');
-
-      // Update button text
-      $('#su-submit-btn').textContent = ROLE_TEXT[currentRole];
+    tab.addEventListener('click', () => setRole(tab.dataset.role));
+    tab.addEventListener('keydown', e => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      const tabs = $$('.auth-role-tab');
+      const index = tabs.indexOf(tab);
+      const offset = e.key === 'ArrowRight' ? 1 : -1;
+      const next = tabs[(index + offset + tabs.length) % tabs.length];
+      setRole(next.dataset.role);
+      next.focus();
     });
+  });
+
+  setRole(currentRole);
+
+  $('#terms-link').addEventListener('click', e => {
+    e.preventDefault();
+    window.alert('EcoTrack UG Terms of Service are part of the prototype and are not yet published.');
   });
 
   // Form submission
   $('#signup-form').addEventListener('submit', e => {
     e.preventDefault();
+    if (!e.currentTarget.checkValidity()) {
+      e.currentTarget.reportValidity();
+      return;
+    }
     const btn = $('#su-submit-btn');
     btn.disabled = true;
     btn.textContent = 'Processing...';
@@ -207,19 +245,21 @@
       // Hide form, show success
       $('#signup-form-container').style.display = 'none';
       $('#signup-success').classList.add('show');
+      $('#signup-success').focus();
       
       // Update success message based on role
       const msg = $('#success-message');
       if (currentRole === 'resident') {
-        msg.textContent = "Thank you. We've registered your household. You will receive an SMS with your USSD code and web login details shortly.";
+        msg.textContent = "Prototype complete: the resident registration flow was simulated. No account or USSD code was created.";
       } else if (currentRole === 'collector') {
-        msg.textContent = "Thank you. Your collector profile is under review. Once verified by our cooperative team, you will receive your route assignments.";
+        msg.textContent = "Prototype complete: the collector registration flow was simulated. No profile or route assignment was created.";
       } else {
-        msg.textContent = "Thank you. Your organization access request has been forwarded to the EcoTrack UG partnerships team. We will contact you within 24 hours.";
+        msg.textContent = "Prototype complete: the organization access request was simulated. No account or verification has been created.";
       }
     }, 1000);
   });
 })();
 </script>
+<script src="chatbot.js"></script>
 </body>
 </html>

@@ -1,165 +1,200 @@
-/* =========================================================
-   ECOTRACK UG CHATBOT LOGIC
-   ========================================================= */
+/* EcoTrack UG prototype assistant */
 (function () {
-  const toggle = document.getElementById('chat-toggle');
-  const windowEl = document.getElementById('chat-window');
-  const messagesContainer = document.getElementById('chat-messages');
-  const input = document.getElementById('chat-input');
-  const sendBtn = document.getElementById('chat-send');
+  'use strict';
 
-  // Bot Knowledge Base
-  const botKnowledge = {
-    greetings: ["hi", "hello", "hey", "good morning", "good afternoon"],
-    ussd: ["ussd", "sms", "feature phone", "no smartphone", "code", "*240#"],
-    schedule: ["schedule", "pickup", "book", "collect", "when"],
-    track: ["track", "where", "driver", "collector", "status", "arriving"],
-    waste: ["waste", "categories", "types", "plastic", "organic", "glass", "paper", "metal", "ewaste", "recycle"],
-    account: ["account", "login", "signup", "register", "password", "access"],
-    contact: ["contact", "help", "human", "support", "email", "phone", "call"],
-    climate: ["climate", "carbon", "co2", "emissions", "impact", "environment"]
-  };
+  function ensureMarkup() {
+    if (document.getElementById('chat-toggle')) return;
 
-  const botResponses = {
-    default: "I'm not sure about that. You can ask me about scheduling pickups, waste categories, or our USSD code. Or type 'contact' to reach our team.",
-    greeting: "Hello! 👋 I'm the EcoTrack Assistant. How can I help you manage your waste today?",
-    ussd: "If you don't have a smartphone, you can use our full platform via USSD! Simply dial **\\*240#** on any mobile phone (MTN or Airtel) to declare waste, track pickups, and check your impact.",
-    schedule: "To schedule a pickup:\n1. Log in to the **Resident Dashboard**.\n2. Click **Schedule Pickup**.\n3. Choose your date, time slot, and waste type.\n4. Confirm! A collector will be assigned to your zone.",
-    track: "You can track your active pickup in real-time! Go to the **Track Pickup** tab in your Resident Dashboard. You'll see a live map, the driver's name, and an estimated arrival time.",
-    waste: "We collect 6 main categories:\n🍃 **Organic** (Food, garden)\n🧴 **Plastic** (Bottles, packaging)\n **Paper** (Cardboard, cartons)\n🍾 **Glass** (Jars, bottles)\n🥫 **Metal** (Cans, foil)\n💻 **E-Waste** (Devices, batteries)\n\nPlease sort them before pickup!",
-    account: "To access your account, click the **Login** button at the top right. If you don't have an account yet, click **Get Started** to request access. Verification usually takes less than 24 hours.",
-    contact: "Need human help? You can reach our Kampala team at:\n📞 **+256 700 000 000**\n✉️ **hello@ecotrack.ug**\nOr visit our [Contact Page](contact.html) to send a message.",
-    climate: "EcoTrack uses the IPCC First-Order Decay model to estimate your climate impact. When your waste is verified and disposed of correctly, we calculate the CO2e avoided and add it to your personal Green Ledger!"
-  };
-
-  let chatInitialized = false;
-
-  // Toggle Chat Window
-  toggle.addEventListener('click', () => {
-    const isOpen = windowEl.classList.toggle('is-open');
-    toggle.classList.toggle('is-open', isOpen);
-    toggle.setAttribute('aria-expanded', isOpen);
-    
-    if (isOpen && !chatInitialized) {
-      initChat();
-      chatInitialized = true;
-    }
-    
-    if (isOpen) input.focus();
-  });
-
-  // Handle Sending
-  function handleSend() {
-    const text = input.value.trim();
-    if (!text) return;
-    
-    addMessage(text, 'user');
-    input.value = '';
-    processBotResponse(text);
+    const chat = document.createElement('div');
+    chat.innerHTML = `
+      <button type="button" class="chatbot-toggle" id="chat-toggle"
+              aria-label="Open EcoTrack prototype assistant" aria-expanded="false"
+              aria-controls="chat-window">
+        <svg class="chat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/>
+        </svg>
+        <span class="close-icon" aria-hidden="true">×</span>
+      </button>
+      <section class="chatbot-window" id="chat-window" aria-label="EcoTrack prototype assistant" aria-hidden="true">
+        <div class="chat-header">
+          <div class="chat-header-avatar" aria-hidden="true">E</div>
+          <div class="chat-header-info">
+            <h4>EcoTrack Assistant</h4>
+            <p>Prototype guidance</p>
+          </div>
+        </div>
+        <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+        <div class="chat-input-area">
+          <input id="chat-input" type="text" maxlength="500" autocomplete="off"
+                 aria-label="Message EcoTrack prototype assistant" placeholder="Ask about the prototype…" />
+          <button type="button" class="chat-send-btn" id="chat-send" aria-label="Send message">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/>
+            </svg>
+          </button>
+        </div>
+      </section>`;
+    document.body.appendChild(chat);
   }
 
-  sendBtn.addEventListener('click', handleSend);
-  input.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') handleSend();
-  });
-
-  // Add Message to UI
-  function addMessage(text, sender, isHTML = false) {
-    const msgDiv = document.createElement('div');
-    msgDiv.className = `message ${sender}`;
-    
-    if (isHTML) {
-      msgDiv.innerHTML = text;
-    } else {
-      // Convert newlines to <br> and bold text
-      const formatted = text.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-      msgDiv.innerHTML = formatted;
-    }
-    
-    messagesContainer.appendChild(msgDiv);
-    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
   }
 
-  // Show Typing Indicator
-  function showTyping() {
-    const typingDiv = document.createElement('div');
-    typingDiv.className = 'typing-indicator';
-    typingDiv.id = 'typing-indicator';
-    typingDiv.innerHTML = '<span></span><span></span><span></span>';
-    messagesContainer.appendChild(typingDiv);
-    messagesContainer.scrollTop = messagesContainer.scrollHeight;
-  }
+  function start() {
+    ensureMarkup();
 
-  function removeTyping() {
-    const typing = document.getElementById('typing-indicator');
-    if (typing) typing.remove();
-  }
+    const toggle = document.getElementById('chat-toggle');
+    const windowEl = document.getElementById('chat-window');
+    const messagesContainer = document.getElementById('chat-messages');
+    const input = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('chat-send');
+    if (!toggle || !windowEl || !messagesContainer || !input || !sendBtn) return;
 
-  // Process User Input
-  function processBotResponse(userText) {
-    showTyping();
-    const lowerText = userText.toLowerCase();
-    let responseKey = 'default';
-
-    // Keyword Matching
-    for (const [key, keywords] of Object.entries(botKnowledge)) {
-      if (keywords.some(k => lowerText.includes(k))) {
-        responseKey = key;
-        break;
-      }
-    }
-
-    // Simulate network delay
-    setTimeout(() => {
-      removeTyping();
-      
-      let responseText = botResponses[responseKey] || botResponses.default;
-      
-      // Special handling for greetings to show quick replies
-      if (responseKey === 'greeting' || (responseKey === 'default' && lowerText.length < 5)) {
-         addMessage(responseText, 'bot', true);
-         showQuickReplies();
-      } else {
-         addMessage(responseText, 'bot', true);
-      }
-    }, 800 + Math.random() * 600);
-  }
-
-  // Quick Reply Chips
-  function showQuickReplies() {
-    const repliesDiv = document.createElement('div');
-    repliesDiv.className = 'quick-replies';
-    
-    const options = [
-      { text: "How do I use USSD?", key: "ussd" },
-      { text: "Schedule a pickup", key: "schedule" },
-      { text: "Waste categories", key: "waste" },
-      { text: "Track my collector", key: "track" },
-      { text: "Contact support", key: "contact" }
+    const knowledge = [
+      { key: 'ussd', keywords: ['ussd', 'sms', 'feature phone', 'no smartphone', '*240#'] },
+      { key: 'schedule', keywords: ['schedule', 'pickup', 'book', 'collect', 'when'] },
+      { key: 'track', keywords: ['track', 'where', 'driver', 'collector', 'status', 'arriving'] },
+      { key: 'waste', keywords: ['waste', 'categories', 'types', 'plastic', 'organic', 'glass', 'paper', 'metal', 'ewaste', 'recycle'] },
+      { key: 'account', keywords: ['account', 'login', 'signup', 'register', 'password', 'access'] },
+      { key: 'contact', keywords: ['contact', 'help', 'human', 'support', 'email', 'phone', 'call'] },
+      { key: 'climate', keywords: ['climate', 'carbon', 'co2', 'emissions', 'impact', 'environment'] }
     ];
 
-    options.forEach(opt => {
-      const btn = document.createElement('button');
-      btn.className = 'quick-reply-btn';
-      btn.textContent = opt.text;
-      btn.addEventListener('click', () => {
-        repliesDiv.remove(); // Remove chips after selection
-        addMessage(opt.text, 'user');
-        processBotResponse(opt.text);
-      });
-      repliesDiv.appendChild(btn);
+    const responses = {
+      ussd: 'The USSD/SMS journey is an interactive prototype. *240# and network gateway integration are illustrative, not live services.',
+      schedule: 'Open the Resident dashboard and use Schedule Pickup to choose a waste type, date, time, and address. The prototype stores the selection locally for that page session.',
+      track: 'The Track Pickup view demonstrates estimated arrival and route status. It is sample data, not a live GPS or collector feed.',
+      waste: 'The prototype has Organic, Plastic, Paper, Glass, Metal, and E-Waste categories. Separate waste streams before collection.',
+      account: 'The login and signup pages demonstrate role-based navigation. They do not authenticate users or create real accounts.',
+      contact: 'Open the Contact page for the prototype contact form and role-specific topics. Form submissions are not sent to a server.',
+      climate: 'The platform prototype illustrates IPCC FOD-style climate estimates using placeholder parameters. These figures are provisional and not certified offsets.',
+      greeting: 'Hello! I can explain EcoTrack’s resident, collector, USSD, and climate prototype views.',
+      default: 'I can help with the prototype’s pickup scheduling, tracking, waste categories, access pages, or climate estimates. Try one of the options below.'
+    };
+
+    let initialized = false;
+    let responseTimer = null;
+    let typingEl = null;
+
+    function setOpen(open) {
+      windowEl.classList.toggle('is-open', open);
+      windowEl.setAttribute('aria-hidden', String(!open));
+      toggle.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close EcoTrack prototype assistant' : 'Open EcoTrack prototype assistant');
+      if (open) {
+        if (!initialized) {
+          initialized = true;
+          setTimeout(() => {
+            addMessage(responses.greeting, 'bot');
+            showQuickReplies();
+          }, 300);
+        }
+        setTimeout(() => input.focus(), 50);
+      } else {
+        toggle.focus();
+      }
+    }
+
+    toggle.addEventListener('click', () => {
+      setOpen(!windowEl.classList.contains('is-open'));
     });
 
-    messagesContainer.appendChild(repliesDiv);
-    messagesContainer.scrollTop = messagesContainer.scrollHeight;
-  }
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && windowEl.classList.contains('is-open')) setOpen(false);
+    });
 
-  // Initialize Chat
-  function initChat() {
-    setTimeout(() => {
-      addMessage(botResponses.greeting, 'bot', true);
-      showQuickReplies();
-    }, 500);
-  }
+    function addMessage(text, sender) {
+      const message = document.createElement('div');
+      message.className = `message ${sender}`;
+      message.textContent = text;
+      messagesContainer.appendChild(message);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
 
+    function showTyping() {
+      removeTyping();
+      typingEl = document.createElement('div');
+      typingEl.className = 'typing-indicator';
+      typingEl.setAttribute('aria-label', 'Assistant is typing');
+      for (let i = 0; i < 3; i++) typingEl.appendChild(document.createElement('span'));
+      messagesContainer.appendChild(typingEl);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    function removeTyping() {
+      if (typingEl) typingEl.remove();
+      typingEl = null;
+    }
+
+    function process(text) {
+      const lower = text.toLowerCase().trim();
+      let key = 'default';
+      for (const greeting of ['hi', 'hello', 'hey', 'good morning', 'good afternoon']) {
+        if (lower === greeting || lower.startsWith(greeting + ' ')) {
+          key = 'greeting';
+          break;
+        }
+      }
+      if (key === 'default') {
+        const match = knowledge.find(item => item.keywords.some(keyword => lower.includes(keyword)));
+        if (match) key = match.key;
+      }
+
+      showTyping();
+      if (responseTimer) clearTimeout(responseTimer);
+      responseTimer = setTimeout(() => {
+        removeTyping();
+        addMessage(responses[key] || responses.default, 'bot');
+        if (key === 'default' || key === 'greeting') showQuickReplies();
+      }, 650);
+    }
+
+    function handleSend() {
+      const text = input.value.trim();
+      if (!text) return;
+      addMessage(text, 'user');
+      input.value = '';
+      process(text);
+    }
+
+    sendBtn.addEventListener('click', handleSend);
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        handleSend();
+      }
+    });
+
+    function showQuickReplies() {
+      const old = messagesContainer.querySelector('.quick-replies');
+      if (old) old.remove();
+
+      const replies = [
+        ['How do I use USSD?', 'ussd'],
+        ['Schedule a pickup', 'schedule'],
+        ['Waste categories', 'waste'],
+        ['Track my collector', 'track'],
+        ['Contact support', 'contact']
+      ];
+      const container = document.createElement('div');
+      container.className = 'quick-replies';
+      replies.forEach(([label, key]) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'quick-reply-btn';
+        button.textContent = label;
+        button.addEventListener('click', () => {
+          container.remove();
+          addMessage(label, 'user');
+          process(label);
+        });
+        container.appendChild(button);
+      });
+      messagesContainer.appendChild(container);
+    }
+  }
 })();

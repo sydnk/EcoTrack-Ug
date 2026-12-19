@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Platform — EcoTrack UG</title>
-  <meta name="description" content="The digital waste value chain and four AI layers powering EcoTrack UG: CNN segregation, smart routing, anomaly detection and IPCC FOD emissions accounting." />
+  <meta name="description" content="Explore the EcoTrack UG prototype architecture: waste records, simulated classification, routing, anomaly detection and provisional climate accounting." />
+  <meta property="og:title" content="The Platform — EcoTrack UG" />
+  <meta property="og:description" content="A prototype architecture for a verifiable waste value chain in Kampala." />
+  <meta property="og:type" content="website" />
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/features.css" />
 </head>
@@ -16,7 +19,7 @@
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
       <span>EcoTrack<span class="brand-suffix">UG</span></span>
     </a>
-    <button class="menu-toggle" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <button type="button" class="menu-toggle" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
@@ -26,7 +29,7 @@
         <li><a href="resident.html">Resident</a></li>
         <li><a href="collector.html">Collector</a></li>
       </ul>
-      <a href="platform.html" class="btn btn-primary nav-cta">Try the live demo ↗</a>
+      <a href="platform.html" class="btn btn-primary nav-cta">Try the interactive demo ↗</a>
       <a href="login.html" class="btn btn-ghost nav-cta">Log In</a>
       <a href="signup.html" class="btn btn-primary nav-cta">Get Started</a>
     </nav>
@@ -51,8 +54,9 @@
     <div class="section-head">
       <span class="eyebrow">Layer 0 · The foundation</span>
       <h2>One waste record, passed hand to hand.</h2>
-      <p>Every collection begins as a single immutable record. Each actor in the chain
-         appends a verified event. The record never resets — it accumulates evidence.</p>
+      <p>In the prototype, each collection begins as a shared record. Actors advance
+         its stage from declaration to verification, disposal and accounting. A
+         production system would preserve these events in an append-only audit log.</p>
     </div>
 
     <div class="foundation">
@@ -66,8 +70,9 @@
           </p>
           <div class="notice">
             <span class="n-icon">↳</span>
-            <span><strong>Immutable event log.</strong> Corrections are appended as new
-            events, never overwritten. That's what makes the archive auditable.</span>
+            <span><strong>Prototype record model.</strong> The current demo updates
+            in-browser state. Production corrections should be appended as new events,
+            never overwritten, and stored in a persistent backend.</span>
           </div>
         </div>
 
@@ -77,10 +82,10 @@
           <div class="anatomy-row"><span>channel</span><span>USSD · SMS · Web</span></div>
           <div class="anatomy-row"><span>declared_stream</span><span>organics</span></div>
           <div class="anatomy-row"><span>declared_mass_kg</span><span>4.2</span></div>
-          <div class="anatomy-row"><span>cnn_classification</span><span>organics · 0.94</span></div>
+          <div class="anatomy-row"><span>classification_example</span><span>organics · 0.94 · simulated</span></div>
           <div class="anatomy-row"><span>verified_mass_kg</span><span>4.0</span></div>
           <div class="anatomy-row"><span>collector / route_id</span><span>C-12 · RT-07</span></div>
-          <div class="anatomy-row"><span>disposal_point / gps</span><span>Kireka · 0.316, 32.66</span></div>
+          <div class="anatomy-row"><span>disposal_point / location</span><span>Kireka · illustrative</span></div>
           <div class="anatomy-row"><span>stage</span><span>impact_posted</span></div>
           <div class="anatomy-row"><span>emissions_estimate</span><span>IPCC-FOD · v0.1</span></div>
         </div>
@@ -105,8 +110,9 @@
         <h3>See the waste, not the declaration.</h3>
         <p>
           Residents can declare a bag as "organics". That's a claim, not a fact.
-          A CNN classifies the actual waste from a photo at two points: when the
-          resident declares it, and again when the collector picks it up.
+          The prototype illustrates how a trained CNN could classify waste from
+          photos at declaration and pickup. Its current sample selections use
+          deterministic distributions, not deployed model inference.
         </p>
         <ul class="checklist">
           <li>Four classes: organics, recyclables, residual, e-waste</li>
@@ -186,7 +192,7 @@
     <div class="detail reverse">
       <div class="detail-content">
         <span class="eyebrow">04 · Climate accounting</span>
-        <h3>From a confirmed tonne to a same-day number.</h3>
+        <h3>From a confirmed disposal to a provisional number.</h3>
         <p>
           Only disposal-confirmed mass reaches the emissions model. Using the IPCC
           First-Order Decay approach, the platform estimates methane generation at
@@ -202,7 +208,7 @@
         <div class="io-contract">
           <b>INPUT</b> &nbsp;audit-confirmed disposal mass + composition + site parameters<br>
           <b>OUTPUT</b> &nbsp;CH₄ projection + CO₂e + diversion credit<br>
-          <b>FEEDS</b> &nbsp;→ Same-day climate ledger &amp; KCCA reporting
+          <b>FEEDS</b> &nbsp;→ Prototype climate ledger &amp; future KCCA reporting
         </div>
       </div>
       <div class="detail-visual">
@@ -224,7 +230,7 @@
          and inherit the same capabilities — they don't replace them.</p>
     </div>
 
-    <div class="table-wrap">
+    <div class="table-wrap" role="region" aria-label="Platform channel capability matrix" tabindex="0">
       <table>
         <thead>
           <tr>
@@ -238,11 +244,11 @@
         <tbody>
           <tr>
             <td><strong>Declare waste</strong></td>
-            <td>✓ Photo + form</td><td>✓ Menu-driven</td><td>—</td><td>—</td>
+            <td>✓ Sample/photo + form</td><td>✓ Prototype menu</td><td>—</td><td>—</td>
           </tr>
           <tr>
             <td><strong>CNN segregation check</strong></td>
-            <td>✓ Optional</td><td>— Self-declared</td><td>✓ At pickup</td><td>✓ Review</td>
+            <td>✓ Simulated optional</td><td>— Self-declared</td><td>✓ Simulated at pickup</td><td>✓ Prototype review</td>
           </tr>
           <tr>
             <td><strong>Track a record</strong></td>
@@ -262,11 +268,11 @@
           </tr>
           <tr>
             <td><strong>Climate accounting</strong></td>
-            <td>✓ Personal ledger</td><td>✓ SMS summary</td><td>✓ Shift summary</td><td>✓ Model + export</td>
+            <td>✓ Prototype ledger</td><td>— Planned SMS summary</td><td>— Planned shift summary</td><td>✓ Prototype model + export</td>
           </tr>
           <tr>
             <td><strong>Native mobile app</strong></td>
-            <td colspan="4" style="color:var(--clay)">Phase 02 — planned. All capabilities above already work on the web today.</td>
+            <td colspan="4" style="color:var(--clay)">Phase 02 — planned. The interactive browser prototype demonstrates the four role views.</td>
           </tr>
         </tbody>
       </table>
@@ -286,8 +292,9 @@
       <div class="mv-card">
         <span class="pill">Verified</span>
         <h3 style="margin-top:.8rem">Chain of custody</h3>
-        <p>Who declared what, who collected it, where it was received. Each event is
-           timestamped, attributed and immutable. This is an auditable operational fact.</p>
+        <p>Who declared what, who collected it, where it was received. The prototype
+           models timestamped, attributed stages in memory. A production audit trail
+           would require persistent, tamper-evident storage.</p>
       </div>
       <div class="mv-card">
         <span class="pill pill-warn">Modelled estimate</span>
@@ -337,5 +344,6 @@
 </footer>
 
 <script src="app.js"></script>
+<script src="chatbot.js"></script>
 </body>
 </html>

@@ -53,10 +53,8 @@
       <li><a href="#history" data-view="history"><span class="icon"></span> History</a></li>
       <li><a href="#map" data-view="map"><span class="icon">📍</span> Drop-off Map</a></li>
       <li><a href="#profile" data-view="profile"><span class="icon">👤</span> Profile</a></li>
-      <li style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);">
-        <a href="collector.html"><span class="icon">🚛</span> Collector view</a>
-      </li>
-      <li><a href="index.html"><span class="icon">🌐</span> Public site</a></li>
+      <li style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);"></li>
+            <li><a href="index.html"><span class="icon">🌐</span> Public site</a></li>
     </ul>
   </aside>
 
@@ -65,16 +63,17 @@
 
     <!-- TOP BAR -->
     <div class="dash-head">
+      <button class="dash-menu-toggle" id="dash-menu-toggle" type="button" aria-label="Open dashboard navigation" aria-expanded="false" aria-controls="dash-sidebar">☰</button>
       <div>
         <h1 id="view-title">Hello, Sarah 👋</h1>
         <div class="sub" id="view-sub">Let's keep Kampala clean.</div>
       </div>
       <div class="dash-head-actions">
-        <button class="icon-btn" aria-label="Notifications">
+        <button class="icon-btn" type="button" aria-label="Notifications" data-action="notifications">
           🔔
           <span class="badge">2</span>
         </button>
-        <button class="icon-btn" aria-label="Help">❓</button>
+        <button class="icon-btn" type="button" aria-label="Help" data-action="help">❓</button>
       </div>
     </div>
 
@@ -129,12 +128,12 @@
           <p>Bottles, packaging, bags</p>
         </div>
         <div class="cat-card" data-cat="paper">
-          <div class="cat-icon paper"></div>
+          <div class="cat-icon paper">📄</div>
           <h4>Paper</h4>
           <p>Paper, cardboard, cartons</p>
         </div>
         <div class="cat-card" data-cat="glass">
-          <div class="cat-icon glass"></div>
+          <div class="cat-icon glass">🍾</div>
           <h4>Glass</h4>
           <p>Bottles, jars, broken glass</p>
         </div>
@@ -155,7 +154,7 @@
         <div class="history-icon" style="background:var(--leaf-soft);color:var(--g-700);">🚛</div>
         <div class="h-main">
           <h4>Organic · 4.2 kg</h4>
-          <div class="h-meta">Tomorrow · 08:00 – 10:00 AM · Nakawa</div>
+          <div class="h-meta">20 December 2026 · 08:00 – 10:00 AM · Nakawa</div>
         </div>
         <div class="h-right">
           <span class="h-status status-scheduled">Scheduled</span>
@@ -174,7 +173,7 @@
 
       <div class="calendar">
         <div class="cal-head">
-          <h3 id="cal-month">September 2026</h3>
+          <h3 id="cal-month">December 2026</h3>
           <div class="cal-nav">
             <button data-cal="prev">‹</button>
             <button data-cal="next">›</button>
@@ -200,7 +199,7 @@
         </div>
       </div>
       <div class="address-card" data-addr="work" style="margin-top:.75rem">
-        <div class="address-icon"></div>
+        <div class="address-icon">🏢</div>
         <div>
           <h4>Work</h4>
           <p>Office 4B, Kampala Road, Central Division</p>
@@ -213,7 +212,7 @@
         <div class="cat-card" data-cat="plastic"><div class="cat-icon plastic">🧴</div><h4>Plastic</h4></div>
         <div class="cat-card" data-cat="paper"><div class="cat-icon paper">📄</div><h4>Paper</h4></div>
         <div class="cat-card" data-cat="glass"><div class="cat-icon glass">🍾</div><h4>Glass</h4></div>
-        <div class="cat-card" data-cat="metal"><div class="cat-icon metal"></div><h4>Metal</h4></div>
+        <div class="cat-card" data-cat="metal"><div class="cat-icon metal">🥫</div><h4>Metal</h4></div>
         <div class="cat-card" data-cat="ewaste"><div class="cat-icon ewaste">💻</div><h4>E-Waste</h4></div>
       </div>
 
@@ -247,7 +246,7 @@
       </div>
 
       <div style="background:var(--leaf-soft);border-radius:var(--r-md);padding:1rem;margin-top:1rem;display:flex;align-items:center;gap:.75rem">
-        <span style="font-size:1.5rem"></span>
+        <span style="font-size:1.5rem">🚛</span>
         <div>
           <div style="font-weight:700;color:var(--g-800)">Arriving in 12 min</div>
           <div style="font-size:.82rem;color:var(--muted)">Budi Santoso · Waste Collection Driver</div>
@@ -261,8 +260,8 @@
           <p>Collector ID: C-12 · 4.8★ rating</p>
         </div>
         <div class="driver-actions">
-          <button class="btn btn-outline btn-sm">📞 Call</button>
-          <button class="btn btn-outline btn-sm">💬 Message</button>
+          <button class="btn btn-outline btn-sm" type="button" data-action="call">📞 Call</button>
+          <button class="btn btn-outline btn-sm" type="button" data-action="message">💬 Message</button>
         </div>
       </div>
 
@@ -287,7 +286,7 @@
       </div>
 
       <div class="history-item">
-        <div class="history-icon" style="background:var(--leaf-soft);color:var(--g-700);"></div>
+        <div class="history-icon" style="background:var(--leaf-soft);color:var(--g-700);">🍃</div>
         <div class="h-main">
           <h4>Organic · 4.2 kg</h4>
           <div class="h-meta">Plot 12, Melati Road · Nakawa</div>
@@ -322,7 +321,7 @@
           </div>
         </div>
         <div class="history-item" data-type="pickup">
-          <div class="history-icon" style="background:#e6f4d8;color:#3a7d1f"></div>
+          <div class="history-icon" style="background:#e6f4d8;color:#3a7d1f">🍃</div>
           <div class="h-main">
             <h4>Organic</h4>
             <div class="h-meta">20 Sep 2026 · 09:15 AM</div>
@@ -333,7 +332,7 @@
           </div>
         </div>
         <div class="history-item" data-type="pickup">
-          <div class="history-icon" style="background:#fef3c7;color:#b45309"></div>
+          <div class="history-icon" style="background:#fef3c7;color:#b45309">📄</div>
           <div class="h-main">
             <h4>Paper</h4>
             <div class="h-meta">15 Sep 2026 · 10:30 AM</div>
@@ -344,7 +343,7 @@
           </div>
         </div>
         <div class="history-item" data-type="dropoff">
-          <div class="history-icon" style="background:#ede9fe;color:#6d28d9"></div>
+          <div class="history-icon" style="background:#ede9fe;color:#6d28d9">🍾</div>
           <div class="h-main">
             <h4>Glass · Dropped at Recycling Center Melati</h4>
             <div class="h-meta">10 Sep 2026 · 02:45 PM</div>
@@ -374,7 +373,7 @@
       <h2 style="margin-bottom:1rem">Drop-off Locations</h2>
 
       <div class="field" style="margin-bottom:1rem">
-        <input type="search" class="search-input" placeholder="Search location…" />
+        <input type="search" class="search-input" id="map-search" placeholder="Search location…" />
       </div>
 
       <div class="filter-tabs" id="map-filters">
@@ -391,31 +390,31 @@
         <div class="map-pin user" style="top:45%;left:45%"></div>
       </div>
 
-      <div class="history-item">
-        <div class="history-icon" style="background:var(--leaf-soft);color:var(--g-700)">️</div>
+      <div class="history-item location-card" data-location="recycling center melati nakawa" data-maptype="recycling">
+        <div class="history-icon" style="background:var(--leaf-soft);color:var(--g-700)">♻</div>
         <div class="h-main">
           <h4>Recycling Center Melati</h4>
           <div class="h-meta">📍 1.2 km · 5 min · Jl. Melati No. 45, Nakawa</div>
         </div>
-        <button class="btn btn-outline btn-sm">Get Directions</button>
+        <button class="btn btn-outline btn-sm" type="button" data-action="directions" data-place="Recycling Center Melati">Get Directions</button>
       </div>
 
-      <div class="history-item" style="margin-top:.75rem">
-        <div class="history-icon" style="background:var(--clay-soft);color:var(--clay)"></div>
+      <div class="history-item location-card" data-location="tps kireka nakawa" data-maptype="tps" style="margin-top:.75rem">
+        <div class="history-icon" style="background:var(--clay-soft);color:var(--clay)">♻</div>
         <div class="h-main">
           <h4>TPS Kireka</h4>
           <div class="h-meta">📍 3.4 km · 12 min · Kireka, Nakawa Division</div>
         </div>
-        <button class="btn btn-outline btn-sm">Get Directions</button>
+        <button class="btn btn-outline btn-sm" type="button" data-action="directions" data-place="TPS Kireka">Get Directions</button>
       </div>
 
-      <div class="history-item" style="margin-top:.75rem">
+      <div class="history-item location-card" data-location="e-waste hub kampala central" data-maptype="ewaste" style="margin-top:.75rem">
         <div class="history-icon" style="background:#fee2e2;color:#b91c1c">💻</div>
         <div class="h-main">
           <h4>E-Waste Hub Kampala</h4>
           <div class="h-meta">📍 5.1 km · 18 min · Kampala Road, Central</div>
         </div>
-        <button class="btn btn-outline btn-sm">Get Directions</button>
+        <button class="btn btn-outline btn-sm" type="button" data-action="directions" data-place="E-Waste Hub Kampala">Get Directions</button>
       </div>
     </section>
 
@@ -437,7 +436,7 @@
 
       <h3 style="margin-bottom:1rem">Settings</h3>
       <div class="settings-list">
-        <div class="settings-item">
+        <div class="settings-item" role="button" tabindex="0" data-action="addresses">
           <div class="s-icon">📍</div>
           <div class="s-main">
             <h4>My Addresses</h4>
@@ -445,7 +444,7 @@
           </div>
           <div class="chev">›</div>
         </div>
-        <div class="settings-item">
+        <div class="settings-item" role="button" tabindex="0" data-action="notifications">
           <div class="s-icon">🔔</div>
           <div class="s-main">
             <h4>Notifications</h4>
@@ -453,7 +452,7 @@
           </div>
           <div class="chev">›</div>
         </div>
-        <div class="settings-item">
+        <div class="settings-item" role="button" tabindex="0" data-action="payment">
           <div class="s-icon">💳</div>
           <div class="s-main">
             <h4>Payment Method</h4>
@@ -461,15 +460,15 @@
           </div>
           <div class="chev">›</div>
         </div>
-        <div class="settings-item">
-          <div class="s-icon"></div>
+        <div class="settings-item" role="button" tabindex="0" data-action="language">
+          <div class="s-icon">🌐</div>
           <div class="s-main">
             <h4>Language</h4>
             <p>English</p>
           </div>
           <div class="chev">›</div>
         </div>
-        <div class="settings-item">
+        <div class="settings-item" role="button" tabindex="0" data-action="help">
           <div class="s-icon">❓</div>
           <div class="s-main">
             <h4>Help & Support</h4>
@@ -477,7 +476,7 @@
           </div>
           <div class="chev">›</div>
         </div>
-        <div class="settings-item">
+        <div class="settings-item" role="button" tabindex="0" data-action="about">
           <div class="s-icon">ℹ️</div>
           <div class="s-main">
             <h4>About</h4>
@@ -485,7 +484,7 @@
           </div>
           <div class="chev">›</div>
         </div>
-        <div class="settings-item" style="border-color:#f5c6c0;background:#fbe9e7;margin-top:.5rem">
+        <div class="settings-item" role="button" tabindex="0" data-action="logout" style="border-color:#f5c6c0;background:#fbe9e7;margin-top:.5rem">
           <div class="s-icon" style="background:#fee2e2;color:#b91c1c">🚪</div>
           <div class="s-main">
             <h4 style="color:#b91c1c">Log Out</h4>
@@ -502,6 +501,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="app.js"></script>
+<script src="chatbot.js"></script>
 <script>
 (function () {
   const $ = s => document.querySelector(s);
@@ -524,8 +524,11 @@
     const [t, s] = TITLES[name] || ['', ''];
     $('#view-title').textContent = t;
     $('#view-sub').textContent = s;
-    try { history.replaceState(null, '', '#' + name); } catch (_) {}
+    if (location.hash !== '#' + name) {
+      try { history.pushState({ view: name }, '', '#' + name); } catch (_) {}
+    }
     window.scrollTo(0, 0);
+    closeDashboardNav();
   }
 
   $$('#dash-nav a[data-view]').forEach(a => {
@@ -534,24 +537,64 @@
   $$('[data-view-link]').forEach(el => {
     el.addEventListener('click', e => { e.preventDefault(); activateView(el.dataset.viewLink); });
   });
+  document.addEventListener('click', e => {
+    const link = e.target.closest('[data-view-link]');
+    if (link) {
+      e.preventDefault();
+      activateView(link.dataset.viewLink);
+    }
+  });
 
   const initial = location.hash.replace('#', '');
   if (TITLES[initial]) activateView(initial);
+  window.addEventListener('popstate', () => {
+    const name = location.hash.replace('#', '');
+    if (TITLES[name]) activateView(name);
+  });
+
+  /* ---------- Mobile dashboard navigation ---------- */
+  const dashSidebar = $('#dash-sidebar');
+  const dashMenu = $('#dash-menu-toggle');
+  function closeDashboardNav() {
+    dashSidebar.classList.remove('open');
+    dashMenu.setAttribute('aria-expanded', 'false');
+  }
+  dashMenu.addEventListener('click', () => {
+    const open = !dashSidebar.classList.contains('open');
+    dashSidebar.classList.toggle('open', open);
+    dashMenu.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeDashboardNav();
+  });
+  window.matchMedia('(min-width: 901px)').addEventListener('change', e => {
+    if (e.matches) closeDashboardNav();
+  });
 
   /* ---------- Category selection ---------- */
   $$('.cat-card').forEach(c => {
-    c.addEventListener('click', () => {
+    c.setAttribute('role', 'button');
+    c.setAttribute('tabindex', '0');
+    const selectCategory = () => {
       const parent = c.parentElement;
       parent.querySelectorAll('.cat-card').forEach(x => x.classList.remove('selected'));
       c.classList.add('selected');
+      parent.querySelectorAll('.cat-card').forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+    };
+    c.addEventListener('click', selectCategory);
+    c.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectCategory(); }
     });
   });
 
   /* ---------- Calendar ---------- */
   const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  let calDate = new Date(2026, 8, 1); // September 2026
-  let selectedDay = 24;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const currentToday = new Date(today);
+  let calDate = new Date(today.getFullYear(), today.getMonth(), 1);
+  let selectedDay = today.getDate();
 
   function renderCalendar() {
     const year = calDate.getFullYear();
@@ -563,8 +606,6 @@
     const startDow = first.getDay();
     const daysInMonth = last.getDate();
     const prevDays = new Date(year, month, 0).getDate();
-    const today = new Date();
-
     let html = DOW.map(d => `<div class="cal-dow">${d}</div>`).join('');
 
     // previous month tail
@@ -573,9 +614,11 @@
     }
     // current month
     for (let d = 1; d <= daysInMonth; d++) {
-      const isToday = today.getDate() === d && today.getMonth() === month && today.getFullYear() === year;
+      const date = new Date(year, month, d);
+      const isPast = date < currentToday;
+      const isToday = currentToday.getDate() === d && currentToday.getMonth() === month && currentToday.getFullYear() === year;
       const isSel = d === selectedDay;
-      html += `<button class="cal-day${isToday ? ' today' : ''}${isSel ? ' selected' : ''}" data-day="${d}">${d}</button>`;
+      html += `<button type="button" class="cal-day${isToday ? ' today' : ''}${isSel ? ' selected' : ''}" data-day="${d}"${isPast ? ' disabled aria-disabled="true" title="Past date"' : ''}>${d}</button>`;
     }
     // next month head
     const totalCells = startDow + daysInMonth;
@@ -595,28 +638,51 @@
   }
 
   $('[data-cal="prev"]').addEventListener('click', () => {
+    const previous = new Date(calDate.getFullYear(), calDate.getMonth() - 1, 1);
+    const currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    if (previous < currentMonth) return;
     calDate.setMonth(calDate.getMonth() - 1);
+    selectedDay = calDate.getMonth() === today.getMonth() && calDate.getFullYear() === today.getFullYear()
+      ? today.getDate()
+      : 1;
     renderCalendar();
   });
   $('[data-cal="next"]').addEventListener('click', () => {
     calDate.setMonth(calDate.getMonth() + 1);
+    selectedDay = calDate.getMonth() === today.getMonth() && calDate.getFullYear() === today.getFullYear()
+      ? today.getDate()
+      : 1;
     renderCalendar();
   });
   renderCalendar();
 
   /* ---------- Time slots ---------- */
   $$('.time-slot').forEach(s => {
-    s.addEventListener('click', () => {
+    s.setAttribute('role', 'button');
+    s.setAttribute('tabindex', '0');
+    const selectTime = () => {
       $$('.time-slot').forEach(x => x.classList.remove('selected'));
       s.classList.add('selected');
+      $$('.time-slot').forEach(x => x.setAttribute('aria-pressed', String(x === s)));
+    };
+    s.addEventListener('click', selectTime);
+    s.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectTime(); }
     });
   });
 
   /* ---------- Address selection ---------- */
   $$('.address-card').forEach(a => {
-    a.addEventListener('click', () => {
+    a.setAttribute('role', 'button');
+    a.setAttribute('tabindex', '0');
+    const selectAddress = () => {
       $$('.address-card').forEach(x => x.classList.remove('selected'));
       a.classList.add('selected');
+      $$('.address-card').forEach(x => x.setAttribute('aria-pressed', String(x === a)));
+    };
+    a.addEventListener('click', selectAddress);
+    a.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectAddress(); }
     });
   });
 
@@ -653,6 +719,60 @@
       $$('#history-list .history-item').forEach(i => {
         i.style.display = (f === 'all' || i.dataset.type === f) ? 'flex' : 'none';
       });
+    });
+  });
+
+  /* ---------- Map search and filters ---------- */
+  let mapFilter = 'all';
+  function applyMapFilters() {
+    const query = ($('#map-search')?.value || '').trim().toLowerCase();
+    $$('.location-card').forEach(card => {
+      const matchesType = mapFilter === 'all' || card.dataset.maptype === mapFilter;
+      const matchesSearch = !query || card.dataset.location.includes(query);
+      card.style.display = matchesType && matchesSearch ? 'flex' : 'none';
+    });
+  }
+  $$('#map-filters .filter-tab').forEach(t => {
+    t.addEventListener('click', () => {
+      $$('#map-filters .filter-tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      mapFilter = t.dataset.mapfilter;
+      applyMapFilters();
+    });
+  });
+  $('#map-search')?.addEventListener('input', applyMapFilters);
+
+  /* ---------- Prototype action feedback ---------- */
+  document.addEventListener('click', e => {
+    const actionElement = e.target.closest('[data-action]');
+    if (!actionElement) return;
+    const action = actionElement.dataset.action;
+    const messages = {
+      notifications: 'You have 2 new collection updates.',
+      help: 'Support is available through the Help & Support settings.',
+      call: 'Calling Budi Santoso…',
+      message: 'Opening your message with Budi Santoso…',
+      addresses: 'Address management is ready for your saved locations.',
+      payment: 'Your payment method is MTN Mobile Money.',
+      language: 'The dashboard is currently set to English.',
+      about: 'EcoTrack UG resident portal — version 1.0.0.',
+      directions: `Directions to ${actionElement.dataset.place || 'the selected location'} are ready.`
+    };
+    if (action === 'logout') {
+      if (window.confirm('Log out of EcoTrack UG?')) {
+        toast('Logged out of the demo.');
+      }
+      return;
+    }
+    if (messages[action]) toast(messages[action]);
+  });
+
+  $$('.settings-item[role="button"]').forEach(item => {
+    item.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        item.click();
+      }
     });
   });
 

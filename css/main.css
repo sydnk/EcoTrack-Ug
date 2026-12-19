@@ -176,3 +176,16 @@ p  { color: var(--muted); }
   .chatbot-window { bottom: 0 !important; right: 0 !important; width: 100% !important; max-width: 100% !important; height: 100vh !important; max-height: 100vh !important; border-radius: 0 !important; border: none !important; }
   .chatbot-toggle { bottom: 16px !important; right: 16px !important; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .chatbot-toggle,
+  .chatbot-window,
+  .message,
+  .quick-reply-btn {
+    transition: none !important;
+    animation: none !important;
+  }
+  .typing-indicator span {
+    animation: none !important;
+  }
+}

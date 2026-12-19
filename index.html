@@ -4,7 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EcoTrack UG — Kampala's waste, verified end to end</title>
-  <meta name="description" content="A closed-loop, AI-powered waste collection and eco-disposal platform for Kampala. Connecting residents, collectors, dumpsites and KCCA — from declaration to same-day climate impact." />
+  <meta name="description" content="An interactive prototype for a closed-loop waste collection and eco-disposal platform for Kampala." />
+  <meta property="og:title" content="EcoTrack UG — Kampala's waste, verified end to end" />
+  <meta property="og:description" content="Explore EcoTrack UG's interactive prototype for resident declarations, collector verification, disposal confirmation and climate accounting." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="EcoTrack UG — Kampala's waste, verified end to end" />
+  <meta name="twitter:description" content="A prototype for a verifiable closed-loop waste system in Kampala." />
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/index.css" />
 </head>
@@ -22,7 +28,7 @@
       <span>EcoTrack<span class="brand-suffix">UG</span></span>
     </a>
 
-    <button class="menu-toggle" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">
+    <button type="button" class="menu-toggle" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">
       <span></span><span></span><span></span>
     </button>
 
@@ -32,8 +38,7 @@
         <li><a href="features.html">The Platform</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
-        <li><a href="resident.html">Resident</a></li>
-        <li><a href="collector.html">Collector</a></li>
+        
       </ul>
       <a href="platform.html" class="btn btn-primary nav-cta">Try the live demo ↗</a>
       <a href="login.html" class="btn btn-ghost nav-cta">Log In</a>
@@ -52,12 +57,12 @@
       <p class="lead">
         EcoTrack UG connects residents, collectors, dumpsites and KCCA in one verified
         chain — from the moment a bag is declared to the climate impact it creates
-        the same day.
+        in a prototype demonstration.
       </p>
 
       <div class="hero-actions">
         <a href="platform.html" class="btn btn-primary">Explore the platform →</a>
-        <a href="about.html#loop" class="btn btn-outline">How the loop works</a>
+        <a href="#loop" class="btn btn-outline">How the loop works</a>
       </div>
 
       <div class="hero-assurances">
@@ -68,13 +73,13 @@
     </div>
 
     <div class="hero-visual">
-      <div class="float-chip one">📟 No smartphone needed</div>
-      <div class="float-chip two">✓ Chain of custody verified</div>
+      <div class="float-chip one" aria-hidden="true">📟 No smartphone needed</div>
+      <div class="float-chip two" aria-hidden="true">✓ Chain of custody verified</div>
 
       <div class="custody">
         <div class="custody-head">
           <div>
-            <div class="label">Chain of custody</div>
+            <h2 class="label">Chain of custody</h2>
             <div class="id">ET-04801</div>
           </div>
           <span class="pill" style="background:rgba(143,209,79,.18);color:var(--leaf)">Complete</span>
@@ -96,7 +101,7 @@
             <div class="step-dot">2</div>
             <div class="step-main">
               <strong>Verified at pickup</strong>
-              <small>CNN classification · 94% organics</small>
+              <small>Illustrative CNN classification · 94% organics</small>
             </div>
             <div class="step-time">08:15</div>
           </div>
@@ -105,7 +110,7 @@
             <div class="step-dot">3</div>
             <div class="step-main">
               <strong>Confirmed at disposal</strong>
-              <small>Kireka · 4.0 kg received · GPS logged</small>
+              <small>Kireka · 4.0 kg received · illustrative receipt</small>
             </div>
             <div class="step-time">09:38</div>
           </div>
@@ -114,7 +119,7 @@
             <div class="step-dot">4</div>
             <div class="step-main">
               <strong>Climate impact posted</strong>
-              <small>IPCC FOD model · same-day ledger entry</small>
+              <small>Illustrative IPCC FOD model · ledger entry</small>
             </div>
             <div class="step-time">09:39</div>
           </div>
@@ -240,8 +245,8 @@
         <div>
           <h3>IPCC FOD emissions estimation</h3>
           <p>Confirmed disposal masses feed a First-Order Decay model at the dumpsite:
-             methane generation, CO₂e conversion and diversion credits — posted to
-             the ledger the same day.</p>
+             methane generation, CO₂e conversion and diversion credits — demonstrated
+             with illustrative, provisional values.</p>
         </div>
         <div class="ai-meta">
           <span class="pill">IPCC · FOD</span>
@@ -277,7 +282,7 @@
         <h3>Resident web</h3>
         <p>Declare waste, attach a photo, track your collection and see your
            cumulative impact. Works on any browser.</p>
-        <span class="pill">Available now</span>
+        <span class="pill">Prototype preview</span>
       </div>
 
       <div class="channel-card">
@@ -286,8 +291,9 @@
         </div>
         <h3>USSD &amp; SMS</h3>
         <p>The full declaration and tracking journey on a feature phone.
-           No smartphone, no data bundle, no account required.</p>
-        <span class="pill">Available now</span>
+           The prototype demonstrates a smartphone-free journey without a live USSD
+           or SMS network.</p>
+        <span class="pill">Prototype preview</span>
       </div>
 
       <div class="channel-card">
@@ -297,7 +303,7 @@
         <h3>Collector console</h3>
         <p>Stream-separated routes, pickup verification and disposal confirmation.
            Built for formal crews and informal collectors alike.</p>
-        <span class="pill">Available now</span>
+        <span class="pill">Prototype preview</span>
       </div>
 
       <div class="channel-card">
@@ -307,7 +313,7 @@
         <h3>Admin &amp; KCCA dashboard</h3>
         <p>Division-level oversight, anomaly queues, archive search and
            exportable climate accounting.</p>
-        <span class="pill">Available now</span>
+        <span class="pill">Prototype preview</span>
       </div>
     </div>
   </div>
@@ -317,7 +323,7 @@
 <section class="stats-band">
   <div class="container stats-grid">
     <div class="stat-item"><strong>4</strong><span>AI layers, one closed loop</span></div>
-    <div class="stat-item"><strong>4</strong><span>Verification checkpoints</span></div>
+    <div class="stat-item"><strong>4</strong><span>Core verification checkpoints</span></div>
     <div class="stat-item"><strong>2</strong><span>Smartphone-free entry paths</span></div>
     <div class="stat-item"><strong>Same-day</strong><span>From disposal to impact ledger</span></div>
   </div>
@@ -343,8 +349,8 @@
       <div class="phase">
         <div class="phase-tag">Phase 02 · Next</div>
         <h3>Native resident &amp; collector apps</h3>
-        <p>Offline-first capture, camera-native CNN inference and GPS-stamped
-           handovers. Same backend, same verification chain.</p>
+        <p>Planned offline-first capture, on-device inference and GPS-stamped
+           handovers. Final implementation will use the same verification chain.</p>
       </div>
       <div class="phase">
         <div class="phase-tag">Phase 03 · Scale</div>
@@ -418,5 +424,6 @@
 </footer>
 
 <script src="app.js"></script>
+<script src="chatbot.js"></script>
 </body>
 </html>

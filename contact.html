@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact — EcoTrack UG</title>
   <meta name="description" content="Get in touch with EcoTrack UG — for residents, collectors, dumpsite operators, KCCA and partners in Kampala." />
+  <meta property="og:title" content="Contact — EcoTrack UG" />
+  <meta property="og:description" content="Explore the EcoTrack UG prototype and choose the role that matches your place in the waste chain." />
+  <meta property="og:type" content="website" />
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/contact.css" />
 </head>
@@ -13,7 +16,7 @@
 <header class="site-header">
   <div class="container nav-wrap">
     <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><span>EcoTrack<span class="brand-suffix">UG</span></span></a>
-    <button class="menu-toggle" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <button type="button" class="menu-toggle" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
@@ -23,7 +26,7 @@
         <li><a href="resident.html">Resident</a></li>
         <li><a href="collector.html">Collector</a></li>
       </ul>
-      <a href="platform.html" class="btn btn-primary nav-cta">Try the live demo ↗</a>
+      <a href="platform.html" class="btn btn-primary nav-cta">Try the interactive demo ↗</a>
       <a href="login.html" class="btn btn-ghost nav-cta">Log In</a>
       <a href="signup.html" class="btn btn-primary nav-cta">Get Started</a>
     </nav>
@@ -104,11 +107,11 @@
       <div class="form-row">
         <div class="field">
           <label for="name">Full name <span class="req">*</span></label>
-          <input id="name" name="name" type="text" autocomplete="name" required placeholder="e.g. Sarah Namusoke" />
+          <input id="name" name="name" type="text" autocomplete="name" minlength="2" aria-describedby="form-status" required placeholder="e.g. Sarah Namusoke" />
         </div>
         <div class="field">
           <label for="phone">Phone / WhatsApp <span class="req">*</span></label>
-          <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+256 7XX XXX XXX" />
+          <input id="phone" name="phone" type="tel" autocomplete="tel" pattern="(?:\+?256|0)(?:[0-9][ -]?){9,10}" title="Enter a Ugandan phone number, for example +256 700 000 000" aria-describedby="form-status" required placeholder="+256 7XX XXX XXX" />
         </div>
       </div>
 
@@ -141,7 +144,7 @@
 
       <div class="field">
         <label for="message">Your message <span class="req">*</span></label>
-        <textarea id="message" name="message" required placeholder="Tell us about your work, your area, or what you'd like to solve."></textarea>
+        <textarea id="message" name="message" minlength="10" aria-describedby="form-status" required placeholder="Tell us about your work, your area, or what you'd like to solve."></textarea>
       </div>
 
       <div class="form-foot">
@@ -182,6 +185,7 @@
 </footer>
 
 <script src="app.js"></script>
+<script src="chatbot.js"></script>
 <script>
 (function () {
   const TOPICS = {
@@ -215,6 +219,7 @@
   }
 
   role.addEventListener('change', () => applyRole(role.value));
+  role.setAttribute('aria-describedby', 'role-hint');
 
   // Deep-link from footer: contact.html?role=collector
   const preselect = new URLSearchParams(location.search).get('role');
@@ -228,9 +233,45 @@
   const status = document.getElementById('form-status');
   const btn = document.getElementById('submit-btn');
 
+  form.querySelectorAll('input, select, textarea').forEach(field => {
+    field.addEventListener('input', () => field.removeAttribute('aria-invalid'));
+    field.addEventListener('change', () => field.removeAttribute('aria-invalid'));
+  });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
+    status.style.display = 'none';
+    status.innerHTML = '';
+    form.querySelectorAll('[aria-invalid]').forEach(field => field.removeAttribute('aria-invalid'));
+
+    if (!role.value) {
+      role.setAttribute('aria-invalid', 'true');
+      role.focus();
+    }
+
+    const name = document.getElementById('name');
+    const phone = document.getElementById('phone');
+    const message = document.getElementById('message');
+    const subjectField = subject;
+    let firstInvalid = null;
+    [role, name, phone, subjectField, message].forEach(field => {
+      if (field && !field.checkValidity()) {
+        field.setAttribute('aria-invalid', 'true');
+        firstInvalid = firstInvalid || field;
+      }
+    });
+    if (!name.value.trim() || !message.value.trim()) {
+      const textField = !name.value.trim() ? name : message;
+      textField.setAttribute('aria-invalid', 'true');
+      firstInvalid = firstInvalid || textField;
+    }
+    if (firstInvalid || !form.checkValidity()) {
+      form.reportValidity();
+      if (firstInvalid) firstInvalid.focus();
+      status.style.display = 'flex';
+      status.innerHTML = '<span class="n-icon">!</span><span><strong>Please check the highlighted fields.</strong> No data was submitted.</span>';
+      return;
+    }
 
     btn.disabled = true;
     btn.textContent = 'Sending…';

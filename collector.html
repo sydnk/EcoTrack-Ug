@@ -20,7 +20,7 @@
       </span>
       <span>EcoTrack<span class="brand-suffix">UG</span></span>
     </a>
-    <button class="menu-toggle" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <button type="button" class="menu-toggle" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
@@ -52,9 +52,6 @@
       <li><a href="#disposal" data-view="disposal"><span class="icon">♻️</span> Disposal <span class="pill pill-clay" style="margin-left:auto">2</span></a></li>
       <li><a href="#exceptions" data-view="exceptions"><span class="icon">⚠️</span> Exceptions <span class="pill pill-danger" style="margin-left:auto">2</span></a></li>
       <li><a href="#shift" data-view="shift"><span class="icon"></span> Shift Summary</a></li>
-      <li style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);">
-        <a href="resident.html"><span class="icon">🏠</span> Resident view</a>
-      </li>
       <li><a href="index.html"><span class="icon">🌐</span> Public site</a></li>
     </ul>
   </aside>
@@ -62,13 +59,14 @@
   <main class="dash-main">
 
     <div class="dash-head">
+      <button type="button" class="dash-menu-toggle" id="dash-menu-toggle" aria-label="Open collector navigation" aria-expanded="false" aria-controls="dash-sidebar">☰</button>
       <div>
         <h1 id="view-title">Good morning, Budi 👋</h1>
         <div class="sub" id="view-sub">You have 3 pickups and 2 disposals pending.</div>
       </div>
       <div class="dash-head-actions">
-        <button class="icon-btn" aria-label="Notifications">🔔<span class="badge">5</span></button>
-        <button class="icon-btn" aria-label="Help">❓</button>
+        <button type="button" class="icon-btn" aria-label="Notifications" data-action="notifications">🔔<span class="badge">5</span></button>
+        <button type="button" class="icon-btn" aria-label="Help" data-action="help">❓</button>
       </div>
     </div>
 
@@ -79,8 +77,8 @@
         <div class="stat-card primary">
           <div>
             <div class="stat-label">Today's Collections</div>
-            <div class="stat-value">7</div>
-            <div class="stat-delta up">3 pending</div>
+            <div class="stat-value" id="collection-count">7</div>
+            <div class="stat-delta up" id="collection-pending">3 pending</div>
           </div>
           <div class="stat-icon">📦</div>
         </div>
@@ -103,8 +101,8 @@
         <div class="stat-card">
           <div>
             <div class="stat-label">Disposals Confirmed</div>
-            <div class="stat-value">4</div>
-            <div class="stat-delta up">2 awaiting</div>
+            <div class="stat-value" id="confirmed-count">4</div>
+            <div class="stat-delta up" id="confirmed-pending">2 awaiting</div>
           </div>
           <div class="stat-icon">♻️</div>
         </div>
@@ -114,7 +112,7 @@
         <div>
           <h3 style="margin-bottom:1rem">Next Pickup</h3>
           <div class="history-item">
-            <div class="history-icon" style="background:#e6f4d8;color:#3a7d1f"></div>
+            <div class="history-icon" style="background:#e6f4d8;color:#3a7d1f">🍃</div>
             <div class="h-main">
               <h4>ET-04807 · Organic · 4.2 kg</h4>
               <div class="h-meta">Plot 12, Melati Road · Nakawa · 09:00 AM</div>
@@ -141,7 +139,7 @@
 
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem">
         <h2 style="margin:0">Today's Route</h2>
-        <button class="seg-toggle" id="seg-toggle" aria-pressed="true">
+        <button type="button" class="seg-toggle" id="seg-toggle" aria-pressed="true">
           <span class="switch" aria-hidden="true"></span> Segregation-aware
         </button>
       </div>
@@ -182,20 +180,20 @@
       <h2 style="margin-bottom:1.5rem">Pickup Queue</h2>
 
       <div class="filter-tabs" id="pickup-filters">
-        <button class="filter-tab active" data-pfilter="pending">Pending (3)</button>
-        <button class="filter-tab" data-pfilter="verified">Verified (4)</button>
-        <button class="filter-tab" data-pfilter="all">All (7)</button>
+        <button type="button" class="filter-tab active" data-pfilter="pending">Pending (3)</button>
+        <button type="button" class="filter-tab" data-pfilter="verified">Verified (4)</button>
+        <button type="button" class="filter-tab" data-pfilter="all">All (7)</button>
       </div>
 
       <div id="pickup-list">
 
         <div class="history-item" data-pstatus="pending">
-          <div class="history-icon" style="background:#e6f4d8;color:#3a7d1f"></div>
+          <div class="history-icon" style="background:#e6f4d8;color:#3a7d1f">🍃</div>
           <div class="h-main">
             <h4>ET-04807 · Organic · 4.2 kg</h4>
             <div class="h-meta">Plot 12, Melati Road · Nakawa · 09:00 AM · CNN: 94%</div>
           </div>
-          <button class="btn btn-primary btn-sm" data-action="verify" data-id="ET-04807">Verify →</button>
+          <button type="button" class="btn btn-primary btn-sm" data-action="verify" data-id="ET-04807">Verify →</button>
         </div>
 
         <div class="history-item" data-pstatus="pending">
@@ -204,7 +202,7 @@
             <h4>ET-04808 · Plastic · 2.1 kg</h4>
             <div class="h-meta">Plot 8, Kampala Road · Central · 09:30 AM · CNN: 96%</div>
           </div>
-          <button class="btn btn-primary btn-sm" data-action="verify" data-id="ET-04808">Verify →</button>
+          <button type="button" class="btn btn-primary btn-sm" data-action="verify" data-id="ET-04808">Verify →</button>
         </div>
 
         <div class="history-item" data-pstatus="pending">
@@ -213,11 +211,11 @@
             <h4>ET-04809 · Paper · 3.2 kg</h4>
             <div class="h-meta">Plot 22, Rubaga Road · Rubaga · 10:00 AM · CNN: 88%</div>
           </div>
-          <button class="btn btn-primary btn-sm" data-action="verify" data-id="ET-04809">Verify →</button>
+          <button type="button" class="btn btn-primary btn-sm" data-action="verify" data-id="ET-04809">Verify →</button>
         </div>
 
         <div class="history-item" data-pstatus="verified" style="display:none">
-          <div class="history-icon" style="background:#e6f4d8;color:#3a7d1f"></div>
+          <div class="history-icon" style="background:#e6f4d8;color:#3a7d1f">🍃</div>
           <div class="h-main">
             <h4>ET-04801 · Organic · 4.0 kg</h4>
             <div class="h-meta">Nakawa · Verified 08:15 AM · Awaiting disposal</div>
@@ -226,7 +224,7 @@
         </div>
 
         <div class="history-item" data-pstatus="verified" style="display:none">
-          <div class="history-icon" style="background:#dbeafe;color:#1d4ed8"></div>
+          <div class="history-icon" style="background:#dbeafe;color:#1d4ed8">🧴</div>
           <div class="h-main">
             <h4>ET-04802 · Plastic · 2.0 kg</h4>
             <div class="h-meta">Rubaga · Verified 08:45 AM · Awaiting disposal</div>
@@ -235,7 +233,7 @@
         </div>
 
         <div class="history-item" data-pstatus="verified" style="display:none">
-          <div class="history-icon" style="background:#ede9fe;color:#6d28d9"></div>
+          <div class="history-icon" style="background:#ede9fe;color:#6d28d9">🍾</div>
           <div class="h-main">
             <h4>ET-04803 · Glass · 1.1 kg</h4>
             <div class="h-meta">Makindye · Verified 09:00 AM · Awaiting disposal</div>
@@ -285,9 +283,9 @@
           </div>
           <div class="field" style="margin-bottom:1rem">
             <label>Received mass (kg)</label>
-            <input type="number" step="0.1" value="4.0" data-mass="ET-04801" />
+            <input type="number" min="0.1" max="200" step="0.1" value="4.0" data-mass="ET-04801" />
           </div>
-          <button class="btn btn-primary btn-sm" data-action="dispose" data-id="ET-04801">Confirm Disposal →</button>
+          <button type="button" class="btn btn-primary btn-sm" data-action="dispose" data-id="ET-04801">Confirm Disposal →</button>
         </div>
 
         <div class="trip-card">
@@ -308,9 +306,9 @@
           </div>
           <div class="field" style="margin-bottom:1rem">
             <label>Received mass (kg)</label>
-            <input type="number" step="0.1" value="2.0" data-mass="ET-04802" />
+            <input type="number" min="0.1" max="200" step="0.1" value="2.0" data-mass="ET-04802" />
           </div>
-          <button class="btn btn-primary btn-sm" data-action="dispose" data-id="ET-04802">Confirm Disposal →</button>
+          <button type="button" class="btn btn-primary btn-sm" data-action="dispose" data-id="ET-04802">Confirm Disposal →</button>
         </div>
 
       </div>
@@ -328,8 +326,8 @@
         </div>
         <p>Declared 2.4 kg, verified 9.6 kg — 300% variance. Possible scale error or mixed load.</p>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap">
-          <button class="btn btn-outline btn-sm" data-action="resolve" data-id="ET-04806">Mark reviewed</button>
-          <button class="btn btn-ghost btn-sm">Add note</button>
+          <button type="button" class="btn btn-outline btn-sm" data-action="resolve" data-id="ET-04806">Mark reviewed</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="note" data-id="ET-04806">Add note</button>
         </div>
       </div>
 
@@ -340,8 +338,8 @@
         </div>
         <p>Classification confidence 72% — below the 75% review threshold. Manual verification recommended.</p>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap">
-          <button class="btn btn-outline btn-sm" data-action="resolve" data-id="ET-04804">Mark reviewed</button>
-          <button class="btn btn-ghost btn-sm">Re-classify</button>
+          <button type="button" class="btn btn-outline btn-sm" data-action="resolve" data-id="ET-04804">Mark reviewed</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="reclassify" data-id="ET-04804">Re-classify</button>
         </div>
       </div>
 
@@ -389,7 +387,7 @@
           <div class="h-right"><div class="h-mass">12.2 kg</div></div>
         </div>
         <div class="history-item">
-          <div class="history-icon" style="background:#dbeafe;color:#1d4ed8"></div>
+          <div class="history-icon" style="background:#dbeafe;color:#1d4ed8">🧴</div>
           <div class="h-main"><h4>Plastic</h4></div>
           <div class="h-right"><div class="h-mass">6.1 kg</div></div>
         </div>
@@ -411,8 +409,8 @@
       </div>
 
       <div style="margin-top:2rem;display:flex;gap:.75rem;flex-wrap:wrap">
-        <button class="btn btn-primary">End Shift →</button>
-        <button class="btn btn-outline">Export shift report</button>
+        <button type="button" class="btn btn-primary" data-action="end-shift">End Shift →</button>
+        <button type="button" class="btn btn-outline" data-action="export-shift">Export shift report</button>
       </div>
     </section>
 
@@ -422,11 +420,16 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="app.js"></script>
+<script src="chatbot.js"></script>
 <script>
 (function () {
   const $ = s => document.querySelector(s);
   const $$ = s => Array.from(document.querySelectorAll(s));
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const verifiedIds = new Set(['ET-04801','ET-04802','ET-04803','ET-04804']);
+  const disposedIds = new Set();
+  const resolvedIds = new Set();
 
   const TITLES = {
     dashboard: ['Good morning, Budi 👋', 'You have 3 pickups and 2 disposals pending.'],
@@ -443,8 +446,11 @@
     const [t, s] = TITLES[name] || ['', ''];
     $('#view-title').textContent = t;
     $('#view-sub').textContent = s;
-    try { history.replaceState(null, '', '#' + name); } catch (_) {}
+    if (location.hash !== '#' + name) {
+      try { history.pushState({ view: name }, '', '#' + name); } catch (_) {}
+    }
     window.scrollTo(0, 0);
+    closeDashboardNav();
   }
 
   $$('#dash-nav a[data-view]').forEach(a => {
@@ -456,6 +462,26 @@
 
   const initial = location.hash.replace('#', '');
   if (TITLES[initial]) activateView(initial);
+  window.addEventListener('popstate', () => {
+    const name = location.hash.replace('#', '');
+    if (TITLES[name]) activateView(name);
+  });
+
+  /* ---------- Mobile dashboard navigation ---------- */
+  const sidebar = $('#dash-sidebar');
+  const menuButton = $('#dash-menu-toggle');
+  function closeDashboardNav() {
+    sidebar.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
+  }
+  menuButton.addEventListener('click', () => {
+    const open = !sidebar.classList.contains('open');
+    sidebar.classList.toggle('open', open);
+    menuButton.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeDashboardNav();
+  });
 
   /* ---------- Segregation toggle ---------- */
   const segToggle = $('#seg-toggle');
@@ -521,6 +547,7 @@
     t.addEventListener('click', () => {
       $$('#pickup-filters .filter-tab').forEach(x => x.classList.remove('active'));
       t.classList.add('active');
+      $$('#pickup-filters .filter-tab').forEach(x => x.setAttribute('aria-pressed', String(x === t)));
       const f = t.dataset.pfilter;
       $$('#pickup-list .history-item').forEach(i => {
         if (f === 'all') i.style.display = 'flex';
@@ -530,15 +557,33 @@
   });
 
   /* ---------- Verify action ---------- */
+  function syncDashboard() {
+    const pendingRows = $$('#pickup-list .history-item[data-pstatus="pending"]').filter(row => row.style.display !== 'none');
+    const pendingCount = $$('#pickup-list .history-item[data-pstatus="pending"]').length;
+    const verifiedCount = $$('#pickup-list .history-item[data-pstatus="verified"]').length;
+    $('#collection-pending').textContent = `${pendingCount} pending`;
+    $('#confirmed-pending').textContent = `${Math.max(0, 2 - disposedIds.size)} awaiting`;
+    $('#confirmed-count').textContent = String(4 + disposedIds.size);
+    $$('#pickup-filters .filter-tab').forEach(tab => {
+      if (tab.dataset.pfilter === 'pending') tab.textContent = `Pending (${pendingCount})`;
+      if (tab.dataset.pfilter === 'verified') tab.textContent = `Verified (${verifiedCount})`;
+      if (tab.dataset.pfilter === 'all') tab.textContent = `All (${pendingCount + verifiedCount})`;
+    });
+  }
+  syncDashboard();
+
   document.addEventListener('click', e => {
     const btn = e.target.closest('[data-action="verify"]');
     if (btn) {
       const id = btn.dataset.id;
       const row = btn.closest('.history-item');
       row.dataset.pstatus = 'verified';
+      row.dataset.verified = 'true';
+      verifiedIds.add(id);
       btn.replaceWith(Object.assign(document.createElement('span'), {
         className: 'h-status status-collected', textContent: 'Verified'
       }));
+      syncDashboard();
       toast(`${id} verified at pickup. Move to Disposal view to confirm.`);
       return;
     }
@@ -547,9 +592,22 @@
     if (disposeBtn) {
       const id = disposeBtn.dataset.id;
       const card = disposeBtn.closest('.trip-card');
+      const massInput = card.querySelector('[data-mass]');
+      const mass = parseFloat(massInput?.value);
+      if (!Number.isFinite(mass) || mass <= 0 || mass > 200) {
+        if (massInput) {
+          massInput.setAttribute('aria-invalid', 'true');
+          massInput.focus();
+        }
+        toast('Enter a valid received mass greater than zero.');
+        return;
+      }
+      massInput.removeAttribute('aria-invalid');
+      disposedIds.add(id);
       card.style.opacity = '.5';
       disposeBtn.textContent = '✓ Confirmed';
       disposeBtn.disabled = true;
+      syncDashboard();
       toast(`${id} confirmed at disposal. Chain closed.`);
       return;
     }
@@ -558,11 +616,48 @@
     if (resolveBtn) {
       const id = resolveBtn.dataset.id;
       const card = resolveBtn.closest('.exception-card');
+      resolvedIds.add(id);
       card.style.opacity = '.5';
       resolveBtn.textContent = '✓ Reviewed';
       resolveBtn.disabled = true;
       toast(`${id} marked as reviewed.`);
       return;
+    }
+
+    const noteBtn = e.target.closest('[data-action="note"]');
+    if (noteBtn) {
+      const note = window.prompt(`Add a review note for ${noteBtn.dataset.id}:`);
+      if (note?.trim()) toast(`Note added to ${noteBtn.dataset.id}.`);
+      return;
+    }
+
+    const reclassifyBtn = e.target.closest('[data-action="reclassify"]');
+    if (reclassifyBtn) {
+      toast(`${reclassifyBtn.dataset.id} sent for manual re-classification.`);
+      return;
+    }
+
+    if (e.target.closest('[data-action="notifications"]')) toast('You have 5 collector updates.');
+    if (e.target.closest('[data-action="help"]')) toast('Use the queue, route, and disposal views to complete the shift.');
+    if (e.target.closest('[data-action="end-shift"]')) {
+      if (window.confirm('End this shift?')) toast('Shift ended. Summary is ready.');
+    }
+    if (e.target.closest('[data-action="export-shift"]')) {
+      const rows = [
+        ['record_id','status'],
+        ...Array.from(verifiedIds).map(id => [id, disposedIds.has(id) ? 'disposed' : 'verified']),
+        ...Array.from(resolvedIds).map(id => [id, 'reviewed'])
+      ];
+      const csv = rows.map(row => row.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+      const url = URL.createObjectURL(new Blob([csv], { type:'text/csv;charset=utf-8' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'ecotrack-collector-shift.csv';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast('Shift report exported.');
     }
   });
 

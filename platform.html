@@ -20,8 +20,7 @@
         <li><a href="features.html">The Platform</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
-        <li><a href="resident.html">Resident</a></li>
-        <li><a href="collector.html">Collector</a></li>
+        
       </ul>
       <a href="platform.html" class="btn btn-primary nav-cta">Try the live demo ↗</a>
       <a href="login.html" class="btn btn-ghost nav-cta">Log In</a>
@@ -63,19 +62,19 @@
       <div class="rail-step"><span class="count" id="count-disposed">0</span> Disposed</div>
       <span class="rail-step arrow">→</span>
       <div class="rail-step"><span class="count" id="count-impact">0</span> Impact posted</div>
-      <button class="btn btn-outline btn-sm rail-reset" data-action="reset">↺ Reset demo</button>
+      <button type="button" class="btn btn-outline btn-sm rail-reset" data-action="reset" aria-label="Reset the interactive demo">↺ Reset demo</button>
     </div>
 
     <!-- ROLE TABS -->
     <div class="role-tabs" role="tablist" aria-label="Platform role">
-      <button class="role-tab" role="tab" id="tab-resident" aria-controls="panel-resident" aria-selected="true" data-role="resident"><span class="tab-num">01</span> Resident</button>
-      <button class="role-tab" role="tab" id="tab-ussd" aria-controls="panel-ussd" aria-selected="false" data-role="ussd"><span class="tab-num">02</span> USSD / SMS</button>
-      <button class="role-tab" role="tab" id="tab-collector" aria-controls="panel-collector" aria-selected="false" data-role="collector"><span class="tab-num">03</span> Collector</button>
-      <button class="role-tab" role="tab" id="tab-admin" aria-controls="panel-admin" aria-selected="false" data-role="admin"><span class="tab-num">04</span> Admin / KCCA</button>
+      <button type="button" class="role-tab" role="tab" id="tab-resident" aria-controls="panel-resident" aria-selected="true" data-role="resident"><span class="tab-num">01</span> Resident</button>
+      <button type="button" class="role-tab" role="tab" id="tab-ussd" aria-controls="panel-ussd" aria-selected="false" data-role="ussd"><span class="tab-num">02</span> USSD / SMS</button>
+      <button type="button" class="role-tab" role="tab" id="tab-collector" aria-controls="panel-collector" aria-selected="false" data-role="collector"><span class="tab-num">03</span> Collector</button>
+      <button type="button" class="role-tab" role="tab" id="tab-admin" aria-controls="panel-admin" aria-selected="false" data-role="admin"><span class="tab-num">04</span> Admin / KCCA</button>
     </div>
 
     <!-- ============ RESIDENT ============ -->
-    <div class="role-panel active" id="panel-resident" role="tabpanel" aria-labelledby="tab-resident">
+    <div class="role-panel active" id="panel-resident" role="tabpanel" aria-labelledby="tab-resident" tabindex="-1">
       <div class="panel-grid">
 
         <div class="card">
@@ -96,9 +95,9 @@
             <div class="field">
               <label>Optional · simulate a waste photo</label>
               <div class="sample-picker">
-                <button class="sample-btn" data-sample="food"> Food scraps</button>
-                <button class="sample-btn" data-sample="plastic">🧴 Plastic bottles</button>
-                <button class="sample-btn" data-sample="mixed">🗑 Mixed bag</button>
+                <button type="button" class="sample-btn" data-sample="food" aria-pressed="false"> Food scraps</button>
+                <button type="button" class="sample-btn" data-sample="plastic" aria-pressed="false">🧴 Plastic bottles</button>
+                <button type="button" class="sample-btn" data-sample="mixed" aria-pressed="false">🗑 Mixed bag</button>
               </div>
               <div class="hint">Try the mixed bag — it triggers a low-confidence review flag.</div>
             </div>
@@ -164,7 +163,7 @@
     </div>
 
     <!-- ============ USSD ============ -->
-    <div class="role-panel" id="panel-ussd" role="tabpanel" aria-labelledby="tab-ussd">
+    <div class="role-panel" id="panel-ussd" role="tabpanel" aria-labelledby="tab-ussd" tabindex="-1" aria-hidden="true" hidden>
       <div class="ussd-layout">
 
         <div class="phone">
@@ -175,20 +174,20 @@
           </div>
           <div class="ussd-screen" id="ussd-screen" aria-live="polite"></div>
           <div class="ussd-softkeys">
-            <button data-action="ussd-back">← Back</button>
+            <button type="button" data-action="ussd-back" aria-label="Go back in the USSD menu">← Back</button>
             <span>EcoTrack UG</span>
-            <button data-action="ussd-send">Send ✓</button>
+            <button type="button" data-action="ussd-send" aria-label="Send USSD response">Send ✓</button>
           </div>
           <div class="ussd-input-row">
             <input id="ussd-input" type="text" inputmode="text" autocomplete="off"
                    aria-label="USSD response" placeholder="Type a menu number…" />
-            <button data-action="ussd-send">Send</button>
+            <button type="button" data-action="ussd-send" aria-label="Send USSD response">Send</button>
           </div>
           <div class="keypad" aria-label="Keypad">
-            <button class="key" data-key="1">1</button><button class="key" data-key="2">2</button><button class="key" data-key="3">3</button>
-            <button class="key" data-key="4">4</button><button class="key" data-key="5">5</button><button class="key" data-key="6">6</button>
-            <button class="key" data-key="7">7</button><button class="key" data-key="8">8</button><button class="key" data-key="9">9</button>
-            <button class="key" data-key="*">*</button><button class="key" data-key="0">0</button><button class="key" data-key="#">#</button>
+            <button type="button" class="key" data-key="1" aria-label="Key 1">1</button><button type="button" class="key" data-key="2" aria-label="Key 2">2</button><button type="button" class="key" data-key="3" aria-label="Key 3">3</button>
+            <button type="button" class="key" data-key="4" aria-label="Key 4">4</button><button type="button" class="key" data-key="5" aria-label="Key 5">5</button><button type="button" class="key" data-key="6" aria-label="Key 6">6</button>
+            <button type="button" class="key" data-key="7" aria-label="Key 7">7</button><button type="button" class="key" data-key="8" aria-label="Key 8">8</button><button type="button" class="key" data-key="9" aria-label="Key 9">9</button>
+            <button type="button" class="key" data-key="*" aria-label="Asterisk key">*</button><button type="button" class="key" data-key="0" aria-label="Key 0">0</button><button type="button" class="key" data-key="#" aria-label="Hash key">#</button>
           </div>
         </div>
 
@@ -211,7 +210,7 @@
                 requirements and the same climate ledger entry as a smartphone
                 declaration. The only difference is the interface — not the trust model.
               </p>
-              <div class="notice warn" style="margin-top:1rem">
+              <div class="notice warn" id="climate-param-help" style="margin-top:1rem">
                 <span class="n-icon">!</span>
                 <span>This is a <strong>browser simulation</strong>. A production USSD
                 service requires a telco gateway (MTN/Airtel), an SS7/XML endpoint and
@@ -225,14 +224,14 @@
     </div>
 
     <!-- ============ COLLECTOR ============ -->
-    <div class="role-panel" id="panel-collector" role="tabpanel" aria-labelledby="tab-collector">
+    <div class="role-panel" id="panel-collector" role="tabpanel" aria-labelledby="tab-collector" tabindex="-1" aria-hidden="true" hidden>
       <div class="panel-grid">
 
         <div>
           <div class="card">
             <div class="card-head">
               <div><h3>Today's route</h3><div class="sub">Collector C-12 · Kampala</div></div>
-              <button class="seg-toggle" id="seg-toggle" data-action="toggle-routing" aria-pressed="true">
+              <button type="button" class="seg-toggle" id="seg-toggle" data-action="toggle-routing" aria-pressed="true">
                 <span class="switch" aria-hidden="true"></span> Segregation-aware
               </button>
             </div>
@@ -270,13 +269,13 @@
     </div>
 
     <!-- ============ ADMIN ============ -->
-    <div class="role-panel" id="panel-admin" role="tabpanel" aria-labelledby="tab-admin">
+    <div class="role-panel" id="panel-admin" role="tabpanel" aria-labelledby="tab-admin" tabindex="-1" aria-hidden="true" hidden>
       <div class="card">
         <div class="card-head">
           <div><h3>City oversight</h3><div class="sub">KCCA / EcoTrack admin · all divisions</div></div>
           <div style="display:flex;gap:.5rem;flex-wrap:wrap">
-            <button class="btn btn-outline btn-sm" data-action="export-csv">↓ Export archive</button>
-            <button class="btn btn-primary btn-sm" data-action="run-accounting">Run climate accounting →</button>
+            <button type="button" class="btn btn-outline btn-sm" data-action="export-csv" aria-label="Export archive as CSV">↓ Export archive</button>
+            <button type="button" class="btn btn-primary btn-sm" data-action="run-accounting">Run climate accounting →</button>
           </div>
         </div>
         <div class="card-body">
@@ -304,6 +303,7 @@
                      placeholder="Search by ID, division, stream, channel or stage…"
                      aria-label="Search archive" />
               <div class="ledger" id="archive-ledger" style="margin-top:1rem"></div>
+              <div id="archive-status" class="sr-only" role="status" aria-live="polite"></div>
             </div>
           </div>
         </div>
@@ -317,12 +317,12 @@
             <div class="card-body">
 
               <div class="param-grid">
-                <div class="param"><label for="p-orgfrac">f_org</label><input id="p-orgfrac" type="number" step="0.01" min="0" max="1" value="0.55" /></div>
-                <div class="param"><label for="p-doc">DOC</label><input id="p-doc" type="number" step="0.01" min="0" max="1" value="0.15" /></div>
-                <div class="param"><label for="p-docf">DOC_f</label><input id="p-docf" type="number" step="0.01" min="0" max="1" value="0.50" /></div>
-                <div class="param"><label for="p-mcf">MCF</label><input id="p-mcf" type="number" step="0.01" min="0" max="1" value="0.40" /></div>
-                <div class="param"><label for="p-fod">FOD</label><input id="p-fod" type="number" step="0.01" min="0" max="1" value="0.90" /></div>
-                <div class="param"><label for="p-gwp">GWP CH₄</label><input id="p-gwp" type="number" step="1" min="1" value="28" /></div>
+                <div class="param"><label for="p-orgfrac">f_org</label><input id="p-orgfrac" type="number" step="0.01" min="0" max="1" value="0.55" aria-describedby="climate-param-help" /></div>
+                <div class="param"><label for="p-doc">DOC</label><input id="p-doc" type="number" step="0.01" min="0" max="1" value="0.15" aria-describedby="climate-param-help" /></div>
+                <div class="param"><label for="p-docf">DOC_f</label><input id="p-docf" type="number" step="0.01" min="0" max="1" value="0.50" aria-describedby="climate-param-help" /></div>
+                <div class="param"><label for="p-mcf">MCF</label><input id="p-mcf" type="number" step="0.01" min="0" max="1" value="0.40" aria-describedby="climate-param-help" /></div>
+                <div class="param"><label for="p-fod">FOD</label><input id="p-fod" type="number" step="0.01" min="0" max="1" value="0.90" aria-describedby="climate-param-help" /></div>
+                <div class="param"><label for="p-gwp">GWP CH₄</label><input id="p-gwp" type="number" step="1" min="1" value="28" aria-describedby="climate-param-help" /></div>
               </div>
 
               <div class="climate-output" id="climate-output"></div>
@@ -376,5 +376,6 @@ GWP     100-year global warming potential for CH₄
 
 <script src="app.js"></script>
 <script src="prototype.js"></script>
+<script src="chatbot.js"></script>
 </body>
 </html>

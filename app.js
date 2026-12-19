@@ -10,6 +10,12 @@
     toggle.setAttribute('aria-expanded', String(open));
   }
 
+  const page = location.pathname.split('/').pop() || 'index.html';
+  nav.querySelectorAll('.nav-links a').forEach(link => {
+    const target = link.getAttribute('href')?.split('#')[0];
+    if (target === page) link.classList.add('active');
+  });
+
   toggle.addEventListener('click', () => {
     setOpen(!nav.classList.contains('is-open'));
   });

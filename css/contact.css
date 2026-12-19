@@ -18,6 +18,15 @@
 .form-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: .5rem; }
 .form-foot small { font-size: .75rem; color: var(--muted); }
 
+.contact-form [aria-invalid="true"] {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.contact-form [aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 4px rgba(184,67,58,.12);
+}
+
 @media (max-width: 1000px) {
   .contact-grid { grid-template-columns: 1fr; }
 }

@@ -62,28 +62,28 @@
     return [
       { id:'ET-04801', zone:'Nakawa',  stream:'organics',    declaredKg:4.2,
         verifiedKg:4.0, verifiedStream:'organics', confidence:.94,
-        channel:'USSD', stage:'impact', dumpsite:'Kireka', time:'06:42', resolved:false },
+        channel:'USSD', stage:'impact', dumpsite:'Kireka', time:'06:42', resolved:false, resolvedCodes:[] },
 
       { id:'ET-04802', zone:'Rubaga',  stream:'recyclables', declaredKg:2.1,
         verifiedKg:2.0, verifiedStream:'recyclables', confidence:.96,
-        channel:'Web', stage:'impact', dumpsite:'Ngetta', time:'07:05', resolved:false },
+        channel:'Web', stage:'impact', dumpsite:'Ngetta', time:'07:05', resolved:false, resolvedCodes:[] },
 
       { id:'ET-04803', zone:'Makindye',stream:'residual',    declaredKg:6.0,
         verifiedKg:5.8, verifiedStream:'residual', confidence:.88,
-        channel:'Web', stage:'disposed', dumpsite:'Kireka', time:'07:20', resolved:false },
+        channel:'Web', stage:'disposed', dumpsite:'Kireka', time:'07:20', resolved:false, resolvedCodes:[] },
 
       { id:'ET-04804', zone:'Kawempe', stream:'organics',    declaredKg:3.5,
         verifiedKg:3.4, verifiedStream:'organics', confidence:.72,
-        channel:'USSD', stage:'verified', dumpsite:null, time:'07:40', resolved:false },
+        channel:'USSD', stage:'verified', dumpsite:null, time:'07:40', resolved:false, resolvedCodes:[] },
 
       { id:'ET-04805', zone:'Central', stream:'recyclables', declaredKg:1.8,
         verifiedKg:null, verifiedStream:null, confidence:null,
-        channel:'Web', stage:'declared', dumpsite:null, time:'08:02', resolved:false },
+        channel:'Web', stage:'declared', dumpsite:null, time:'08:02', resolved:false, resolvedCodes:[] },
 
       // Deliberate anomaly: verified mass far exceeds declaration
       { id:'ET-04806', zone:'Lubaga',  stream:'organics',    declaredKg:2.4,
         verifiedKg:9.6, verifiedStream:'organics', confidence:.81,
-        channel:'USSD', stage:'impact', dumpsite:'Kireka', time:'08:15', resolved:false }
+        channel:'USSD', stage:'impact', dumpsite:'Kireka', time:'08:15', resolved:false, resolvedCodes:[] }
     ];
   }
 
@@ -110,13 +110,27 @@
   /* ---------- Tabs ---------- */
 
   function activateRole(role, updateHash = true) {
-    $$('.role-tab').forEach(t =>
-      t.setAttribute('aria-selected', String(t.dataset.role === role)));
-    $$('.role-panel').forEach(p =>
-      p.classList.toggle('active', p.id === 'panel-' + role));
+    $$('.role-tab').forEach(t => {
+      const active = t.dataset.role === role;
+      t.setAttribute('aria-selected', String(active));
+      t.tabIndex = active ? 0 : -1;
+    });
+    $$('.role-panel').forEach(p => {
+      const active = p.id === 'panel-' + role;
+      p.classList.toggle('active', active);
+      p.hidden = !active;
+      p.setAttribute('aria-hidden', String(!active));
+      p.tabIndex = active ? 0 : -1;
+    });
     if (updateHash) {
-      try { history.replaceState(null, '', '#' + role); } catch (_) {}
+      if (location.hash !== '#' + role) {
+        try { history.pushState({ role }, '', '#' + role); } catch (_) {}
+      }
     }
+    requestAnimationFrame(() => {
+      const panel = $('#panel-' + role);
+      if (panel) panel.focus({ preventScroll: true });
+    });
   }
 
   $$('.role-tab').forEach(tab => {
@@ -129,6 +143,15 @@
       if (e.key === 'ArrowLeft')  target = tabs[(i - 1 + tabs.length) % tabs.length];
       if (target) { e.preventDefault(); target.focus(); target.click(); }
     });
+
+    function syncRoleFromHash() {
+      const role = location.hash.replace('#', '');
+      if (['resident','ussd','collector','admin'].includes(role)) {
+        activateRole(role, false);
+      }
+    }
+    window.addEventListener('hashchange', syncRoleFromHash);
+    window.addEventListener('popstate', syncRoleFromHash);
   });
 
   /* ---------- Resident: CNN simulation ---------- */
@@ -176,8 +199,11 @@
   $$('.sample-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       selectedSample = selectedSample === btn.dataset.sample ? null : btn.dataset.sample;
-      $$('.sample-btn').forEach(b =>
-        b.classList.toggle('selected', b.dataset.sample === selectedSample));
+      $$('.sample-btn').forEach(b => {
+        const active = b.dataset.sample === selectedSample;
+        b.classList.toggle('selected', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
       renderCNN();
     });
   });
@@ -205,7 +231,8 @@
       stage: 'declared',
       dumpsite: null,
       time: new Date().toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' }),
-      resolved: false
+      resolved: false,
+      resolvedCodes: []
     };
 
     records.push(record);
@@ -269,7 +296,9 @@
   function readParams() {
     const num = id => {
       const v = parseFloat($(id).value);
-      return Number.isFinite(v) ? v : 0;
+      if (!Number.isFinite(v)) return 0;
+      if (id === '#p-gwp') return Math.max(1, v);
+      return Math.min(1, Math.max(0, v));
     };
     return {
       orgfrac: num('#p-orgfrac'),
@@ -312,7 +341,9 @@
 
   // Block accounting on records with unresolved high-severity anomalies
   function eligibleForAccounting(r) {
-    return !anomaliesFor(r).some(a => a.severity === 'high' && !r.resolved);
+    const resolvedCodes = r.resolvedCodes || (r.resolved ? anomaliesFor(r).map(a => a.code) : []);
+    return !anomaliesFor(r).some(a =>
+      a.severity === 'high' && !resolvedCodes.includes(a.code));
   }
 
   function runAccounting() {
@@ -468,7 +499,7 @@
                 ? 'No image supplied — self-declared. Verify physically at pickup.'
                 : `Resident CNN confidence: ${Math.round(r.confidence * 100)}%`}
             </div>
-            <button class="btn btn-primary btn-sm" data-action="verify" data-id="${r.id}">
+            <button type="button" class="btn btn-primary btn-sm" data-action="verify" data-id="${r.id}">
               Verify &amp; collect →
             </button>
           </div>`).join('')
@@ -491,7 +522,7 @@
               <select data-dispose-site="${r.id}" aria-label="Disposal point for ${r.id}">
                 ${DUMPSITES.map(d => `<option>${d}</option>`).join('')}
               </select>
-              <button class="btn btn-outline btn-sm" data-action="dispose" data-id="${r.id}">
+              <button type="button" class="btn btn-outline btn-sm" data-action="dispose" data-id="${r.id}">
                 Confirm disposal
               </button>
             </div>
@@ -552,12 +583,13 @@
       anomaliesFor(r).forEach(a => allFlags.push({ r, a }));
     });
 
-    const unresolved = allFlags.filter(x => !x.r.resolved);
+    const unresolved = allFlags.filter(({r,a}) =>
+      !(r.resolvedCodes || []).includes(a.code));
     $('#anomaly-count').textContent = `${unresolved.length} flags`;
 
     $('#anomaly-list').innerHTML = allFlags.length
       ? allFlags.map(({ r, a }) => `
-          <div class="anomaly-item ${r.resolved ? 'resolved' : ''}">
+          <div class="anomaly-item ${(r.resolvedCodes || []).includes(a.code) ? 'resolved' : ''}">
             <span class="pill ${a.severity === 'high' ? 'pill-danger' : 'pill-warn'}">${a.severity}</span>
             <div>
               <div class="anomaly-text">
@@ -566,9 +598,9 @@
               </div>
               <div class="anomaly-code">${a.code} · ${esc(r.zone)}</div>
             </div>
-            ${r.resolved
+            ${(r.resolvedCodes || []).includes(a.code)
               ? '<span class="pill">Resolved</span>'
-              : `<button class="btn btn-outline btn-sm" data-action="resolve" data-id="${r.id}">Resolve</button>`}
+              : `<button type="button" class="btn btn-outline btn-sm" data-action="resolve" data-id="${r.id}" data-code="${a.code}">Resolve</button>`}
           </div>`).join('')
       : '<div class="empty"><div class="empty-icon">✓</div>No anomalies. The chain is clean.</div>';
 
@@ -581,6 +613,10 @@
     $('#archive-ledger').innerHTML = filtered.length
       ? filtered.map(r => ledgerRow(r)).join('')
       : '<div class="empty">No records match your search.</div>';
+    const archiveStatus = $('#archive-status');
+    if (archiveStatus) {
+      archiveStatus.textContent = `${filtered.length} ${filtered.length === 1 ? 'record' : 'records'} found`;
+    }
 
     renderClimate();
   }
@@ -607,6 +643,9 @@
     renderResident();
     renderCollector();
     renderAdmin();
+    $('#pickup-queue')?.setAttribute('aria-live', 'polite');
+    $('#dispose-queue')?.setAttribute('aria-live', 'polite');
+    $('#anomaly-list')?.setAttribute('aria-live', 'polite');
   }
 
   /* ---------- CSV export ---------- */
@@ -614,12 +653,13 @@
   function exportCSV() {
     const headers = ['record_id','division','channel','declared_stream','declared_kg',
                      'verified_stream','verified_kg','cnn_confidence','stage',
-                     'disposal_point','time','anomalies_resolved'];
+                     'disposal_point','time','resolved_anomaly_codes'];
 
     const rows = records.map(r => [
       r.id, r.zone, r.channel, r.stream, r.declaredKg,
       r.verifiedStream || '', r.verifiedKg ?? '',
-      r.confidence ?? '', r.stage, r.dumpsite || '', r.time, r.resolved
+      r.confidence ?? '', r.stage, r.dumpsite || '', r.time,
+      (r.resolvedCodes || []).join(';')
     ]);
 
     const csv = [headers, ...rows]
@@ -786,10 +826,10 @@ Reply with a number.`;
       }
 
       case 'zone': {
-        const i = parseInt(v, 10) - 1;
-        if (!Number.isInteger(i) || i < 0 || i >= USSD_ZONES.length) {
+        if (!/^[1-6]$/.test(v)) {
           ussdError('Please reply 1-6.'); return;
         }
+        const i = parseInt(v, 10) - 1;
         ussd.draft.zone = USSD_ZONES[i];
         ussd.screen = 'stream';
         ussdAfter();
@@ -797,10 +837,10 @@ Reply with a number.`;
       }
 
       case 'stream': {
-        const i = parseInt(v, 10) - 1;
-        if (!Number.isInteger(i) || i < 0 || i >= USSD_STREAMS.length) {
+        if (!/^[1-4]$/.test(v)) {
           ussdError('Please reply 1-4.'); return;
         }
+        const i = parseInt(v, 10) - 1;
         ussd.draft.stream = USSD_STREAMS[i];
         ussd.screen = 'mass';
         ussdAfter();
@@ -808,7 +848,10 @@ Reply with a number.`;
       }
 
       case 'mass': {
-        const mass = parseFloat(v);
+        if (!/^\d+(?:\.\d)?$/.test(v)) {
+          ussdError('Enter a mass between 0.1 and 200 kg, for example 4.5.'); return;
+        }
+        const mass = Number(v);
         if (!Number.isFinite(mass) || mass <= 0 || mass > 200) {
           ussdError('Enter a mass between 0.1 and 200 kg.'); return;
         }
@@ -839,7 +882,8 @@ Reply with a number.`;
           stage: 'declared',
           dumpsite: null,
           time: new Date().toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' }),
-          resolved: false
+          resolved: false,
+          resolvedCodes: []
         };
         records.push(record);
         ussd.draft.id = record.id;
@@ -851,6 +895,9 @@ Reply with a number.`;
       }
 
       case 'track': {
+        if (!/^([0-9]+|ET-[0-9]+)$/i.test(v)) {
+          ussdError('Record number is required. Example: 04801 or ET-04801.'); return;
+        }
         const needle = v.replace(/^et-/, '').replace(/^0+/, '');
         const found = records.find(r =>
           r.id.replace(/^ET-/, '').replace(/^0+/, '') === needle);
@@ -902,6 +949,7 @@ Reply with a number.`;
 
     switch (btn.dataset.action) {
       case 'reset':
+        if (!window.confirm('Reset the demo and restore all seed records?')) break;
         records = seed();
         nextNumber = 4807;
         selectedSample = null;
@@ -910,8 +958,21 @@ Reply with a number.`;
         ussd = { screen: 'menu', draft: {}, ended: false };
         $('#archive-search').value = '';
         $('#declare-receipt').innerHTML = '';
+        $('#r-zone').value = 'Nakawa';
+        $('#r-stream').value = 'organics';
+        $('#r-mass').value = '4.2';
+        const parameterDefaults = {
+          '#p-orgfrac': '0.55', '#p-doc': '0.15', '#p-docf': '0.50',
+          '#p-mcf': '0.40', '#p-fod': '0.90', '#p-gwp': '28'
+        };
+        Object.entries(parameterDefaults).forEach(([id, value]) => {
+          $(id).value = value;
+        });
         $('#ussd-transcript').innerHTML = '';
-        $$('.sample-btn').forEach(b => b.classList.remove('selected'));
+        $$('.sample-btn').forEach(b => {
+          b.classList.remove('selected');
+          b.setAttribute('aria-pressed', 'false');
+        });
         renderCNN();
         ussdRender();
         ussdLog('EcoTrack', $('#ussd-screen').textContent);
@@ -942,9 +1003,13 @@ Reply with a number.`;
       case 'resolve': {
         const r = get(btn.dataset.id);
         if (r) {
-          r.resolved = true;
+          r.resolvedCodes = r.resolvedCodes || [];
+          if (btn.dataset.code && !r.resolvedCodes.includes(btn.dataset.code)) {
+            r.resolvedCodes.push(btn.dataset.code);
+          }
+          r.resolved = r.resolvedCodes.length > 0;
           renderAll();
-          toast(`${r.id} marked as reviewed. Climate accounting unblocked.`);
+          toast(`${r.id} anomaly ${btn.dataset.code || ''} marked as reviewed.`);
         }
         break;
       }
@@ -976,6 +1041,12 @@ Reply with a number.`;
 
   ['#p-orgfrac','#p-doc','#p-docf','#p-mcf','#p-fod','#p-gwp'].forEach(id => {
     $(id).addEventListener('input', () => {
+      $(id).setAttribute('aria-invalid', String(!$(id).checkValidity()));
+      if (!$(id).checkValidity()) {
+        $(id).setCustomValidity('Enter a value within the parameter range.');
+      } else {
+        $(id).setCustomValidity('');
+      }
       renderClimate();
       renderResident();
     });
@@ -994,6 +1065,6 @@ Reply with a number.`;
   renderAll();
 
   const initial = location.hash.replace('#', '');
-  if (['resident','ussd','collector','admin'].includes(initial)) activateRole(initial, false);
+  activateRole(['resident','ussd','collector','admin'].includes(initial) ? initial : 'resident', false);
 
 })();

@@ -22,6 +22,7 @@
 .io-contract b { color: var(--g-700); font-weight: 650; }
 
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.table-wrap:focus-visible { outline: 3px solid rgba(47,158,99,.28); outline-offset: 3px; }
 table { width: 100%; border-collapse: collapse; font-size: .88rem; min-width: 560px; }
 th { text-align: left; padding: 1rem 1.2rem; background: var(--paper); font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 650; white-space: nowrap; }
 td { padding: .95rem 1.2rem; border-top: 1px solid var(--line); vertical-align: top; }

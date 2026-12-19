@@ -20,6 +20,7 @@
 
 .role-panel { display: none; animation: fadeIn .3s var(--ease); }
 .role-panel.active { display: block; }
+.role-panel[hidden] { display: none; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 .panel-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 1.5rem; align-items: start; }
@@ -136,13 +137,35 @@
 .climate-line.total b { color: var(--leaf); font-size: 1.4rem; }
 .formula { font-family: var(--mono); font-size: .7rem; line-height: 1.9; color: var(--muted); background: var(--paper); padding: .9rem; border-radius: 6px; margin-top: 1rem; overflow-x: auto; }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.role-panel:focus {
+  outline: none;
+}
+
+.param input[aria-invalid="true"] {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
 @media (max-width: 1000px) {
   .panel-grid, .panel-grid.three { grid-template-columns: 1fr; }
   .ussd-layout { grid-template-columns: 1fr; }
   .phone { max-width: 320px; margin: 0 auto; }
 }
 @media (max-width: 760px) {
-  .role-tabs { gap: .25rem; }
+  .role-tabs { gap: .25rem; flex-wrap: wrap; }
+  .role-tab { flex: 1 1 calc(50% - .25rem); }
   .role-tab { padding: .7rem .9rem; font-size: .82rem; }
   .role-tab .tab-num { display: none; }
   .rail-reset { margin-left: 0; width: 100%; }
@@ -151,4 +174,12 @@
 @media (max-width: 420px) {
   .conf-row { grid-template-columns: 76px 1fr 36px; }
   .kpi .k-value { font-size: 1.5rem; }
+  .demo-notice .container { margin-left: 0; }
+  .demo-notice .container > span[style*="margin-left:auto"] { margin-left: 0; width: 100%; }
+  .ussd-layout { grid-template-columns: minmax(0, 1fr); }
+  .phone { width: 100%; max-width: none; }
+  .anomaly-item { grid-template-columns: 1fr; }
+  .anomaly-item > :last-child { justify-self: start; }
+  .param-grid { grid-template-columns: 1fr; }
+  .ledger { max-height: 360px; }
 }
