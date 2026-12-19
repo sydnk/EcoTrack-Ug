@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — EcoTrack UG</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+
+<div class="auth-layout">
+
+  <!-- LEFT: Branding & Value Prop -->
+  <div class="auth-left">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" style="background:rgba(255,255,255,.15);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+      </span>
+      <span style="color:#fff">EcoTrack<span class="brand-suffix" style="background:var(--leaf);color:var(--g-900)">UG</span></span>
+    </a>
+
+    <div class="auth-left-content">
+      <h1>One platform.<br>Every hand of the waste chain.</h1>
+      <p>From the moment a bag is declared to the climate impact it creates the same day. Sign in to continue your journey.</p>
+      
+      <div class="auth-features">
+        <div class="auth-feature"><span class="check">✓</span> Verified chain of custody</div>
+        <div class="auth-feature"><span class="check">✓</span> AI-powered segregation</div>
+        <div class="auth-feature"><span class="check">✓</span> Same-day climate accounting</div>
+      </div>
+    </div>
+
+    <div class="auth-left-footer">
+      © 2026 EcoTrack UG · Kampala, Uganda
+    </div>
+  </div>
+
+  <!-- RIGHT: Login Form -->
+  <div class="auth-right">
+    <div class="auth-card">
+      <h2>Welcome back</h2>
+      <p>Select your role and sign in to your dashboard.</p>
+
+      <!-- Role Differentiator -->
+      <div class="auth-role-tabs" role="tablist">
+        <button class="auth-role-tab active" data-role="resident" role="tab">Resident</button>
+        <button class="auth-role-tab" data-role="collector" role="tab">Collector</button>
+        <button class="auth-role-tab" data-role="admin" role="tab">Admin / KCCA</button>
+      </div>
+
+      <form class="auth-form" id="login-form">
+        <div class="field">
+          <label for="auth-identity">Email or Phone Number</label>
+          <input id="auth-identity" type="text" placeholder="e.g. sarah@example.com or +256 7XX..." required />
+        </div>
+
+        <div class="field">
+          <label for="auth-password">Password</label>
+          <input id="auth-password" type="password" placeholder="Enter your password" required />
+        </div>
+
+        <div class="auth-extras">
+          <label><input type="checkbox" /> Remember me</label>
+          <a href="#">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit" id="auth-submit-btn">Sign In →</button>
+      </form>
+
+      <div class="auth-divider">or continue with</div>
+
+      <div class="ussd-login-box">
+        <div class="code">*240#</div>
+        <p>No smartphone? Dial this code to access your account via USSD.</p>
+      </div>
+
+      <div class="auth-footer">
+        Don't have an account? <a href="signup.html">Request access</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  // Role tab switching
+  let currentRole = 'resident';
+  $$('.auth-role-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      $$('.auth-role-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentRole = tab.dataset.role;
+      
+      // Update button text slightly for context
+      const btn = $('#auth-submit-btn');
+      if (currentRole === 'admin') btn.textContent = 'Access Dashboard →';
+      else if (currentRole === 'collector') btn.textContent = 'Start Shift →';
+      else btn.textContent = 'Sign In →';
+    });
+  });
+
+  // Form submission routing (Prototype logic)
+  $('#login-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const btn = $('#auth-submit-btn');
+    const originalText = btn.textContent;
+    
+    btn.disabled = true;
+    btn.textContent = 'Authenticating...';
+
+    setTimeout(() => {
+      // Route to the correct dashboard based on selected role
+      if (currentRole === 'resident') {
+        window.location.href = 'resident.html';
+      } else if (currentRole === 'collector') {
+        window.location.href = 'collector.html';
+      } else {
+        // Admin doesn't have a full dashboard yet, route to platform prototype admin view
+        window.location.href = 'platform.html#admin';
+      }
+    }, 800);
+  });
+})();
+</script>
+</body>
+</html>

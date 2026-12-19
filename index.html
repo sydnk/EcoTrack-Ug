@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoTrack UG — Kampala's waste, verified end to end</title>
+  <meta name="description" content="A closed-loop, AI-powered waste collection and eco-disposal platform for Kampala. Connecting residents, collectors, dumpsites and KCCA — from declaration to same-day climate impact." />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/index.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+        </svg>
+      </span>
+      <span>EcoTrack<span class="brand-suffix">UG</span></span>
+    </a>
+
+    <button class="menu-toggle" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html">The Platform</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="resident.html">Resident</a></li>
+        <li><a href="collector.html">Collector</a></li>
+      </ul>
+      <a href="platform.html" class="btn btn-primary nav-cta">Try the live demo ↗</a>
+      <a href="login.html" class="btn btn-ghost nav-cta">Log In</a>
+      <a href="signup.html" class="btn btn-primary nav-cta">Get Started</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="container hero-inner">
+
+    <div class="hero-copy">
+      <span class="eyebrow">Kampala, Uganda · Closed-loop waste infrastructure</span>
+      <h1>Waste doesn't disappear.<br><span class="accent">Now it's accounted for.</span></h1>
+      <p class="lead">
+        EcoTrack UG connects residents, collectors, dumpsites and KCCA in one verified
+        chain — from the moment a bag is declared to the climate impact it creates
+        the same day.
+      </p>
+
+      <div class="hero-actions">
+        <a href="platform.html" class="btn btn-primary">Explore the platform →</a>
+        <a href="about.html#loop" class="btn btn-outline">How the loop works</a>
+      </div>
+
+      <div class="hero-assurances">
+        <span><b>✓</b> Works on a feature phone</span>
+        <span><b>✓</b> USSD &amp; SMS included</span>
+        <span><b>✓</b> Built for KCCA oversight</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="float-chip one">📟 No smartphone needed</div>
+      <div class="float-chip two">✓ Chain of custody verified</div>
+
+      <div class="custody">
+        <div class="custody-head">
+          <div>
+            <div class="label">Chain of custody</div>
+            <div class="id">ET-04801</div>
+          </div>
+          <span class="pill" style="background:rgba(143,209,79,.18);color:var(--leaf)">Complete</span>
+        </div>
+
+        <div class="custody-body">
+          <div class="custody-route">Nakawa, Kampala <span>→</span> Kireka disposal point</div>
+
+          <div class="custody-step">
+            <div class="step-dot">1</div>
+            <div class="step-main">
+              <strong>Declared by resident</strong>
+              <small>Organics · 4.2 kg · via USSD</small>
+            </div>
+            <div class="step-time">06:42</div>
+          </div>
+
+          <div class="custody-step">
+            <div class="step-dot">2</div>
+            <div class="step-main">
+              <strong>Verified at pickup</strong>
+              <small>CNN classification · 94% organics</small>
+            </div>
+            <div class="step-time">08:15</div>
+          </div>
+
+          <div class="custody-step">
+            <div class="step-dot">3</div>
+            <div class="step-main">
+              <strong>Confirmed at disposal</strong>
+              <small>Kireka · 4.0 kg received · GPS logged</small>
+            </div>
+            <div class="step-time">09:38</div>
+          </div>
+
+          <div class="custody-step">
+            <div class="step-dot">4</div>
+            <div class="step-main">
+              <strong>Climate impact posted</strong>
+              <small>IPCC FOD model · same-day ledger entry</small>
+            </div>
+            <div class="step-time">09:39</div>
+          </div>
+        </div>
+
+        <div class="custody-foot">
+          <div>
+            <div class="impact">−1.80 kg CO₂e</div>
+            <small>Modelled diversion credit · provisional</small>
+          </div>
+          <span class="pill">Auditable</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= THE LOOP ================= -->
+<section class="section loop-section" id="loop">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">One record. Four checkpoints.</span>
+      <h2>Not self-reported. Verified at every handover.</h2>
+      <p>Each actor confirms the previous actor's claim. Nothing moves to the climate
+         ledger until the chain is complete.</p>
+    </div>
+
+    <div class="loop">
+      <div class="loop-step">
+        <div class="n">01</div>
+        <h4>Resident</h4>
+        <p>Declares waste type, mass and location.</p>
+        <span class="pill">Web · USSD · SMS</span>
+      </div>
+      <div class="loop-arrow" aria-hidden="true">→</div>
+      <div class="loop-step">
+        <div class="n">02</div>
+        <h4>Collector</h4>
+        <p>Verifies segregation and mass at pickup.</p>
+        <span class="pill">Collector console</span>
+      </div>
+      <div class="loop-arrow" aria-hidden="true">→</div>
+      <div class="loop-step">
+        <div class="n">03</div>
+        <h4>Disposal point</h4>
+        <p>Confirms receipt. Closes the custody chain.</p>
+        <span class="pill">Checkpoint</span>
+      </div>
+      <div class="loop-arrow" aria-hidden="true">→</div>
+      <div class="loop-step">
+        <div class="n">04</div>
+        <h4>KCCA &amp; admin</h4>
+        <p>Audits discrepancies. Resolves exceptions.</p>
+        <span class="pill">Admin dashboard</span>
+      </div>
+      <div class="loop-arrow" aria-hidden="true">→</div>
+      <div class="loop-step">
+        <div class="n">05</div>
+        <h4>Climate ledger</h4>
+        <p>Same-day methane and CO₂e accounting.</p>
+        <span class="pill">IPCC FOD</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOUR AI LAYERS ================= -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">The intelligence layer</span>
+      <h2>Four AI layers. One continuous signal.</h2>
+      <p>These aren't four separate products. Each layer consumes the verified output
+         of the one before it — that's what makes the system predictive, not just descriptive.</p>
+    </div>
+
+    <div class="ai-stack">
+      <div class="ai-row">
+        <div class="ai-num">01</div>
+        <div>
+          <h3>Segregation classification</h3>
+          <p>A convolutional neural network reads waste photos at the resident and
+             collector level — separating organics, recyclables, residual and e-waste,
+             and flagging low-confidence declarations for human review.</p>
+        </div>
+        <div class="ai-meta">
+          <span class="pill">CNN</span>
+          <span class="who">Resident → Collector</span>
+        </div>
+      </div>
+
+      <div class="ai-row">
+        <div class="ai-num">02</div>
+        <div>
+          <h3>Segregation-aware route optimisation</h3>
+          <p>Verified stream types and volumes shape the collector's route. Organics
+             and recyclables travel separately, so what was sorted at the source
+             stays sorted in the truck.</p>
+        </div>
+        <div class="ai-meta">
+          <span class="pill">Optimisation</span>
+          <span class="who">Collector → Disposal</span>
+        </div>
+      </div>
+
+      <div class="ai-row">
+        <div class="ai-num">03</div>
+        <div>
+          <h3>Anomaly detection &amp; archive intelligence</h3>
+          <p>Declared mass compared against verified mass. Pickups compared against
+             disposal receipts. The admin dashboard surfaces the gaps — and keeps
+             every record searchable as an audit archive.</p>
+        </div>
+        <div class="ai-meta">
+          <span class="pill">Anomaly detection</span>
+          <span class="who">Admin → KCCA</span>
+        </div>
+      </div>
+
+      <div class="ai-row">
+        <div class="ai-num">04</div>
+        <div>
+          <h3>IPCC FOD emissions estimation</h3>
+          <p>Confirmed disposal masses feed a First-Order Decay model at the dumpsite:
+             methane generation, CO₂e conversion and diversion credits — posted to
+             the ledger the same day.</p>
+        </div>
+        <div class="ai-meta">
+          <span class="pill">IPCC · FOD</span>
+          <span class="who">Disposal → Climate ledger</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice" style="margin-top:1.5rem">
+      <span class="n-icon">↳</span>
+      <span><strong>Chain dependency matters.</strong> Route optimisation only trusts
+      classified waste. Anomaly detection only trusts routed collections. Emissions
+      only trust confirmed disposals. Garbage in never becomes climate credit out.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHANNELS ================= -->
+<section class="section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Access, not assumptions</span>
+      <h2>Everyone in the chain gets a door in.</h2>
+      <p>Kampala's waste system runs on people with varying devices, connectivity
+         and data budgets. The platform meets them where they are.</p>
+    </div>
+
+    <div class="channels">
+      <div class="channel-card">
+        <div class="channel-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
+        </div>
+        <h3>Resident web</h3>
+        <p>Declare waste, attach a photo, track your collection and see your
+           cumulative impact. Works on any browser.</p>
+        <span class="pill">Available now</span>
+      </div>
+
+      <div class="channel-card">
+        <div class="channel-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+        </div>
+        <h3>USSD &amp; SMS</h3>
+        <p>The full declaration and tracking journey on a feature phone.
+           No smartphone, no data bundle, no account required.</p>
+        <span class="pill">Available now</span>
+      </div>
+
+      <div class="channel-card">
+        <div class="channel-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 17h4V5H2v12h3"/><path d="M14 9h4l4 4v4h-3"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+        </div>
+        <h3>Collector console</h3>
+        <p>Stream-separated routes, pickup verification and disposal confirmation.
+           Built for formal crews and informal collectors alike.</p>
+        <span class="pill">Available now</span>
+      </div>
+
+      <div class="channel-card">
+        <div class="channel-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        </div>
+        <h3>Admin &amp; KCCA dashboard</h3>
+        <p>Division-level oversight, anomaly queues, archive search and
+           exportable climate accounting.</p>
+        <span class="pill">Available now</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats-band">
+  <div class="container stats-grid">
+    <div class="stat-item"><strong>4</strong><span>AI layers, one closed loop</span></div>
+    <div class="stat-item"><strong>4</strong><span>Verification checkpoints</span></div>
+    <div class="stat-item"><strong>2</strong><span>Smartphone-free entry paths</span></div>
+    <div class="stat-item"><strong>Same-day</strong><span>From disposal to impact ledger</span></div>
+  </div>
+</section>
+
+<!-- ================= PHASING ================= -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">How we're building it</span>
+      <h2>Web first. Mobile next. Verified throughout.</h2>
+      <p>We're proving the loop on the web before wrapping it in native apps.
+         The data model, verification rules and AI contracts stay identical across both.</p>
+    </div>
+
+    <div class="phase-track">
+      <div class="phase current">
+        <div class="phase-tag">Phase 01 · In build</div>
+        <h3>The web platform</h3>
+        <p>Resident web, USSD gateway, collector console and admin dashboard.
+           One shared record model. The interactive demo on this site is the first cut.</p>
+      </div>
+      <div class="phase">
+        <div class="phase-tag">Phase 02 · Next</div>
+        <h3>Native resident &amp; collector apps</h3>
+        <p>Offline-first capture, camera-native CNN inference and GPS-stamped
+           handovers. Same backend, same verification chain.</p>
+      </div>
+      <div class="phase">
+        <div class="phase-tag">Phase 03 · Scale</div>
+        <h3>KCCA integration &amp; citywide rollout</h3>
+        <p>Division-level reporting, informal-collector cooperative onboarding
+           and validated emissions methodology for public climate claims.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="cta-band">
+      <span class="eyebrow">See the loop close</span>
+      <h2>Declare it. Verify it. Watch it become an impact record.</h2>
+      <p>Our interactive prototype lets you play every role in the chain —
+         including the USSD path — using shared sample data.</p>
+      <a href="platform.html" class="btn btn-primary">Open the interactive prototype →</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          </span>
+          <span>EcoTrack<span class="brand-suffix">UG</span></span>
+        </a>
+        <p>Closed-loop waste infrastructure for Kampala. Connecting the people who
+           collect the city's waste to the data that proves where it goes.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="features.html#foundation">Digital foundation</a></li>
+          <li><a href="features.html#ai">Four AI layers</a></li>
+          <li><a href="features.html#channels">Access channels</a></li>
+          <li><a href="platform.html">Interactive demo</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Organisation</h4>
+        <ul>
+          <li><a href="about.html">Our mission</a></li>
+          <li><a href="about.html#kampala">Why Kampala</a></li>
+          <li><a href="about.html#roadmap">Roadmap</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Work with us</h4>
+        <ul>
+          <li><a href="contact.html?role=resident">Residents</a></li>
+          <li><a href="contact.html?role=collector">Collectors</a></li>
+          <li><a href="contact.html?role=kcca">KCCA &amp; government</a></li>
+          <li><a href="contact.html?role=partner">Partners &amp; researchers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EcoTrack UG · Kampala, Uganda</span>
+      <span>Prototype demonstration · Sample data only</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

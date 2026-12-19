@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request Access — EcoTrack UG</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+
+<div class="auth-layout">
+
+  <!-- LEFT: Branding & Value Prop -->
+  <div class="auth-left">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" style="background:rgba(255,255,255,.15);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+      </span>
+      <span style="color:#fff">EcoTrack<span class="brand-suffix" style="background:var(--leaf);color:var(--g-900)">UG</span></span>
+    </a>
+
+    <div class="auth-left-content">
+      <h1>Join the closed loop.</h1>
+      <p>Whether you are a resident, a collector, or part of an organization, your participation makes Kampala's waste system verifiable and accountable.</p>
+      
+      <div class="auth-features">
+        <div class="auth-feature"><span class="check">✓</span> Inclusive access via Web & USSD</div>
+        <div class="auth-feature"><span class="check">✓</span> Verified climate impact tracking</div>
+        <div class="auth-feature"><span class="check">✓</span> Built specifically for Kampala</div>
+      </div>
+    </div>
+
+    <div class="auth-left-footer">
+      © 2026 EcoTrack UG · Kampala, Uganda
+    </div>
+  </div>
+
+  <!-- RIGHT: Signup Form -->
+  <div class="auth-right">
+    <div class="auth-card">
+      
+      <!-- Default Form -->
+      <div id="signup-form-container">
+        <h2>Request Access</h2>
+        <p>Select your role to get started. Accounts are verified within 24 hours.</p>
+
+        <!-- Role Tabs -->
+        <div class="auth-role-tabs" role="tablist">
+          <button class="auth-role-tab active" data-role="resident" role="tab">Resident</button>
+          <button class="auth-role-tab" data-role="collector" role="tab">Collector</button>
+          <button class="auth-role-tab" data-role="org" role="tab">Organization</button>
+        </div>
+
+        <form class="auth-form" id="signup-form">
+          
+          <!-- Common Fields -->
+          <div class="form-row">
+            <div class="field">
+              <label for="su-name">Full Name <span style="color:var(--danger)">*</span></label>
+              <input id="su-name" type="text" required placeholder="e.g. Sarah Namusoke" />
+            </div>
+            <div class="field">
+              <label for="su-phone">Phone Number <span style="color:var(--danger)">*</span></label>
+              <input id="su-phone" type="tel" required placeholder="+256 7XX XXX XXX" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="su-email">Email Address</label>
+            <input id="su-email" type="email" placeholder="you@example.com" />
+            <div class="hint" style="font-size:.72rem;color:var(--muted);margin-top:.25rem">Optional for residents, required for organizations.</div>
+          </div>
+
+          <!-- Resident Specific -->
+          <div class="role-section active" id="section-resident">
+            <div class="form-row">
+              <div class="field">
+                <label for="su-division">Kampala Division <span style="color:var(--danger)">*</span></label>
+                <select id="su-division" required>
+                  <option value="">Select division</option>
+                  <option>Central</option><option>Nakawa</option><option>Rubaga</option>
+                  <option>Makindye</option><option>Kawempe</option><option>Lubaga</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="su-zone">Zone / Village</label>
+                <input id="su-zone" type="text" placeholder="e.g. Melati, Zone 4" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Collector Specific -->
+          <div class="role-section" id="section-collector">
+            <div class="form-row">
+              <div class="field">
+                <label for="su-coop">Cooperative Name</label>
+                <input id="su-coop" type="text" placeholder="If applicable" />
+              </div>
+              <div class="field">
+                <label for="su-vehicle">Vehicle Type</label>
+                <select id="su-vehicle">
+                  <option value="">Select type</option>
+                  <option>Bicycle / Tricycle</option>
+                  <option>Pickup Truck</option>
+                  <option>Medium Truck</option>
+                  <option>Heavy Truck</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="su-cdivision">Operating Division <span style="color:var(--danger)">*</span></label>
+              <select id="su-cdivision" required>
+                <option value="">Select primary division</option>
+                <option>Central</option><option>Nakawa</option><option>Rubaga</option>
+                <option>Makindye</option><option>Kawempe</option><option>Lubaga</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Organization Specific -->
+          <div class="role-section" id="section-org">
+            <div class="form-row">
+              <div class="field">
+                <label for="su-orgname">Organization Name <span style="color:var(--danger)">*</span></label>
+                <input id="su-orgname" type="text" required placeholder="e.g. KCCA, NGO Name" />
+              </div>
+              <div class="field">
+                <label for="su-title">Job Title</label>
+                <input id="su-title" type="text" placeholder="e.g. Waste Management Officer" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="su-reason">How do you plan to use EcoTrack? <span style="color:var(--danger)">*</span></label>
+              <textarea id="su-reason" rows="3" required placeholder="Briefly describe your use case..."></textarea>
+            </div>
+          </div>
+
+          <div class="auth-extras" style="margin-top:1rem">
+            <label><input type="checkbox" required /> I agree to the <a href="#">Terms of Service</a></label>
+          </div>
+
+          <button type="submit" class="btn btn-primary auth-submit" id="su-submit-btn">Request Resident Access →</button>
+        </form>
+
+        <div class="auth-divider">or</div>
+
+        <div class="ussd-login-box">
+          <div class="code">No smartphone?</div>
+          <p>Visit any EcoTrack agent or dial <strong>*240#</strong> to register via USSD.</p>
+        </div>
+
+        <div class="auth-footer">
+          Already have an account? <a href="login.html">Sign in here</a>
+        </div>
+      </div>
+
+      <!-- Success State -->
+      <div class="auth-success" id="signup-success">
+        <div class="success-icon">✓</div>
+        <h3>Access Requested!</h3>
+        <p id="success-message">Thank you. We have received your details. Our team will verify your account and send you login credentials via SMS within 24 hours.</p>
+        <a href="login.html" class="btn btn-primary" style="width:100%">Go to Login →</a>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  const ROLE_TEXT = {
+    resident: 'Request Resident Access →',
+    collector: 'Register as Collector →',
+    org: 'Request Organization Access →'
+  };
+
+  // Role tab switching & form adaptation
+  let currentRole = 'resident';
+  $$('.auth-role-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      $$('.auth-role-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentRole = tab.dataset.role;
+
+      // Toggle form sections
+      $$('.role-section').forEach(s => s.classList.remove('active'));
+      $(`#section-${currentRole}`).classList.add('active');
+
+      // Update button text
+      $('#su-submit-btn').textContent = ROLE_TEXT[currentRole];
+    });
+  });
+
+  // Form submission
+  $('#signup-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const btn = $('#su-submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Processing...';
+
+    setTimeout(() => {
+      // Hide form, show success
+      $('#signup-form-container').style.display = 'none';
+      $('#signup-success').classList.add('show');
+      
+      // Update success message based on role
+      const msg = $('#success-message');
+      if (currentRole === 'resident') {
+        msg.textContent = "Thank you. We've registered your household. You will receive an SMS with your USSD code and web login details shortly.";
+      } else if (currentRole === 'collector') {
+        msg.textContent = "Thank you. Your collector profile is under review. Once verified by our cooperative team, you will receive your route assignments.";
+      } else {
+        msg.textContent = "Thank you. Your organization access request has been forwarded to the EcoTrack UG partnerships team. We will contact you within 24 hours.";
+      }
+    }, 1000);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — EcoTrack UG</title>
+  <meta name="description" content="Get in touch with EcoTrack UG — for residents, collectors, dumpsite operators, KCCA and partners in Kampala." />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/contact.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><span>EcoTrack<span class="brand-suffix">UG</span></span></a>
+    <button class="menu-toggle" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html">The Platform</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="resident.html">Resident</a></li>
+        <li><a href="collector.html">Collector</a></li>
+      </ul>
+      <a href="platform.html" class="btn btn-primary nav-cta">Try the live demo ↗</a>
+      <a href="login.html" class="btn btn-ghost nav-cta">Log In</a>
+      <a href="signup.html" class="btn btn-primary nav-cta">Get Started</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container" style="max-width:780px">
+    <span class="eyebrow">Contact</span>
+    <h1>Tell us where you sit<br><span class="accent">in the waste chain.</span></h1>
+    <p class="lead" style="margin-top:1.1rem">
+      Resident, collector, dumpsite operator, KCCA, researcher or partner —
+      the conversation starts differently depending on your role. That's intentional.
+    </p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:2rem">
+  <div class="container contact-grid">
+
+    <!-- INFO -->
+    <aside class="contact-aside">
+      <h3>Based in Kampala.<br>Built with Kampala.</h3>
+      <p>We work directly with the people who collect, sort and dispose of the city's waste.</p>
+
+      <ul class="contact-list">
+        <li>
+          <div class="ci">✉</div>
+          <div><div class="cl">Email</div><div class="cv">hello@ecotrack.ug</div></div>
+        </li>
+        <li>
+          <div class="ci">☎</div>
+          <div><div class="cl">Phone / WhatsApp</div><div class="cv">+256 700 000 000</div></div>
+        </li>
+        <li>
+          <div class="ci">⌖</div>
+          <div><div class="cl">Kampala office</div><div class="cv">Kampala Central, Uganda</div></div>
+        </li>
+        <li>
+          <div class="ci">◷</div>
+          <div><div class="cl">Working hours</div><div class="cv">Mon–Sat · 08:00–18:00 EAT</div></div>
+        </li>
+      </ul>
+
+      <div class="ussd-box">
+        <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;opacity:.6;margin-bottom:.4rem">No smartphone?</div>
+        <code>*240#</code>
+        <p>Illustrative shortcode. Final USSD code pending mobile network allocation.
+           The full journey is playable in our <a href="platform.html#ussd" style="color:var(--leaf);text-decoration:underline">web prototype</a>.</p>
+      </div>
+
+      <p style="font-size:.72rem;margin-top:1.5rem;opacity:.5;position:relative;z-index:1">
+        Contact details shown are placeholders for this prototype.
+      </p>
+    </aside>
+
+    <!-- FORM -->
+    <form class="contact-form" id="contact-form" novalidate>
+      <h3>Start a conversation</h3>
+      <p>Choose your role and we'll tailor the conversation. Email is optional —
+         a phone number is enough.</p>
+
+      <div class="field">
+        <label for="role">I am a… <span class="req">*</span></label>
+        <select id="role" name="role" required>
+          <option value="">Select your role</option>
+          <option value="resident">Resident / household</option>
+          <option value="collector">Collector / collector cooperative</option>
+          <option value="dumpsite">Dumpsite / disposal point operator</option>
+          <option value="kcca">KCCA / government body</option>
+          <option value="researcher">Researcher / academic</option>
+          <option value="partner">Partner / funder / NGO</option>
+          <option value="other">Other</option>
+        </select>
+        <div class="hint" id="role-hint">Your role helps us route you to the right person.</div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="name">Full name <span class="req">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" required placeholder="e.g. Sarah Namusoke" />
+        </div>
+        <div class="field">
+          <label for="phone">Phone / WhatsApp <span class="req">*</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+256 7XX XXX XXX" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="email">Email <span class="opt">(optional)</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="organisation">Organisation <span class="opt">(optional)</span></label>
+          <input id="organisation" name="organisation" type="text" autocomplete="organization" placeholder="Cooperative, company or division" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="division">Kampala division</label>
+        <select id="division" name="division">
+          <option value="">Select if applicable</option>
+          <option>Central</option><option>Nakawa</option><option>Rubaga</option>
+          <option>Makindye</option><option>Kawempe</option><option>Lubaga</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="subject">What would you like to discuss? <span class="req">*</span></label>
+        <select id="subject" name="subject" required>
+          <option value="">Choose a topic</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="message">Your message <span class="req">*</span></label>
+        <textarea id="message" name="message" required placeholder="Tell us about your work, your area, or what you'd like to solve."></textarea>
+      </div>
+
+      <div class="form-foot">
+        <small>Prefer SMS? Reach us on the number opposite.</small>
+        <button type="submit" class="btn btn-primary" id="submit-btn">Send message →</button>
+      </div>
+
+      <div class="notice" id="form-status" style="margin-top:1.2rem;display:none" role="status" aria-live="polite"></div>
+    </form>
+
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="notice">
+      <span class="n-icon">i</span>
+      <span><strong>This is a prototype form.</strong> Submissions are validated in your
+      browser and are not sent to a server. Connecting it to a live inbox is part of
+      the Phase 01 backend work.</span>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><span>EcoTrack<span class="brand-suffix">UG</span></span></a>
+        <p>Closed-loop waste infrastructure for Kampala.</p>
+      </div>
+      <div class="footer-col"><h4>Platform</h4><ul><li><a href="features.html">The platform</a></li><li><a href="platform.html">Interactive demo</a></li></ul></div>
+      <div class="footer-col"><h4>Organisation</h4><ul><li><a href="about.html">About us</a></li><li><a href="about.html#roadmap">Roadmap</a></li></ul></div>
+      <div class="footer-col"><h4>Roles</h4><ul><li><a href="contact.html?role=resident">Residents</a></li><li><a href="contact.html?role=collector">Collectors</a></li><li><a href="contact.html?role=kcca">KCCA</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 EcoTrack UG · Kampala, Uganda</span><span>Prototype demonstration · Sample data only</span></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+(function () {
+  const TOPICS = {
+    resident:    ['Join a collection route','Report a missed pickup','Understand my impact','Ask about USSD access'],
+    collector:   ['Onboard my cooperative','Collector console walkthrough','Routing & verification questions','Payment / credit recognition'],
+    dumpsite:    ['Onboard our disposal point','Receipt & confirmation workflow','Emissions measurement','Site characterisation study'],
+    kcca:        ['Citywide pilot discussion','Division-level dashboard demo','Audit & archive access','Data sharing and integration'],
+    researcher:  ['Access anonymised waste data','IPCC FOD methodology review','Joint research proposal','Waste composition study'],
+    partner:     ['Partnership opportunity','Funding / grant discussion','Technical collaboration','Impact reporting'],
+    other:       ['General enquiry','Something else']
+  };
+  const HINTS = {
+    resident: 'Tell us your division and we can check whether your area is in the pilot.',
+    collector: 'We work with both individual collectors and cooperatives — formal or informal.',
+    dumpsite: 'We need your site location and the waste streams you currently receive.',
+    kcca: 'We can arrange a division-level walkthrough with an audit-focused demo.',
+    researcher: 'Please mention your institution and the data or methodology you need.',
+    partner: 'Tell us a little about your organisation and the change you want to enable.',
+    other: "We'll find the right person for your question."
+  };
+
+  const role = document.getElementById('role');
+  const subject = document.getElementById('subject');
+  const hint = document.getElementById('role-hint');
+
+  function applyRole(value) {
+    const topics = TOPICS[value] || ['General enquiry'];
+    subject.innerHTML = '<option value="">Choose a topic</option>' +
+      topics.map(t => `<option value="${t}">${t}</option>`).join('');
+    hint.textContent = HINTS[value] || HINTS.other;
+  }
+
+  role.addEventListener('change', () => applyRole(role.value));
+
+  // Deep-link from footer: contact.html?role=collector
+  const preselect = new URLSearchParams(location.search).get('role');
+  if (preselect && TOPICS[preselect]) {
+    role.value = preselect;
+    applyRole(preselect);
+  }
+
+  // Prototype submission
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+  const btn = document.getElementById('submit-btn');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+
+    setTimeout(() => {
+      status.style.display = 'flex';
+      status.innerHTML = '<span class="n-icon">✓</span><span><strong>Validated successfully.</strong> ' +
+        'This prototype does not transmit data. In the live platform, your message ' +
+        'would now reach the EcoTrack UG team.</span>';
+      btn.textContent = '✓ Validated';
+      setTimeout(() => { btn.disabled = false; btn.textContent = 'Send message →'; }, 2500);
+    }, 700);
+  });
+})();
+</script>
+</body>
+</html>

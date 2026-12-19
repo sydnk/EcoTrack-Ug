@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — EcoTrack UG</title>
+  <meta name="description" content="Why we're building EcoTrack UG: a verified, inclusive, AI-powered waste value chain for Kampala." />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/about.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><span>EcoTrack<span class="brand-suffix">UG</span></span></a>
+    <button class="menu-toggle" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html">The Platform</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="resident.html">Resident</a></li>
+        <li><a href="collector.html">Collector</a></li>
+      </ul>      
+      <a href="platform.html" class="btn btn-primary nav-cta">Try the live demo ↗</a>
+      <a href="login.html" class="btn btn-ghost nav-cta">Log In</a>
+      <a href="signup.html" class="btn btn-primary nav-cta">Get Started</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container" style="max-width:840px">
+    <span class="eyebrow">Why we're building this</span>
+    <h1>Kampala's waste has a journey.<br><span class="accent">Almost nobody sees all of it.</span></h1>
+    <p class="lead" style="margin-top:1.2rem">
+      A resident puts a bag outside. A collector picks it up. Something arrives at a
+      disposal point. KCCA tries to report on it. Four true statements — and no way
+      to connect them.
+    </p>
+  </div>
+</section>
+
+<!-- ============ MISSION / VISION ============ -->
+<section class="section" style="padding-top:2rem">
+  <div class="container">
+    <div class="mv-grid">
+      <div class="mv-card">
+        <span class="eyebrow">Our mission</span>
+        <h3>Make every bag in Kampala traceable — to every person who handles it.</h3>
+        <p>We build the digital infrastructure that connects residents, formal and
+           informal collectors, disposal points and KCCA into one verified waste
+           value chain. Inclusive by design. Accountable by construction.</p>
+      </div>
+      <div class="mv-card">
+        <span class="eyebrow">Our vision</span>
+        <h3>A city where waste is a measured resource, not a missing number.</h3>
+        <p>We want Kampala to know — with evidence, on the same day — how much waste
+           it collects, how much it segregates, where it ends up, and what that means
+           for its climate footprint.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section class="section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">The problem</span>
+      <h2>Self-reporting isn't a system.</h2>
+      <p>Without verification at each handover, every number downstream is an assumption.</p>
+    </div>
+
+    <div class="broken-vs-fixed">
+      <div class="chain-panel bad">
+        <h3>Today · Four disconnected points</h3>
+        <div class="chain-node"><span class="dot"></span> Resident declares <small>self-reported</small></div>
+        <div class="chain-node"><span class="dot"></span> Collector picks up <small>paper / memory</small></div>
+        <div class="chain-node"><span class="dot"></span> Dumpsite receives <small>unlinked</small></div>
+        <div class="chain-node"><span class="dot"></span> KCCA reports <small>estimated</small></div>
+        <div class="notice warn" style="margin-top:1.2rem">
+          <span class="n-icon">!</span>
+          <span>Leakage is invisible. Impact is unverifiable. Informal collectors remain uncredited.</span>
+        </div>
+      </div>
+
+      <div class="chain-panel" id="loop">
+        <h3>With EcoTrack · One closed loop</h3>
+        <div class="chain-node"><span class="dot"></span> Resident declares <small>logged</small></div>
+        <div class="chain-node"><span class="dot"></span> Collector verifies <small>CNN + mass</small></div>
+        <div class="chain-node"><span class="dot"></span> Dumpsite confirms <small>receipt + GPS</small></div>
+        <div class="chain-node"><span class="dot"></span> Admin audits <small>anomaly detection</small></div>
+        <div class="chain-node"><span class="dot"></span> Impact is posted <small>IPCC FOD</small></div>
+        <div class="notice" style="margin-top:1.2rem">
+          <span class="n-icon">✓</span>
+          <span>Each step verifies the previous one. The chain either closes — or it raises an exception.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY KAMPALA ============ -->
+<section class="section" id="kampala">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Why Kampala, specifically</span>
+      <h2>This cannot be a copied-and-pasted Global North product.</h2>
+    </div>
+
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="v-num">01</div>
+        <h3>The informal sector is the backbone</h3>
+        <p>Informal and semi-formal collectors do the work. The platform must give
+           them credit, visibility and a route to formalisation — not replace them
+           with a system they can't access.</p>
+      </div>
+      <div class="value-card">
+        <div class="v-num">02</div>
+        <h3>USSD is not a fallback. It's core.</h3>
+        <p>A smartphone-only sustainability platform excludes most of the people
+           it needs. USSD and SMS carry the same declaration and tracking journey,
+           with the same record behind them.</p>
+      </div>
+      <div class="value-card">
+        <div class="v-num">03</div>
+        <h3>KCCA needs evidence, not a dashboard</h3>
+        <p>City oversight requires an auditable archive: who collected, what was
+           verified, where it was disposed. A pretty chart without a custody chain
+           isn't governance.</p>
+      </div>
+      <div class="value-card">
+        <div class="v-num">04</div>
+        <h3>Local conditions change the science</h3>
+        <p>Waste composition, dumpsite conditions and decay rates in Kampala are
+           not defaults from a temperate-country model. Our emissions parameters
+           are designed to be locally calibrated.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALUES ============ -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Principles we build by</span>
+      <h2>Four commitments.</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card"><div class="v-num">↳</div><h3>Verification over declaration</h3><p>A claim is a starting point. Only a confirmed handover becomes a fact.</p></div>
+      <div class="value-card"><div class="v-num">↳</div><h3>Inclusion by default</h3><p>If a feature phone can't do it, the feature isn't finished.</p></div>
+      <div class="value-card"><div class="v-num">↳</div><h3>Human in the loop</h3><p>AI flags. People decide. Low confidence always escalates.</p></div>
+      <div class="value-card"><div class="v-num">↳</div><h3>Open methodology</h3><p>Models, assumptions and uncertainty are visible — never buried in a green number.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section class="section" id="roadmap" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Roadmap</span>
+      <h2>Building in the right order.</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item current">
+        <div class="when">PHASE 01 · NOW</div>
+        <h4>The web foundation</h4>
+        <p>Resident web forms, USSD session flows, collector console and admin
+           dashboard. One shared record model. The interactive prototype is our
+           first working expression of this.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="when">PHASE 02 · AI INTEGRATION</div>
+        <h4>Four layers, wired together</h4>
+        <p>CNN segregation classification trained on locally captured waste imagery;
+           segregation-aware routing; anomaly rules; IPCC FOD emissions estimation
+           with Kampala-calibrated parameters.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="when">PHASE 03 · MOBILE</div>
+        <h4>Native resident and collector apps</h4>
+        <p>Offline-first capture, camera-native classification and GPS-stamped
+           handovers. The web platform remains available — especially for USSD-adjacent
+           and low-device users.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="when">PHASE 04 · CITYSCALE</div>
+        <h4>KCCA integration and cooperative onboarding</h4>
+        <p>Division-level oversight, collector cooperative accounts, validated
+           climate accounting and public reporting built on verified data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band">
+      <span class="eyebrow">Join the build</span>
+      <h2>We're looking for the people who already do this work.</h2>
+      <p>Collectors, cooperatives, dumpsite operators, KCCA teams and researchers —
+         this platform is better with you in the room.</p>
+      <a href="contact.html" class="btn btn-primary">Talk to us →</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><span>EcoTrack<span class="brand-suffix">UG</span></span></a>
+        <p>Closed-loop waste infrastructure for Kampala.</p>
+      </div>
+      <div class="footer-col"><h4>Platform</h4><ul><li><a href="features.html">The platform</a></li><li><a href="platform.html">Interactive demo</a></li></ul></div>
+      <div class="footer-col"><h4>Organisation</h4><ul><li><a href="about.html">Mission &amp; vision</a></li><li><a href="about.html#roadmap">Roadmap</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Get involved</h4><ul><li><a href="contact.html?role=collector">Collectors</a></li><li><a href="contact.html?role=kcca">KCCA</a></li><li><a href="contact.html?role=partner">Partners</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 EcoTrack UG · Kampala, Uganda</span><span>Prototype demonstration · Sample data only</span></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

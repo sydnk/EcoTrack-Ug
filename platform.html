@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Prototype — EcoTrack UG</title>
+  <meta name="description" content="Play every role in EcoTrack UG's closed waste loop: resident declaration, USSD session, collector verification and admin climate accounting." />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/platform.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><span>EcoTrack<span class="brand-suffix">UG</span></span></a>
+    <button class="menu-toggle" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html">The Platform</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="resident.html">Resident</a></li>
+        <li><a href="collector.html">Collector</a></li>
+      </ul>
+      <a href="platform.html" class="btn btn-primary nav-cta">Try the live demo ↗</a>
+      <a href="login.html" class="btn btn-ghost nav-cta">Log In</a>
+      <a href="signup.html" class="btn btn-primary nav-cta">Get Started</a>
+    </nav>
+  </div>
+</header>
+
+<div class="demo-notice">
+  <div class="container">
+    <b>Interactive prototype</b>
+    <span>·</span>
+    <span>Simulated AI, sample data, no live network or KCCA connection.</span>
+    <span style="margin-left:auto"><b>Try this:</b> declare → verify → dispose → account.</span>
+  </div>
+</div>
+
+<section class="prototype-head">
+  <div class="container">
+    <span class="eyebrow">One record. Four viewpoints.</span>
+    <h1>Close the loop yourself.</h1>
+    <p>
+      All four views share the same record store. A declaration you make as a resident
+      appears in the collector's queue. A disposal the collector confirms becomes an
+      anomaly-checkable event in the admin dashboard. That's the product.
+    </p>
+  </div>
+</section>
+
+<section style="padding-bottom:4rem">
+  <div class="container">
+
+    <!-- LOOP RAIL -->
+    <div class="loop-rail">
+      <div class="rail-step"><span class="count" id="count-declared">0</span> Declared</div>
+      <span class="rail-step arrow">→</span>
+      <div class="rail-step"><span class="count" id="count-verified">0</span> Verified</div>
+      <span class="rail-step arrow">→</span>
+      <div class="rail-step"><span class="count" id="count-disposed">0</span> Disposed</div>
+      <span class="rail-step arrow">→</span>
+      <div class="rail-step"><span class="count" id="count-impact">0</span> Impact posted</div>
+      <button class="btn btn-outline btn-sm rail-reset" data-action="reset">↺ Reset demo</button>
+    </div>
+
+    <!-- ROLE TABS -->
+    <div class="role-tabs" role="tablist" aria-label="Platform role">
+      <button class="role-tab" role="tab" id="tab-resident" aria-controls="panel-resident" aria-selected="true" data-role="resident"><span class="tab-num">01</span> Resident</button>
+      <button class="role-tab" role="tab" id="tab-ussd" aria-controls="panel-ussd" aria-selected="false" data-role="ussd"><span class="tab-num">02</span> USSD / SMS</button>
+      <button class="role-tab" role="tab" id="tab-collector" aria-controls="panel-collector" aria-selected="false" data-role="collector"><span class="tab-num">03</span> Collector</button>
+      <button class="role-tab" role="tab" id="tab-admin" aria-controls="panel-admin" aria-selected="false" data-role="admin"><span class="tab-num">04</span> Admin / KCCA</button>
+    </div>
+
+    <!-- ============ RESIDENT ============ -->
+    <div class="role-panel active" id="panel-resident" role="tabpanel" aria-labelledby="tab-resident">
+      <div class="panel-grid">
+
+        <div class="card">
+          <div class="card-head">
+            <div><h3>Declare a collection</h3><div class="sub">Your claim starts the chain. The collector verifies it.</div></div>
+            <span class="pill pill-neutral">Web channel</span>
+          </div>
+          <div class="card-body">
+
+            <div class="field">
+              <label for="r-zone">Your division</label>
+              <select id="r-zone">
+                <option>Nakawa</option><option>Central</option><option>Rubaga</option>
+                <option>Makindye</option><option>Kawempe</option><option>Lubaga</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Optional · simulate a waste photo</label>
+              <div class="sample-picker">
+                <button class="sample-btn" data-sample="food"> Food scraps</button>
+                <button class="sample-btn" data-sample="plastic">🧴 Plastic bottles</button>
+                <button class="sample-btn" data-sample="mixed">🗑 Mixed bag</button>
+              </div>
+              <div class="hint">Try the mixed bag — it triggers a low-confidence review flag.</div>
+            </div>
+
+            <div class="cnn-result" id="cnn-result">
+              <div class="cnn-title">
+                <span>🧠 CNN segregation check</span>
+                <span id="cnn-state" style="color:var(--muted)">Not run</span>
+              </div>
+              <div id="cnn-body" style="font-size:.8rem;color:var(--muted)">
+                Select a sample above, or declare without a photo.
+                USSD users take this same path without any image.
+              </div>
+            </div>
+
+            <form id="declare-form">
+              <div class="form-row">
+                <div class="field">
+                  <label for="r-stream">Declared waste type</label>
+                  <select id="r-stream">
+                    <option value="organics">Organics</option>
+                    <option value="recyclables">Recyclables</option>
+                    <option value="residual">Residual</option>
+                    <option value="ewaste">E-waste</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="r-mass">Estimated mass (kg)</label>
+                  <input id="r-mass" type="number" min="0.1" max="200" step="0.1" value="4.2" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%">Declare collection →</button>
+            </form>
+
+            <div id="declare-receipt"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <div><h3>My impact ledger</h3><div class="sub">Only closed loops appear here.</div></div>
+              <span class="pill" id="my-impact-total">0 kg CO₂e</span>
+            </div>
+            <div class="card-body">
+              <div class="ledger" id="resident-ledger"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <div class="notice">
+                <span class="n-icon">i</span>
+                <span><strong>No smartphone?</strong> The USSD tab runs the exact same
+                declaration flow through a simulated feature-phone menu. The record
+                lands in the same place.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============ USSD ============ -->
+    <div class="role-panel" id="panel-ussd" role="tabpanel" aria-labelledby="tab-ussd">
+      <div class="ussd-layout">
+
+        <div class="phone">
+          <div class="phone-top">
+            <span>MTN · demo</span>
+            <span class="phone-notch"></span>
+            <span>08:41</span>
+          </div>
+          <div class="ussd-screen" id="ussd-screen" aria-live="polite"></div>
+          <div class="ussd-softkeys">
+            <button data-action="ussd-back">← Back</button>
+            <span>EcoTrack UG</span>
+            <button data-action="ussd-send">Send ✓</button>
+          </div>
+          <div class="ussd-input-row">
+            <input id="ussd-input" type="text" inputmode="text" autocomplete="off"
+                   aria-label="USSD response" placeholder="Type a menu number…" />
+            <button data-action="ussd-send">Send</button>
+          </div>
+          <div class="keypad" aria-label="Keypad">
+            <button class="key" data-key="1">1</button><button class="key" data-key="2">2</button><button class="key" data-key="3">3</button>
+            <button class="key" data-key="4">4</button><button class="key" data-key="5">5</button><button class="key" data-key="6">6</button>
+            <button class="key" data-key="7">7</button><button class="key" data-key="8">8</button><button class="key" data-key="9">9</button>
+            <button class="key" data-key="*">*</button><button class="key" data-key="0">0</button><button class="key" data-key="#">#</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Session transcript</h3><div class="sub">Live · shared with the resident and collector views</div></div>
+              <span class="pill pill-clay">No data bundle</span>
+            </div>
+            <div class="card-body">
+              <div class="transcript" id="ussd-transcript"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <h3 style="font-size:1rem;margin-bottom:.6rem">Why this channel is not an afterthought</h3>
+              <p style="font-size:.88rem">
+                A USSD declaration carries the same record ID, the same verification
+                requirements and the same climate ledger entry as a smartphone
+                declaration. The only difference is the interface — not the trust model.
+              </p>
+              <div class="notice warn" style="margin-top:1rem">
+                <span class="n-icon">!</span>
+                <span>This is a <strong>browser simulation</strong>. A production USSD
+                service requires a telco gateway (MTN/Airtel), an SS7/XML endpoint and
+                an allocated shortcode.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============ COLLECTOR ============ -->
+    <div class="role-panel" id="panel-collector" role="tabpanel" aria-labelledby="tab-collector">
+      <div class="panel-grid">
+
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Today's route</h3><div class="sub">Collector C-12 · Kampala</div></div>
+              <button class="seg-toggle" id="seg-toggle" data-action="toggle-routing" aria-pressed="true">
+                <span class="switch" aria-hidden="true"></span> Segregation-aware
+              </button>
+            </div>
+            <div class="card-body">
+              <div class="route-metrics" id="route-metrics"></div>
+              <div class="route-list" id="route-list"></div>
+              <div class="notice" style="margin-top:1rem">
+                <span class="n-icon">↳</span>
+                <span>Stream-separated trips travel further but prevent
+                cross-contamination. Toggle to see the trade-off. Geometry is illustrative.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Pickup queue</h3><div class="sub">Verify segregation and mass at the door</div></div>
+              <span class="pill pill-neutral" id="pickup-count">0 pending</span>
+            </div>
+            <div class="card-body" id="pickup-queue"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Disposal confirmation</h3><div class="sub">Close the chain at the dumpsite</div></div>
+              <span class="pill pill-clay" id="dispose-count">0 awaiting</span>
+            </div>
+            <div class="card-body" id="dispose-queue"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============ ADMIN ============ -->
+    <div class="role-panel" id="panel-admin" role="tabpanel" aria-labelledby="tab-admin">
+      <div class="card">
+        <div class="card-head">
+          <div><h3>City oversight</h3><div class="sub">KCCA / EcoTrack admin · all divisions</div></div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <button class="btn btn-outline btn-sm" data-action="export-csv">↓ Export archive</button>
+            <button class="btn btn-primary btn-sm" data-action="run-accounting">Run climate accounting →</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="kpi-row" id="admin-kpis"></div>
+        </div>
+      </div>
+
+      <div class="panel-grid" style="margin-top:1.5rem">
+
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Anomaly queue</h3><div class="sub">Layer 03 · collection ↔ disposal discrepancies</div></div>
+              <span class="pill pill-danger" id="anomaly-count">0 flags</span>
+            </div>
+            <div class="card-body" id="anomaly-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Archive intelligence</h3><div class="sub">Search the full custody record</div></div>
+            </div>
+            <div class="card-body">
+              <input class="search-input" id="archive-search" type="search"
+                     placeholder="Search by ID, division, stream, channel or stage…"
+                     aria-label="Search archive" />
+              <div class="ledger" id="archive-ledger" style="margin-top:1rem"></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <div><h3>IPCC FOD · emissions estimation</h3><div class="sub">Layer 04 · disposal-confirmed mass only</div></div>
+              <span class="pill pill-warn">Provisional</span>
+            </div>
+            <div class="card-body">
+
+              <div class="param-grid">
+                <div class="param"><label for="p-orgfrac">f_org</label><input id="p-orgfrac" type="number" step="0.01" min="0" max="1" value="0.55" /></div>
+                <div class="param"><label for="p-doc">DOC</label><input id="p-doc" type="number" step="0.01" min="0" max="1" value="0.15" /></div>
+                <div class="param"><label for="p-docf">DOC_f</label><input id="p-docf" type="number" step="0.01" min="0" max="1" value="0.50" /></div>
+                <div class="param"><label for="p-mcf">MCF</label><input id="p-mcf" type="number" step="0.01" min="0" max="1" value="0.40" /></div>
+                <div class="param"><label for="p-fod">FOD</label><input id="p-fod" type="number" step="0.01" min="0" max="1" value="0.90" /></div>
+                <div class="param"><label for="p-gwp">GWP CH₄</label><input id="p-gwp" type="number" step="1" min="1" value="28" /></div>
+              </div>
+
+              <div class="climate-output" id="climate-output"></div>
+
+              <div class="formula">
+CH₄ = M_residual × f_org × DOC × DOC_f × MCF × FOD × (16/12)
+CO₂e = CH₄ × GWP
+
+f_org   degradable fraction of residual waste
+DOC     degradable organic carbon fraction
+DOC_f   decomposable fraction of DOC
+MCF     methane correction factor (site conditions)
+FOD     first-order decay fraction
+GWP     100-year global warming potential for CH₄
+              </div>
+
+              <div class="notice warn" style="margin-top:1rem">
+                <span class="n-icon">!</span>
+                <span><strong>Placeholder parameters.</strong> These are illustrative
+                Tier-1-style inputs, not validated Kampala values. Production requires
+                time-stratified FOD decay, local waste characterisation and an
+                independent methodology review. Not a certified offset.</span>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><span>EcoTrack<span class="brand-suffix">UG</span></span></a>
+        <p>Closed-loop waste infrastructure for Kampala.</p>
+      </div>
+      <div class="footer-col"><h4>Prototype</h4><ul><li><a href="#resident">Resident</a></li><li><a href="#ussd">USSD</a></li><li><a href="#collector">Collector</a></li><li><a href="#admin">Admin</a></li></ul></div>
+      <div class="footer-col"><h4>Platform</h4><ul><li><a href="features.html">Architecture</a></li><li><a href="features.html#ai">AI layers</a></li></ul></div>
+      <div class="footer-col"><h4>Organisation</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 EcoTrack UG · Kampala, Uganda</span><span>Prototype demonstration · Sample data only</span></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script src="prototype.js"></script>
+</body>
+</html>
