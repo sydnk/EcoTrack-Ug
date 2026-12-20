@@ -100,6 +100,14 @@ p  { color: var(--muted); }
 .nav-links a { font-size: .93rem; font-weight: 550; color: var(--muted); position: relative; transition: color var(--t); }
 .nav-links a:hover, .nav-links a.active { color: var(--g-800); }
 .nav-links a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 2px; background: var(--leaf); border-radius: 2px; }
+.nav-demo-menu { position: relative; }
+.nav-demo-menu summary { list-style: none; cursor: pointer; }
+.nav-demo-menu summary::-webkit-details-marker { display: none; }
+.nav-demo-menu summary::after { content: "⌄"; margin-left: .45rem; font-size: .85em; }
+.nav-demo-menu[open] summary::after { content: "⌃"; }
+.nav-demo-options { position: absolute; top: calc(100% + .5rem); right: 0; z-index: 220; min-width: 220px; display: grid; gap: .15rem; padding: .4rem; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); box-shadow: var(--shadow-md); }
+.nav-demo-options a { display: block; padding: .65rem .8rem; border-radius: var(--r-sm); color: var(--ink); font-size: .86rem; white-space: nowrap; }
+.nav-demo-options a:hover, .nav-demo-options a:focus-visible { background: var(--leaf-soft); color: var(--g-800); }
 .menu-toggle { display: none; width: 40px; height: 40px; border-radius: 8px; background: none; border: 1px solid var(--line); flex-direction: column; gap: 4px; align-items: center; justify-content: center; }
 .menu-toggle span { width: 17px; height: 2px; background: var(--g-800); transition: var(--t); }
 .menu-toggle.is-open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
@@ -169,6 +177,9 @@ p  { color: var(--muted); }
   .nav-links a { display: block; padding: .8rem 0; border-bottom: 1px solid var(--line); }
   .nav-links a.active::after { display: none; }
   .nav-cta { width: 100%; }
+  .nav-demo-menu { width: 100%; }
+  .nav-demo-options { position: static; min-width: 0; margin-top: .45rem; padding: .35rem 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+  .nav-demo-options a { white-space: normal; }
   .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
   .footer-bottom { justify-content: center; text-align: center; }
 }

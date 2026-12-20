@@ -45,6 +45,7 @@
 .cat-icon.glass    { background: #ede9fe; color: #6d28d9; }
 .cat-icon.metal    { background: #e5e7eb; color: #4b5563; }
 .cat-icon.ewaste   { background: #fee2e2; color: #b91c1c; }
+.cat-icon.textile  { background: #f3e8ff; color: #7e22ce; }
 .cat-card h4 { font-size: .92rem; margin-bottom: .2rem; }
 .cat-card p { font-size: .72rem; color: var(--muted); line-height: 1.4; }
 

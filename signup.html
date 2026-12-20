@@ -43,7 +43,7 @@
       <!-- Default Form -->
       <div id="signup-form-container">
         <h2>Request Access</h2>
-        <p>Select your role to get started. Accounts are verified within 24 hours.</p>
+        <p>Residents can use their accounts right away. Collector and organization accounts require approval.</p>
 
         <!-- Role Tabs -->
         <div class="auth-role-tabs" role="tablist">
@@ -62,7 +62,7 @@
             </div>
             <div class="field">
               <label for="su-phone">Phone Number <span style="color:var(--danger)">*</span></label>
-              <input id="su-phone" name="phone" type="tel" required autocomplete="tel" pattern="(?:\+?256|0)(?:[0-9][ -]?){9,10}" title="Enter a Ugandan phone number, for example +256 700 000 000" placeholder="+256 7XX XXX XXX" />
+              <input id="su-phone" name="phone" type="tel" required autocomplete="tel" pattern="(?:\+?256|0)(?:[0-9] ?){9,10}" title="Enter a Ugandan phone number, for example +256 700 000 000" placeholder="+256 7XX XXX XXX" />
             </div>
           </div>
 
@@ -70,6 +70,11 @@
             <label for="su-email">Email Address</label>
             <input id="su-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
             <div class="hint" style="font-size:.72rem;color:var(--muted);margin-top:.25rem">Optional for residents, required for organizations.</div>
+          </div>
+
+          <div class="field">
+            <label for="su-password">Password <span style="color:var(--danger)">*</span></label>
+            <input id="su-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required aria-describedby="signup-error" placeholder="At least 12 characters" />
           </div>
 
           <!-- Resident Specific -->
@@ -140,6 +145,7 @@
             <label><input type="checkbox" required /> I agree to the <a href="#terms" id="terms-link">Terms of Service</a></label>
           </div>
 
+          <div id="signup-error" class="auth-error" role="alert" aria-live="assertive"></div>
           <button type="submit" class="btn btn-primary auth-submit" id="su-submit-btn">Request Resident Access →</button>
         </form>
 
@@ -158,8 +164,8 @@
       <!-- Success State -->
       <div class="auth-success" id="signup-success" role="status" aria-live="polite" tabindex="-1">
         <div class="success-icon">✓</div>
-        <h3>Access Requested!</h3>
-        <p id="success-message">Your prototype request is complete. No account has been created and no SMS credentials have been sent.</p>
+        <h3 id="success-title">Access Request Received</h3>
+        <p id="success-message"></p>
         <a href="login.html" class="btn btn-primary" style="width:100%">Go to Login →</a>
       </div>
 
@@ -230,36 +236,56 @@
     window.alert('EcoTrack UG Terms of Service are part of the prototype and are not yet published.');
   });
 
-  // Form submission
-  $('#signup-form').addEventListener('submit', e => {
+  $('#signup-form').addEventListener('submit', async e => {
     e.preventDefault();
     if (!e.currentTarget.checkValidity()) {
       e.currentTarget.reportValidity();
       return;
     }
     const btn = $('#su-submit-btn');
+    const originalText = btn.textContent;
+    const error = $('#signup-error');
+    error.textContent = '';
     btn.disabled = true;
     btn.textContent = 'Processing...';
+    const payload = {
+      full_name: $('#su-name').value.trim(),
+      phone: $('#su-phone').value.trim(),
+      email: $('#su-email').value.trim() || null,
+      password: $('#su-password').value,
+      role: currentRole === 'org' ? 'organization' : currentRole
+    };
+    if (currentRole === 'resident') {
+      payload.division = $('#su-division').value;
+      payload.zone = $('#su-zone').value.trim() || null;
+    } else if (currentRole === 'collector') {
+      payload.division = $('#su-cdivision').value;
+      payload.cooperative_name = $('#su-coop').value.trim() || null;
+      payload.vehicle_type = $('#su-vehicle').value || null;
+    } else {
+      payload.organization_name = $('#su-orgname').value.trim();
+      payload.job_title = $('#su-title').value.trim() || null;
+      payload.access_reason = $('#su-reason').value.trim();
+    }
 
-    setTimeout(() => {
-      // Hide form, show success
+    try {
+      const result = await window.EcoTrackAuth.register(payload);
       $('#signup-form-container').style.display = 'none';
       $('#signup-success').classList.add('show');
       $('#signup-success').focus();
-      
-      // Update success message based on role
-      const msg = $('#success-message');
-      if (currentRole === 'resident') {
-        msg.textContent = "Prototype complete: the resident registration flow was simulated. No account or USSD code was created.";
-      } else if (currentRole === 'collector') {
-        msg.textContent = "Prototype complete: the collector registration flow was simulated. No profile or route assignment was created.";
-      } else {
-        msg.textContent = "Prototype complete: the organization access request was simulated. No account or verification has been created.";
-      }
-    }, 1000);
+      $('#success-title').textContent = result.approval_status === 'approved'
+        ? 'Account Created'
+        : 'Access Request Received';
+      $('#success-message').textContent = result.message;
+    } catch (requestError) {
+      error.textContent = requestError.message;
+      btn.disabled = false;
+      btn.textContent = originalText;
+    }
   });
 })();
 </script>
+<script src="auth-api.js"></script>
 <script src="chatbot.js"></script>
 </body>
 </html>

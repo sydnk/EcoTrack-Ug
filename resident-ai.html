@@ -6,6 +6,7 @@
   <title>Resident Dashboard — AI Pickup Demo | EcoTrack UG</title>
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/notifications.css" />
   <style>
     .ai-photo-panel { background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:1.25rem; margin:1.5rem 0; }
     .ai-photo-actions { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; margin-top:.75rem; }
@@ -49,7 +50,14 @@
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
-      <a href="platform.html" class="btn btn-primary nav-cta">Try the demo ↗</a>
+      <details class="nav-demo-menu">
+        <summary class="btn btn-primary nav-cta">Try the demo</summary>
+        <div class="nav-demo-options">
+          <a href="platform.html">Interactive platform demo</a>
+          <a href="resident-ai.html">Resident AI demo</a>
+          <a href="collector-ai.html">Collector AI demo</a>
+        </div>
+      </details>
     </nav>
   </div>
 </header>
@@ -92,7 +100,7 @@
       <div class="dash-head-actions">
         <button class="icon-btn" type="button" aria-label="Notifications" data-action="notifications">
           🔔
-          <span class="badge">2</span>
+          <span class="badge" aria-live="polite">0</span>
         </button>
         <button class="icon-btn" type="button" aria-label="Help" data-action="help">❓</button>
       </div>
@@ -105,11 +113,15 @@
         <div class="welcome-ribbon-copy">
           <div class="welcome-ribbon-icon" aria-hidden="true">♻️</div>
           <div>
-            <h2>Welcome back, Sarah! Sort before you toss.</h2>
+            <h2 id="resident-welcome-name">Welcome back, Sarah! Sort before you toss.</h2>
             <p>Keep different types of waste separate before collection. It helps make sorting, recycling and responsible disposal easier.</p>
           </div>
         </div>
         <a href="#schedule" class="btn btn-primary" data-view-link="schedule">Sort &amp; schedule a pickup →</a>
+      </div>
+      <div class="notice" id="resident-api-notice" style="display:none;margin-bottom:1rem">
+        <span class="n-icon">ℹ</span>
+        <span>Signed-in mode: pickup requests and photos are saved to the backend. The CNN analyzes each uploaded photo; review its suggestion before confirming.</span>
       </div>
 
       <div class="stat-grid">
@@ -179,6 +191,16 @@
           <h4>E-Waste</h4>
           <p>Devices, batteries, cables</p>
         </div>
+        <div class="cat-card" data-cat="mixed">
+          <div class="cat-icon">♻️</div>
+          <h4>Mixed</h4>
+          <p>Other or uncertain waste</p>
+        </div>
+        <div class="cat-card" data-cat="textile">
+          <div class="cat-icon textile">🧵</div>
+          <h4>Textile</h4>
+          <p>Clothes, fabric, shoes</p>
+        </div>
       </div>
 
       <h3 style="margin:2rem 0 1rem">Next Collection</h3>
@@ -195,7 +217,7 @@
 
       <div style="margin-top:1.5rem">
         <h3 style="margin-bottom:.75rem">Your live pickup requests</h3>
-        <p class="ai-demo-note" style="margin-bottom:.5rem">Demo sync works when both AI pages are open from the same localhost address in this browser.</p>
+        <p class="ai-demo-note" id="resident-request-sync-note" style="margin-bottom:.5rem">Demo sync works when both AI pages are open from the same localhost address in this browser.</p>
         <div id="shared-request-status-list" class="history-list" aria-live="polite"></div>
       </div>
 
@@ -229,14 +251,14 @@
       </div>
 
       <h3 style="margin-bottom:.75rem">Address</h3>
-      <div class="address-card selected" data-addr="home">
+      <div class="address-card selected" data-addr="home" data-division="Nakawa">
         <div class="address-icon">🏠</div>
         <div>
           <h4>Home</h4>
           <p>Plot 12, Melati Road, Nakawa Division</p>
         </div>
       </div>
-      <div class="address-card" data-addr="work" style="margin-top:.75rem">
+      <div class="address-card" data-addr="work" data-division="Central" style="margin-top:.75rem">
         <div class="address-icon">🏢</div>
         <div>
           <h4>Work</h4>
@@ -252,22 +274,22 @@
           <label for="waste-photo" class="btn btn-outline">Choose or take a photo</label>
           <span id="photo-file-name" style="font-size:.82rem;color:var(--muted)">No photo selected</span>
         </div>
-        <p class="ai-demo-note" id="photo-hint">JPG, PNG or WebP · up to 8 MB. Your image is only previewed in this prototype; it is not uploaded.</p>
+        <p class="ai-demo-note" id="photo-hint">JPG, PNG or WebP · up to 8 MB. Signed-in photos are analyzed by the EcoTrack waste classifier before you confirm the request.</p>
         <p id="photo-error" role="alert" style="display:none;color:var(--danger);font-size:.82rem;margin-top:.5rem"></p>
         <div class="ai-photo-preview" id="photo-preview" aria-live="polite">
           <img id="waste-photo-image" alt="Preview of the selected waste" />
           <div class="ai-result" id="ai-result">
-            <div class="ai-result-label">Sample AI prediction</div>
+            <div class="ai-result-label" id="ai-result-label">Sample AI prediction</div>
             <div class="ai-result-value"><span id="ai-category">Plastic</span> · <span id="ai-confidence">92%</span></div>
-            <p class="ai-demo-note">Example result for interface preview only. The CNN is not connected, and this is not an analysis of your photo.</p>
-            <button type="button" class="btn btn-primary btn-sm" id="use-sample-suggestion" style="margin-top:.75rem">Use this sample suggestion</button>
+            <p class="ai-demo-note" id="ai-result-note">Example result for interface preview only. This is not an analysis of your photo.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="use-ai-suggestion" style="margin-top:.75rem">Use this sample suggestion</button>
           </div>
           <button type="button" class="btn btn-outline btn-sm" id="remove-waste-photo">Remove photo</button>
         </div>
       </div>
 
       <h3 style="margin:1.5rem 0 .35rem">Confirm the waste type</h3>
-      <p style="color:var(--muted);font-size:.84rem;margin-bottom:.75rem">The sample suggestion is not a real AI result. Choose the correct type yourself, or change it if the suggestion is wrong.</p>
+      <p id="classifier-note" style="color:var(--muted);font-size:.84rem;margin-bottom:.75rem">The sample suggestion is not a real AI result. Choose the correct type yourself, or change it if the suggestion is wrong.</p>
       <div class="cat-grid" id="schedule-cats">
         <div class="cat-card" data-cat="organic"><div class="cat-icon organic">🍃</div><h4>Organic</h4></div>
         <div class="cat-card" data-cat="plastic"><div class="cat-icon plastic">🧴</div><h4>Plastic</h4></div>
@@ -275,6 +297,7 @@
         <div class="cat-card" data-cat="glass"><div class="cat-icon glass">🍾</div><h4>Glass</h4></div>
         <div class="cat-card" data-cat="metal"><div class="cat-icon metal">🥫</div><h4>Metal</h4></div>
         <div class="cat-card" data-cat="ewaste"><div class="cat-icon ewaste">💻</div><h4>E-Waste</h4></div>
+        <div class="cat-card" data-cat="textile"><div class="cat-icon textile">🧵</div><h4>Textile</h4></div>
         <div class="cat-card" data-cat="mixed"><div class="cat-icon">♻️</div><h4>Mixed / Not sure</h4></div>
       </div>
       <p id="category-selection-status" class="ai-demo-note" aria-live="polite">No waste type selected yet.</p>
@@ -487,8 +510,8 @@
       <div class="profile-card">
         <div class="profile-avatar">SN</div>
         <div class="profile-info">
-          <h2>Sarah Namusoke</h2>
-          <p>sarah.n@example.com · +256 7XX XXX XXX</p>
+          <h2 id="resident-profile-name">Sarah Namusoke</h2>
+          <p id="resident-profile-contact">sarah.n@example.com · +256 7XX XXX XXX</p>
         </div>
         <div class="green-points">
           <div class="lbl">Green Points</div>
@@ -565,6 +588,8 @@
 
 <script src="app.js"></script>
 <script src="chatbot.js"></script>
+<script src="auth-api.js"></script>
+<script src="notifications.js"></script>
 <script src="demo-request-store.js"></script>
 <script>
 (function () {
@@ -609,6 +634,13 @@
     }
   });
 
+  const dashSidebar = $('#dash-sidebar');
+  const dashMenu = $('#dash-menu-toggle');
+  function closeDashboardNav() {
+    dashSidebar.classList.remove('open');
+    dashMenu.setAttribute('aria-expanded', 'false');
+  }
+
   const initial = location.hash.replace('#', '');
   if (TITLES[initial]) activateView(initial);
   window.addEventListener('popstate', () => {
@@ -617,12 +649,6 @@
   });
 
   /* ---------- Mobile dashboard navigation ---------- */
-  const dashSidebar = $('#dash-sidebar');
-  const dashMenu = $('#dash-menu-toggle');
-  function closeDashboardNav() {
-    dashSidebar.classList.remove('open');
-    dashMenu.setAttribute('aria-expanded', 'false');
-  }
   dashMenu.addEventListener('click', () => {
     const open = !dashSidebar.classList.contains('open');
     dashSidebar.classList.toggle('open', open);
@@ -636,18 +662,27 @@
   });
 
   /* ---------- Category selection ---------- */
+  const apiMode = Boolean(window.EcoTrackAuth.getToken());
+  let apiUser = null;
   let scheduleCategorySource = 'manual';
+  let latestPrediction = null;
+  let predictionSequence = 0;
   function selectCategory(c, source) {
     const parent = c.parentElement;
     parent.querySelectorAll('.cat-card').forEach(x => x.classList.remove('selected'));
     c.classList.add('selected');
     parent.querySelectorAll('.cat-card').forEach(x => x.setAttribute('aria-pressed', String(x === c)));
     if (parent.id === 'schedule-cats') {
-      scheduleCategorySource = source === 'sample' ? 'sample' : 'manual';
+      scheduleCategorySource = source === 'cnn' ? 'cnn' : source === 'sample' ? 'sample' : 'manual';
       const categoryName = c.querySelector('h4').textContent;
-      $('#category-selection-status').textContent = source === 'sample'
-        ? `You confirmed the sample suggestion: ${categoryName}.`
-        : `Selected by you: ${categoryName}.`;
+      $('#category-selection-status').textContent = scheduleCategorySource === 'cnn'
+        ? `You confirmed the CNN suggestion: ${categoryName}.`
+        : scheduleCategorySource === 'sample'
+          ? `You confirmed the sample suggestion: ${categoryName}.`
+          : `Selected by you: ${categoryName}.`;
+      if (apiMode) {
+        $('#confirm-schedule').disabled = !apiUser || !photoInput.files.length;
+      }
     }
   }
 
@@ -660,10 +695,12 @@
     });
   });
 
-  /* ---------- Waste photo preview (CNN placeholder) ---------- */
+  /* ---------- Waste photo preview and server-side classification ---------- */
   const photoInput = $('#waste-photo');
   let photoPreviewUrl = null;
   function clearWastePhoto() {
+    predictionSequence++;
+    latestPrediction = null;
     if (photoPreviewUrl) URL.revokeObjectURL(photoPreviewUrl);
     photoPreviewUrl = null;
     photoInput.value = '';
@@ -671,9 +708,10 @@
     $('#photo-preview').style.display = 'none';
     $('#ai-result').style.display = 'none';
     $('#photo-file-name').textContent = 'No photo selected';
+    if (apiMode) $('#confirm-schedule').disabled = true;
   }
 
-  photoInput.addEventListener('change', () => {
+  photoInput.addEventListener('change', async () => {
     const file = photoInput.files && photoInput.files[0];
     $('#photo-error').style.display = 'none';
     if (!file) return;
@@ -695,11 +733,56 @@
     $('#photo-preview').style.display = 'flex';
     $('#ai-result').style.display = 'block';
     $('#photo-file-name').textContent = file.name;
-    $('#category-selection-status').textContent = 'Review the sample suggestion, confirm it, or choose another type below.';
+    $$('#schedule-cats .cat-card').forEach(card => card.classList.remove('selected'));
+    $('#category-selection-status').textContent = 'Choose the CNN suggestion or select a waste type manually.';
+    const requestSequence = ++predictionSequence;
+    if (!apiMode) {
+      $('#ai-result-label').textContent = 'Sample AI prediction';
+      $('#ai-category').textContent = 'Plastic';
+      $('#ai-confidence').textContent = '92%';
+      $('#ai-result-note').textContent = 'Example result for interface preview only. This is not an analysis of your photo.';
+      $('#use-ai-suggestion').textContent = 'Use this sample suggestion';
+      $('#use-ai-suggestion').disabled = false;
+      return;
+    }
+
+    latestPrediction = null;
+    $('#ai-result-label').textContent = 'Analyzing your photo…';
+    $('#ai-category').textContent = 'Classifying';
+    $('#ai-confidence').textContent = '—';
+    $('#ai-result-note').textContent = 'The server is running the EcoTrack waste model. This may take a moment.';
+    $('#use-ai-suggestion').textContent = 'Use CNN suggestion';
+    $('#use-ai-suggestion').disabled = true;
+    $('#confirm-schedule').disabled = true;
+    try {
+      const prediction = await window.EcoTrackAPI.classifyWaste(file);
+      if (requestSequence !== predictionSequence || file !== photoInput.files[0]) return;
+      latestPrediction = prediction;
+      $('#ai-result-label').textContent = 'EcoTrack CNN prediction';
+      $('#ai-category').textContent = prediction.predicted_label;
+      $('#ai-confidence').textContent = `${Math.round(prediction.confidence * 100)}%`;
+      $('#ai-result-note').textContent =
+        `EcoTrack pickup category: ${categoryNames[prediction.waste_category]}. Confirm this suggestion or select another category. Model confidence is not a guarantee of correctness.`;
+      $('#use-ai-suggestion').disabled = false;
+      $('#confirm-schedule').disabled = !apiUser;
+    } catch (error) {
+      console.error(error);
+      if (requestSequence !== predictionSequence) return;
+      $('#ai-result-label').textContent = 'CNN classification unavailable';
+      $('#ai-result-note').textContent = error.message;
+      $('#photo-error').textContent = `Could not analyze this image: ${error.message}`;
+      $('#photo-error').style.display = 'block';
+      $('#confirm-schedule').disabled =
+        !apiUser || !$('#schedule-cats .cat-card.selected');
+    }
   });
   $('#remove-waste-photo').addEventListener('click', clearWastePhoto);
-  $('#use-sample-suggestion').addEventListener('click', () => {
-    selectCategory($('#schedule-cats .cat-card[data-cat="plastic"]'), 'sample');
+  $('#use-ai-suggestion').addEventListener('click', () => {
+    const category = latestPrediction
+      ? latestPrediction.waste_category
+      : 'plastic';
+    const source = latestPrediction ? 'cnn' : 'sample';
+    selectCategory($(`#schedule-cats .cat-card[data-cat="${category}"]`), source);
   });
 
   /* ---------- Calendar ---------- */
@@ -810,8 +893,30 @@
   };
   const requestIcons = {
     organic: '🍃', plastic: '🧴', paper: '📄', glass: '🍾',
-    metal: '🥫', ewaste: '💻', mixed: '♻️'
+    metal: '🥫', ewaste: '💻', mixed: '♻️', textile: '🧵'
   };
+  const categoryNames = {
+    organic: 'Organic', plastic: 'Plastic', paper: 'Paper', glass: 'Glass',
+    metal: 'Metal', ewaste: 'E-Waste', mixed: 'Mixed / Not sure', textile: 'Textile'
+  };
+  function fromApiPickup(request) {
+    const scheduled = new Date(request.scheduled_at);
+    return {
+      id: request.id,
+      category: categoryNames[request.waste_category] || request.waste_category,
+      categoryCode: request.waste_category,
+      status: request.status,
+      location: `${request.address} · ${request.division}`,
+      date: scheduled.toLocaleDateString('en-UG'),
+      time: scheduled.toLocaleTimeString('en-UG', { hour: '2-digit', minute: '2-digit' }),
+      classificationSource: request.classification_source,
+      predictedLabel: request.predicted_label,
+      confidence: request.confidence,
+      modelVersion: request.model_version,
+      notes: request.resident_note,
+      photoUrl: request.photo_url
+    };
+  }
 
   function renderResidentRequests(requests) {
     const list = $('#shared-request-status-list');
@@ -828,34 +933,71 @@
       const collectorMessage = latestUpdate && latestUpdate.actor === 'Collector'
         ? `<div class="h-meta">Collector update: ${esc(latestUpdate.message)}</div>`
         : '';
-      const confidence = request.sampleConfidence !== null && request.sampleConfidence !== undefined
-        ? `<div class="h-meta">Sample AI score: ${esc(request.sampleConfidence)}% · demo only</div>`
-        : '<div class="h-meta">Waste type selected manually</div>';
+      const classification = request.predictedLabel && request.confidence !== null
+        ? `<div class="h-meta">${request.classificationSource === 'cnn' ? 'CNN classification' : 'CNN suggestion'}: ${esc(request.predictedLabel)} · ${esc(Math.round(request.confidence * 100))}% confidence · ${esc(request.modelVersion || 'model version unavailable')}</div>`
+        : request.classificationSource === 'demo' || (request.sampleConfidence !== null && request.sampleConfidence !== undefined)
+          ? '<div class="h-meta">Prototype AI suggestion · sample only, not a CNN result</div>'
+          : '<div class="h-meta">Waste type selected manually</div>';
       return `
         <div class="history-item">
           <div class="history-icon" style="background:var(--leaf-soft);color:var(--g-700)">${requestIcons[request.categoryCode] || '♻️'}</div>
           <div class="h-main">
             <h4>${esc(request.id)} · ${esc(request.category)}</h4>
             <div class="h-meta">${esc(request.location)} · ${esc(request.date)} · ${esc(request.time)}</div>
-            ${confidence}
+            ${classification}
             ${request.notes ? `<div class="h-meta">Your note: ${esc(request.notes)}</div>` : ''}
             ${collectorMessage}
+            ${apiMode && ['assigned', 'issue', 'collected'].includes(request.status)
+              ? `<button type="button" class="btn btn-outline btn-sm" data-conversation="${esc(request.id)}">Message collector</button>`
+              : ''}
           </div>
           <div class="h-right"><span class="h-status ${statusClass}">${statusLabel}</span></div>
         </div>`;
     }).join('');
   }
 
-  try {
-    renderResidentRequests();
-    window.EcoTrackDemoRequests.subscribe(renderResidentRequests);
-  } catch (error) {
-    console.error(error);
-    toast(`Could not load demo pickup requests: ${error.message}`);
+  async function refreshApiRequests() {
+    const requests = await window.EcoTrackAPI.listPickups();
+    renderResidentRequests(requests.map(fromApiPickup));
+  }
+
+  if (apiMode) {
+    $('#confirm-schedule').disabled = true;
+    $('#shared-request-status-list').textContent = 'Loading your account and pickup requests…';
+    window.EcoTrackAuth.getCurrentUser().then(user => {
+      if (user.role !== 'resident') throw new Error('This page is for resident accounts.');
+      apiUser = user;
+      const firstName = user.full_name.split(' ')[0];
+      $('#view-title').textContent = `Hello, ${firstName} 👋`;
+      $('#resident-welcome-name').textContent = `Welcome back, ${firstName}! Sort before you toss.`;
+      $('#resident-profile-name').textContent = user.full_name;
+      $('#resident-profile-contact').textContent = [user.email, user.phone].filter(Boolean).join(' · ');
+      $('.profile-avatar').textContent = user.full_name.split(/\s+/).map(part => part[0]).join('').slice(0, 2).toUpperCase();
+      $('#resident-api-notice').style.display = 'flex';
+      $('#resident-request-sync-note').textContent = 'Requests are saved to your account and refreshed from the server every 20 seconds.';
+      $('#classifier-note').textContent = 'The CNN analyzes your photo and suggests a category. Review the prediction and confirm it, or select a different category yourself.';
+      $('#confirm-schedule').disabled = false;
+      return refreshApiRequests();
+    }).catch(error => {
+      console.error(error);
+      window.EcoTrackAuth.clearToken();
+      window.location.replace('login.html');
+    });
+    window.setInterval(() => {
+      if (apiUser) refreshApiRequests().catch(error => toast(`Could not refresh pickups: ${error.message}`));
+    }, 20000);
+  } else {
+    try {
+      renderResidentRequests();
+      window.EcoTrackDemoRequests.subscribe(renderResidentRequests);
+    } catch (error) {
+      console.error(error);
+      toast(`Could not load demo pickup requests: ${error.message}`);
+    }
   }
 
   /* ---------- Schedule confirm ---------- */
-  $('#confirm-schedule').addEventListener('click', () => {
+  $('#confirm-schedule').addEventListener('click', async () => {
     const cat = $('#schedule-cats .cat-card.selected');
     const time = $('.time-slot.selected');
     if (!photoInput.files || !photoInput.files.length) {
@@ -868,29 +1010,55 @@
       return;
     }
     const catName = cat.querySelector('h4').textContent;
-    const addr = $('.address-card.selected p').textContent;
+    const selectedAddress = $('.address-card.selected');
+    const addr = selectedAddress.querySelector('p').textContent;
     const dateStr = `${selectedDay} ${MONTHS[calDate.getMonth()]} ${calDate.getFullYear()}`;
+    const [startTime] = time.dataset.time.split(' - ');
+    const [hours, minutes] = startTime.split(':');
+    const datePart = [
+      calDate.getFullYear(),
+      String(calDate.getMonth() + 1).padStart(2, '0'),
+      String(selectedDay).padStart(2, '0')
+    ].join('-');
+    const scheduledAt = `${datePart}T${hours}:${minutes}:00`;
     let request;
+    const confirmButton = $('#confirm-schedule');
+    confirmButton.disabled = true;
     try {
-      request = window.EcoTrackDemoRequests.create({
-        residentName: 'Sarah',
-        location: addr,
-        category: catName,
-        categoryCode: cat.dataset.cat,
-        date: dateStr,
-        time: time.textContent.trim(),
-        imageName: photoInput.files[0].name,
-        sampleConfidence: scheduleCategorySource === 'sample'
-          ? parseInt($('#ai-confidence').textContent, 10)
-          : null,
-        notes: $('#sched-notes').value.trim()
-      });
+      if (apiMode) {
+        const formData = new FormData();
+        formData.append('waste_category', cat.dataset.cat);
+        formData.append('classification_source', scheduleCategorySource === 'cnn' ? 'cnn' : 'manual');
+        formData.append('scheduled_at', scheduledAt);
+        formData.append('address', addr);
+        formData.append('division', selectedAddress.dataset.division || apiUser.division);
+        formData.append('zone', apiUser.zone || '');
+        formData.append('resident_note', $('#sched-notes').value.trim());
+        formData.append('photo', photoInput.files[0]);
+        request = await window.EcoTrackAPI.createPickup(formData);
+      } else {
+        request = window.EcoTrackDemoRequests.create({
+          residentName: 'Sarah',
+          location: addr,
+          category: catName,
+          categoryCode: cat.dataset.cat,
+          date: dateStr,
+          time: time.textContent.trim(),
+          imageName: photoInput.files[0].name,
+          sampleConfidence: scheduleCategorySource === 'sample'
+            ? parseInt($('#ai-confidence').textContent, 10)
+            : null,
+          notes: $('#sched-notes').value.trim()
+        });
+      }
     } catch (error) {
       console.error(error);
-      toast(`Could not save this demo request: ${error.message}`);
+      toast(`Could not save this pickup request: ${error.message}`);
+      confirmButton.disabled = false;
       return;
     }
 
+    const requestId = request.id;
     $('#schedule-receipt').innerHTML = `
       <div class="notice" style="background:var(--leaf-soft);border-color:#cfe6bd">
         <span class="n-icon">✓</span>
@@ -898,12 +1066,18 @@
         ${esc(catName)} · ${esc(time.textContent)} · ${esc(dateStr)}<br>
         Photo: ${esc(photoInput.files[0].name)}<br>
         Address: ${esc(addr)}<br>
-        Request ID: ${esc(request.id)} · Status: Pending<br><br>
+        Request ID: ${esc(requestId)} · Status: Pending<br>
+        ${apiMode ? `CNN prediction: ${esc(request.predicted_label)} · ${esc(Math.round(request.confidence * 100))}% confidence. ${scheduleCategorySource === 'cnn' ? 'You accepted the suggested category.' : `You selected ${esc(catName)} manually.`}` : 'Demo request saved in this browser only.'}<br><br>
         <a href="#track" data-view-link="track" style="color:var(--g-700);font-weight:600">Track your pickup →</a></span>
       </div>`;
 
-    renderResidentRequests();
-    toast('Pickup confirmed. You can track it in the Track view.');
+    if (apiMode) {
+      refreshApiRequests().catch(error => toast(`Request saved, but pickup status could not refresh: ${error.message}`));
+    } else {
+      renderResidentRequests();
+    }
+    toast(apiMode ? 'Pickup request saved to your account.' : 'Demo pickup saved in this browser.');
+    confirmButton.disabled = false;
   });
 
   /* ---------- History filter ---------- */
@@ -944,7 +1118,6 @@
     if (!actionElement) return;
     const action = actionElement.dataset.action;
     const messages = {
-      notifications: 'You have 2 new collection updates.',
       help: 'Support is available through the Help & Support settings.',
       call: 'Calling Budi Santoso…',
       message: 'Opening your message with Budi Santoso…',
@@ -956,7 +1129,12 @@
     };
     if (action === 'logout') {
       if (window.confirm('Log out of EcoTrack UG?')) {
-        toast('Logged out of the demo.');
+        if (apiMode) {
+          window.EcoTrackAuth.clearToken();
+          window.location.href = 'login.html';
+        } else {
+          toast('Logged out of the demo.');
+        }
       }
       return;
     }

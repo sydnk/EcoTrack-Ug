@@ -94,7 +94,7 @@
 
 .auth-role-tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: .5rem;
   padding: .35rem;
   margin-bottom: 1.5rem;

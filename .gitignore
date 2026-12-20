@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+backend/.venv/
+backend/.venv-py314/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+ecotrack.db
+backend/uploads/

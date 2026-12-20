@@ -6,6 +6,7 @@
   <title>Collector Dashboard — AI Demo | EcoTrack UG</title>
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/notifications.css" />
   <style>
     .welcome-ribbon { display:flex; align-items:center; justify-content:space-between; gap:1.25rem; padding:1.35rem 1.5rem; margin-bottom:1.5rem; border:1px solid #cfe6bd; border-radius:var(--r-md); background:linear-gradient(110deg,var(--leaf-soft),#f7fbf3); }
     .welcome-ribbon-copy { display:flex; align-items:flex-start; gap:.9rem; }
@@ -37,7 +38,14 @@
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
-      <a href="platform.html" class="btn btn-primary nav-cta">Try the demo ↗</a>
+      <details class="nav-demo-menu">
+        <summary class="btn btn-primary nav-cta">Try the demo</summary>
+        <div class="nav-demo-options">
+          <a href="platform.html">Interactive platform demo</a>
+          <a href="resident-ai.html">Resident AI demo</a>
+          <a href="collector-ai.html">Collector AI demo</a>
+        </div>
+      </details>
     </nav>
   </div>
 </header>
@@ -51,7 +59,7 @@
       </span>
       <div>
         <div style="font-weight:700;font-size:.95rem;">EcoTrack UG</div>
-        <div style="font-size:.72rem;color:var(--muted);">Collector portal · C-12</div>
+        <div id="collector-account-label" style="font-size:.72rem;color:var(--muted);">Collector portal · C-12</div>
       </div>
     </div>
     <ul class="dash-nav" id="dash-nav">
@@ -74,8 +82,9 @@
         <div class="sub" id="view-sub">You have 3 pickups and 2 disposals pending.</div>
       </div>
       <div class="dash-head-actions">
-        <button type="button" class="icon-btn" aria-label="Notifications" data-action="notifications">🔔<span class="badge">5</span></button>
+        <button type="button" class="icon-btn" aria-label="Notifications" data-action="notifications">🔔<span class="badge" aria-live="polite">0</span></button>
         <button type="button" class="icon-btn" aria-label="Help" data-action="help">❓</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="logout">Log out</button>
       </div>
     </div>
 
@@ -86,11 +95,15 @@
         <div class="welcome-ribbon-copy">
           <div class="welcome-ribbon-icon" aria-hidden="true">♻️</div>
           <div>
-            <h2>Welcome back, Budi! Keep every collection sorted.</h2>
+            <h2 id="collector-welcome-name">Welcome back, Budi! Keep every collection sorted.</h2>
             <p>Keep each pickup in its correct waste stream. Flag mixed or unclear loads so they can be handled responsibly.</p>
           </div>
         </div>
         <a href="#pickups" class="btn btn-primary" data-view-link="pickups">Open pickup queue →</a>
+      </div>
+      <div class="notice" id="collector-api-notice" style="display:none;margin-bottom:1rem">
+        <span class="n-icon">🧠</span>
+        <span>Signed-in pickup queue and CNN predictions are connected. Route, disposal, and impact totals elsewhere on this dashboard remain illustrative demo data.</span>
       </div>
 
       <div class="stat-grid">
@@ -201,8 +214,10 @@
 
       <div class="filter-tabs" id="pickup-filters">
         <button type="button" class="filter-tab active" data-pfilter="pending">Pending (3)</button>
-        <button type="button" class="filter-tab" data-pfilter="verified">Verified (4)</button>
-        <button type="button" class="filter-tab" data-pfilter="all">All (7)</button>
+        <button type="button" class="filter-tab" data-pfilter="assigned">Accepted</button>
+        <button type="button" class="filter-tab" data-pfilter="issue">Needs attention</button>
+        <button type="button" class="filter-tab" data-pfilter="verified">Collected / verified</button>
+        <button type="button" class="filter-tab" data-pfilter="all">All</button>
       </div>
 
       <div id="pickup-list">
@@ -217,7 +232,7 @@
           <div class="history-icon" style="background:#e6f4d8;color:#3a7d1f">🍃</div>
           <div class="h-main">
             <h4>ET-04807 · Organic · 4.2 kg</h4>
-            <div class="h-meta">Plot 12, Melati Road · Nakawa · 09:00 AM · CNN: 94%</div>
+            <div class="h-meta">Plot 12, Melati Road · Nakawa · 09:00 AM · Sample AI: 94% (demo only)</div>
           </div>
           <button type="button" class="btn btn-primary btn-sm" data-action="verify" data-id="ET-04807">Verify →</button>
         </div>
@@ -226,7 +241,7 @@
           <div class="history-icon" style="background:#dbeafe;color:#1d4ed8">🧴</div>
           <div class="h-main">
             <h4>ET-04808 · Plastic · 2.1 kg</h4>
-            <div class="h-meta">Plot 8, Kampala Road · Central · 09:30 AM · CNN: 96%</div>
+            <div class="h-meta">Plot 8, Kampala Road · Central · 09:30 AM · Sample AI: 96% (demo only)</div>
           </div>
           <button type="button" class="btn btn-primary btn-sm" data-action="verify" data-id="ET-04808">Verify →</button>
         </div>
@@ -235,7 +250,7 @@
           <div class="history-icon" style="background:#fef3c7;color:#b45309">📄</div>
           <div class="h-main">
             <h4>ET-04809 · Paper · 3.2 kg</h4>
-            <div class="h-meta">Plot 22, Rubaga Road · Rubaga · 10:00 AM · CNN: 88%</div>
+            <div class="h-meta">Plot 22, Rubaga Road · Rubaga · 10:00 AM · Sample AI: 88% (demo only)</div>
           </div>
           <button type="button" class="btn btn-primary btn-sm" data-action="verify" data-id="ET-04809">Verify →</button>
         </div>
@@ -360,9 +375,9 @@
       <div class="exception-card">
         <div class="exception-head">
           <span class="sev medium">Medium</span>
-          <h4>Low CNN confidence · ET-04804</h4>
+          <h4>Sample low-confidence case · ET-04804</h4>
         </div>
-        <p>Classification confidence 72% — below the 75% review threshold. Manual verification recommended.</p>
+        <p>Sample classification confidence 72% — demo only, not a CNN result. Manual verification recommended.</p>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap">
           <button type="button" class="btn btn-outline btn-sm" data-action="resolve" data-id="ET-04804">Mark reviewed</button>
           <button type="button" class="btn btn-ghost btn-sm" data-action="reclassify" data-id="ET-04804">Re-classify</button>
@@ -447,12 +462,34 @@
 
 <script src="app.js"></script>
 <script src="chatbot.js"></script>
+<script src="auth-api.js"></script>
+<script src="notifications.js"></script>
 <script src="demo-request-store.js"></script>
 <script>
 (function () {
   const $ = s => document.querySelector(s);
   const $$ = s => Array.from(document.querySelectorAll(s));
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const apiMode = Boolean(window.EcoTrackAuth.getToken());
+  let apiUser = null;
+  const categoryNames = {
+    organic: 'Organic', plastic: 'Plastic', paper: 'Paper', glass: 'Glass',
+    metal: 'Metal', ewaste: 'E-Waste', mixed: 'Mixed / Not sure', textile: 'Textile'
+  };
+  const aiGuidance = {
+    organic: 'Keep separate for composting; avoid mixing with dry recyclables.',
+    plastic: 'Keep clean and dry where possible; separate from food and organic waste.',
+    paper: 'Keep dry and separate from liquids and food scraps.',
+    glass: 'Keep separate and handle carefully to reduce breakage.',
+    metal: 'Keep separate from general waste and avoid crushing containers.',
+    ewaste: 'Keep out of general waste; handle batteries and devices carefully.',
+    textile: 'Keep dry and separate for reuse or textile recycling where available.',
+    mixed: 'Mixed or uncertain load: inspect and sort safely before processing.'
+  };
+  if (apiMode) {
+    $$('#pickup-list > .history-item').forEach(row => { row.style.display = 'none'; });
+    $('#pickup-list > .notice').innerHTML = '<span class="n-icon">🧠</span><span><strong>AI-assisted waste sorting</strong><br>CNN predictions are shown with their model confidence. Verify the items at pickup and keep the resident-selected category in mind.</span>';
+  }
 
   const verifiedIds = new Set(['ET-04801','ET-04802','ET-04803','ET-04804']);
   const disposedIds = new Set();
@@ -487,6 +524,13 @@
     el.addEventListener('click', e => { e.preventDefault(); activateView(el.dataset.viewLink); });
   });
 
+  const sidebar = $('#dash-sidebar');
+  const menuButton = $('#dash-menu-toggle');
+  function closeDashboardNav() {
+    sidebar.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
+  }
+
   const initial = location.hash.replace('#', '');
   if (TITLES[initial]) activateView(initial);
   window.addEventListener('popstate', () => {
@@ -495,12 +539,6 @@
   });
 
   /* ---------- Mobile dashboard navigation ---------- */
-  const sidebar = $('#dash-sidebar');
-  const menuButton = $('#dash-menu-toggle');
-  function closeDashboardNav() {
-    sidebar.classList.remove('open');
-    menuButton.setAttribute('aria-expanded', 'false');
-  }
   menuButton.addEventListener('click', () => {
     const open = !sidebar.classList.contains('open');
     sidebar.classList.toggle('open', open);
@@ -530,7 +568,7 @@
     { zone: 'Makindye',stream: 'glass',      mass: 1.1, id: 'ET-04812' },
     { zone: 'Kawempe', stream: 'metal',      mass: 2.0, id: 'ET-04813' }
   ];
-  const STREAM_ICONS = { organic:'🍃', plastic:'🧴', paper:'📄', glass:'🍾', metal:'🥫', ewaste:'💻' };
+  const STREAM_ICONS = { organic:'🍃', plastic:'🧴', paper:'📄', glass:'🍾', metal:'🥫', ewaste:'💻', textile:'🧵' };
 
   function renderRoute() {
     const trips = segOn
@@ -573,7 +611,10 @@
   function applyPickupFilter() {
     const active = $('#pickup-filters .filter-tab.active');
     const filter = active ? active.dataset.pfilter : 'pending';
-    $$('#pickup-list .history-item').forEach(item => {
+    const rows = apiMode
+      ? $$('#shared-request-rows .history-item')
+      : $$('#pickup-list .history-item');
+    rows.forEach(item => {
       item.style.display = filter === 'all' || item.dataset.pstatus === filter ? 'flex' : 'none';
     });
   }
@@ -589,16 +630,22 @@
 
   /* ---------- Verify action ---------- */
   function syncDashboard() {
-    const pendingRows = $$('#pickup-list .history-item[data-pstatus="pending"]').filter(row => row.style.display !== 'none');
-    const pendingCount = $$('#pickup-list .history-item[data-pstatus="pending"]').length;
-    const verifiedCount = $$('#pickup-list .history-item[data-pstatus="verified"]').length;
+    const listSelector = apiMode ? '#shared-request-rows' : '#pickup-list';
+    const pendingCount = $$(`${listSelector} .history-item[data-pstatus="pending"]`).length;
+    const assignedCount = $$(`${listSelector} .history-item[data-pstatus="assigned"]`).length;
+    const issueCount = $$(`${listSelector} .history-item[data-pstatus="issue"]`).length;
+    const verifiedCount = $$(`${listSelector} .history-item[data-pstatus="verified"]`).length;
     $('#collection-pending').textContent = `${pendingCount} pending`;
     $('#confirmed-pending').textContent = `${Math.max(0, 2 - disposedIds.size)} awaiting`;
     $('#confirmed-count').textContent = String(4 + disposedIds.size);
     $$('#pickup-filters .filter-tab').forEach(tab => {
       if (tab.dataset.pfilter === 'pending') tab.textContent = `Pending (${pendingCount})`;
-      if (tab.dataset.pfilter === 'verified') tab.textContent = `Verified (${verifiedCount})`;
-      if (tab.dataset.pfilter === 'all') tab.textContent = `All (${pendingCount + verifiedCount})`;
+      if (tab.dataset.pfilter === 'assigned') tab.textContent = `Accepted (${assignedCount})`;
+      if (tab.dataset.pfilter === 'issue') tab.textContent = `Needs attention (${issueCount})`;
+      if (tab.dataset.pfilter === 'verified') tab.textContent = `Collected / verified (${verifiedCount})`;
+      if (tab.dataset.pfilter === 'all') {
+        tab.textContent = `All (${pendingCount + assignedCount + issueCount + verifiedCount})`;
+      }
     });
   }
 
@@ -610,17 +657,46 @@
   };
   const demoCategoryIcons = {
     organic: '🍃', plastic: '🧴', paper: '📄', glass: '🍾',
-    metal: '🥫', ewaste: '💻', mixed: '♻️'
+    metal: '🥫', ewaste: '💻', mixed: '♻️', textile: '🧵'
   };
+
+  function fromApiPickup(request) {
+    const scheduled = new Date(request.scheduled_at);
+    return {
+      id: request.id,
+      category: categoryNames[request.waste_category] || request.waste_category,
+      categoryCode: request.waste_category,
+      status: request.status,
+      residentName: request.resident_name,
+      residentPhone: request.resident_phone,
+      location: `${request.address} · ${request.division}`,
+      date: scheduled.toLocaleDateString('en-UG'),
+      time: scheduled.toLocaleTimeString('en-UG', { hour: '2-digit', minute: '2-digit' }),
+      classificationSource: request.classification_source,
+      predictedLabel: request.predicted_label,
+      confidence: request.confidence,
+      modelVersion: request.model_version,
+      photoUrl: request.photo_url,
+      notes: request.resident_note,
+      updates: []
+    };
+  }
 
   function renderSharedRequests(requests) {
     const sharedRequests = requests || window.EcoTrackDemoRequests.getAll();
     $('#shared-request-rows').innerHTML = sharedRequests.map(request => {
       const [statusLabel, statusClass] = demoStatusLabels[request.status] || ['Status update', 'status-pending'];
-      const queueStatus = request.status === 'collected' ? 'verified' : 'pending';
-      const confidence = request.sampleConfidence !== null && request.sampleConfidence !== undefined
-        ? `<div class="h-meta">Sample AI score: ${esc(request.sampleConfidence)}% · demo only, not a CNN result</div>`
-        : '<div class="h-meta">Waste type selected manually</div>';
+      const queueStatus = request.status === 'collected'
+        ? 'verified'
+        : apiMode
+          ? request.status
+          : 'pending';
+      const classification = request.predictedLabel && request.confidence !== null
+        ? `<div class="h-meta">CNN prediction: ${esc(request.predictedLabel)} · ${esc(Math.round(request.confidence * 100))}% confidence · saved category: ${esc(categoryNames[request.categoryCode] || request.categoryCode)} · ${esc(request.modelVersion || 'model version unavailable')}</div>`
+        : request.classificationSource === 'demo' || (request.sampleConfidence !== null && request.sampleConfidence !== undefined)
+          ? '<div class="h-meta">Prototype AI suggestion · sample only, not a CNN result</div>'
+          : '<div class="h-meta">Waste type selected manually</div>';
+      const guidance = aiGuidance[request.categoryCode] || aiGuidance.mixed;
       const latestUpdate = request.updates && request.updates[request.updates.length - 1];
       const collectorMessage = latestUpdate && latestUpdate.actor === 'Collector'
         ? `<div class="h-meta">Latest update: ${esc(latestUpdate.message)}</div>`
@@ -630,6 +706,11 @@
         : '';
       const photoNote = request.imageName
         ? `<div class="h-meta">Photo attached by resident: ${esc(request.imageName)} (image not shared in this demo)</div>`
+        : request.photoUrl
+          ? `<button type="button" class="btn btn-outline btn-sm" data-photo-view="${esc(request.photoUrl)}">View waste photo</button>`
+          : '';
+      const conversationAction = apiMode && ['assigned', 'issue', 'collected'].includes(request.status)
+        ? `<button type="button" class="btn btn-outline btn-sm" data-conversation="${esc(request.id)}">Message resident</button>`
         : '';
       let actions = '';
       if (request.status === 'pending') {
@@ -649,8 +730,11 @@
           <div class="h-main">
             <h4>${esc(request.id)} · ${esc(request.category)}</h4>
             <div class="h-meta">Resident: ${esc(request.residentName)} · ${esc(request.location)}</div>
+            ${request.residentPhone ? `<div class="h-meta">Resident phone: ${esc(request.residentPhone)}</div>` : ''}
             <div class="h-meta">${esc(request.date)} · ${esc(request.time)}</div>
-            ${confidence}${residentNote}${photoNote}${collectorMessage}
+            ${classification}
+            <div class="h-meta"><strong>AI sorting guidance:</strong> ${esc(guidance)}</div>
+            ${residentNote}${photoNote}${collectorMessage}${conversationAction}
           </div>
           <div class="h-right">
             <span class="h-status ${statusClass}">${statusLabel}</span>
@@ -672,15 +756,42 @@
   }
 
   syncDashboard();
-  try {
-    refreshSharedRequests();
-    window.EcoTrackDemoRequests.subscribe(refreshSharedRequests);
-  } catch (error) {
-    console.error(error);
-    toast(`Could not load shared demo requests: ${error.message}`);
+  async function refreshApiRequests() {
+    const requests = await window.EcoTrackAPI.listPickups();
+    renderSharedRequests(requests.map(fromApiPickup));
   }
 
-  document.addEventListener('click', e => {
+  if (apiMode) {
+    $('#shared-request-rows').textContent = 'Loading authenticated pickup requests…';
+    $('#pickup-filters .filter-tab[data-pfilter="all"]').click();
+    window.EcoTrackAuth.getCurrentUser().then(user => {
+      if (user.role !== 'collector') throw new Error('This page is for collector accounts.');
+      apiUser = user;
+      $('#view-title').textContent = `Welcome, ${user.full_name}`;
+      $('#view-sub').textContent = 'Review resident waste photos, segregation guidance, and pickup status.';
+      $('#collector-account-label').textContent = `Collector portal · ${user.division || 'approved account'}`;
+      $('#collector-welcome-name').textContent = `Welcome back, ${user.full_name}! Keep every collection sorted.`;
+      $('#collector-api-notice').style.display = 'flex';
+      return refreshApiRequests();
+    }).catch(error => {
+      console.error(error);
+      window.EcoTrackAuth.clearToken();
+      window.location.replace('login.html');
+    });
+    window.setInterval(() => {
+      if (apiUser) refreshApiRequests().catch(error => toast(`Could not refresh pickups: ${error.message}`));
+    }, 20000);
+  } else {
+    try {
+      refreshSharedRequests();
+      window.EcoTrackDemoRequests.subscribe(refreshSharedRequests);
+    } catch (error) {
+      console.error(error);
+      toast(`Could not load shared demo requests: ${error.message}`);
+    }
+  }
+
+  document.addEventListener('click', async e => {
     const demoRequestAction = e.target.closest('[data-demo-request-action]');
     if (demoRequestAction) {
       const messages = {
@@ -690,12 +801,47 @@
       };
       const [status, message] = messages[demoRequestAction.dataset.demoRequestAction];
       try {
-        window.EcoTrackDemoRequests.updateStatus(demoRequestAction.dataset.id, status, message, 'Collector');
-        refreshSharedRequests();
+        if (apiMode) {
+          await window.EcoTrackAPI.updatePickupStatus(demoRequestAction.dataset.id, status, message);
+          refreshApiRequests().catch(error => toast(`Status saved, but pickup list could not refresh: ${error.message}`));
+        } else {
+          window.EcoTrackDemoRequests.updateStatus(demoRequestAction.dataset.id, status, message, 'Collector');
+          refreshSharedRequests();
+        }
         toast(`${demoRequestAction.dataset.id} updated.`);
       } catch (error) {
         console.error(error);
         toast(`Could not update this request: ${error.message}`);
+      }
+      return;
+    }
+
+    const photoButton = e.target.closest('[data-photo-view]');
+    if (photoButton) {
+      photoButton.disabled = true;
+      try {
+        const image = await window.EcoTrackAPI.loadPickupPhoto(photoButton.dataset.photoView);
+        const imageUrl = URL.createObjectURL(image);
+        const preview = document.createElement('img');
+        preview.src = imageUrl;
+        preview.alt = 'Waste photo submitted with the pickup request';
+        preview.style.cssText = 'display:block;max-width:220px;max-height:220px;object-fit:contain;margin-top:.5rem;border-radius:8px';
+        photoButton.after(preview);
+      } catch (error) {
+        photoButton.disabled = false;
+        toast(`Could not load the waste photo: ${error.message}`);
+      }
+      return;
+    }
+
+    if (e.target.closest('[data-action="logout"]')) {
+      if (window.confirm('Log out of EcoTrack UG?')) {
+        if (apiMode) {
+          window.EcoTrackAuth.clearToken();
+          window.location.href = 'login.html';
+        } else {
+          toast('This is a demo dashboard. Sign in to use live pickup requests.');
+        }
       }
       return;
     }
@@ -764,7 +910,6 @@
       return;
     }
 
-    if (e.target.closest('[data-action="notifications"]')) toast('You have 5 collector updates.');
     if (e.target.closest('[data-action="help"]')) toast('Use the queue, route, and disposal views to complete the shift.');
     if (e.target.closest('[data-action="end-shift"]')) {
       if (window.confirm('End this shift?')) toast('Shift ended. Summary is ready.');

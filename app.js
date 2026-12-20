@@ -20,6 +20,17 @@
     setOpen(!nav.classList.contains('is-open'));
   });
 
+  const demoMenu = nav.querySelector('.nav-demo-menu');
+  document.addEventListener('click', e => {
+    if (demoMenu?.open && !demoMenu.contains(e.target)) demoMenu.open = false;
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && demoMenu?.open) {
+      demoMenu.open = false;
+      demoMenu.querySelector('summary').focus();
+    }
+  });
+
   // Close after choosing a destination
   nav.querySelectorAll('a').forEach(a =>
     a.addEventListener('click', () => setOpen(false))

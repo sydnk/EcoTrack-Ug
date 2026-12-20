@@ -46,6 +46,7 @@
       <div class="auth-role-tabs" role="tablist" aria-label="Sign-in role">
         <button type="button" class="auth-role-tab active" data-role="resident" role="tab" id="login-tab-resident" aria-selected="true" aria-controls="login-form" tabindex="0">Resident</button>
         <button type="button" class="auth-role-tab" data-role="collector" role="tab" id="login-tab-collector" aria-selected="false" aria-controls="login-form" tabindex="-1">Collector</button>
+        <button type="button" class="auth-role-tab" data-role="organization" role="tab" id="login-tab-organization" aria-selected="false" aria-controls="login-form" tabindex="-1">Organization</button>
         <button type="button" class="auth-role-tab" data-role="admin" role="tab" id="login-tab-admin" aria-selected="false" aria-controls="login-form" tabindex="-1">Admin / KCCA</button>
       </div>
 
@@ -58,7 +59,7 @@
         <div class="field">
           <label for="auth-password">Password</label>
           <div class="auth-password-wrap">
-            <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" aria-describedby="auth-error" minlength="4" required />
+            <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" aria-describedby="auth-error" minlength="12" required />
             <button type="button" id="toggle-password" aria-label="Show password" aria-pressed="false">Show</button>
           </div>
         </div>
@@ -148,8 +149,7 @@
     window.alert('Password recovery is not available in this interactive prototype.');
   });
 
-  // Form submission routing (Prototype logic)
-  $('#login-form').addEventListener('submit', e => {
+  $('#login-form').addEventListener('submit', async e => {
     e.preventDefault();
     const identity = $('#auth-identity');
     const password = $('#auth-password');
@@ -176,10 +176,16 @@
     }
 
     const btn = $('#auth-submit-btn');
+    const originalText = btn.textContent;
     btn.disabled = true;
     btn.textContent = 'Authenticating...';
-
-    setTimeout(() => {
+    try {
+      const result = await window.EcoTrackAuth.login({
+        identity: identity.value.trim(),
+        password: password.value,
+        role: currentRole
+      });
+      window.EcoTrackAuth.saveToken(result.access_token);
       try {
         if ($('#remember-me').checked) {
           localStorage.setItem('ecotrack_remembered_identity', identity.value.trim());
@@ -188,19 +194,24 @@
         }
       } catch (_) {}
 
-      // Route to the correct dashboard based on selected role
       if (currentRole === 'resident') {
-        window.location.href = 'resident.html';
+        window.location.href = 'resident-ai.html';
       } else if (currentRole === 'collector') {
-        window.location.href = 'collector.html';
+        window.location.href = 'collector-ai.html';
+      } else if (currentRole === 'organization') {
+        window.location.href = 'platform.html';
       } else {
-        // Admin doesn't have a full dashboard yet, route to platform prototype admin view
         window.location.href = 'platform.html#admin';
       }
-    }, 800);
+    } catch (requestError) {
+      error.textContent = requestError.message;
+      btn.disabled = false;
+      btn.textContent = originalText;
+    }
   });
 })();
 </script>
+<script src="auth-api.js"></script>
 <script src="chatbot.js"></script>
 </body>
 </html>
