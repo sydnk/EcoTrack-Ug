@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resident Dashboard — AI Pickup Demo | EcoTrack UG</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <style>
+    .ai-photo-panel { background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:1.25rem; margin:1.5rem 0; }
+    .ai-photo-actions { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; margin-top:.75rem; }
+    .ai-photo-input { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .ai-photo-input:focus-visible + label { outline:3px solid rgba(47,158,99,.3); outline-offset:3px; }
+    .ai-photo-preview { display:none; align-items:flex-start; gap:1rem; margin-top:1rem; }
+    .ai-photo-preview img { width:min(220px, 42%); max-height:220px; object-fit:cover; border-radius:var(--r-sm); border:1px solid var(--line); }
+    .ai-result { display:none; flex:1; min-width:200px; padding:1rem; border-radius:var(--r-sm); background:var(--leaf-soft); }
+    .ai-result-label { color:var(--g-700); font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+    .ai-result-value { color:var(--g-800); font-size:1.2rem; font-weight:700; margin:.25rem 0; }
+    .ai-demo-note { color:var(--muted); font-size:.78rem; line-height:1.5; margin-top:.4rem; }
+    .ai-manual-choice { margin-top:1rem; }
+    .welcome-ribbon { display:flex; align-items:center; justify-content:space-between; gap:1.25rem; padding:1.35rem 1.5rem; margin-bottom:1.5rem; border:1px solid #cfe6bd; border-radius:var(--r-md); background:linear-gradient(110deg,var(--leaf-soft),#f7fbf3); }
+    .welcome-ribbon-copy { display:flex; align-items:flex-start; gap:.9rem; }
+    .welcome-ribbon-icon { display:grid; place-items:center; flex:0 0 46px; width:46px; height:46px; border-radius:50%; background:#fff; font-size:1.4rem; }
+    .welcome-ribbon h2 { color:var(--g-800); font-size:1.1rem; margin:0 0 .3rem; }
+    .welcome-ribbon p { max-width:540px; color:var(--muted); font-size:.86rem; line-height:1.5; margin:0; }
+    .welcome-ribbon .btn { flex-shrink:0; white-space:nowrap; }
+    @media (max-width:600px) { .ai-photo-preview { flex-direction:column; } .ai-photo-preview img { width:100%; max-height:260px; } }
+    @media (max-width:600px) { .welcome-ribbon { align-items:flex-start; flex-direction:column; padding:1.15rem; } .welcome-ribbon .btn { width:100%; justify-content:center; } }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+        </svg>
+      </span>
+      <span>EcoTrack<span class="brand-suffix">UG</span></span>
+    </a>
+    <button class="menu-toggle" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html">The Platform</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="platform.html" class="btn btn-primary nav-cta">Try the demo ↗</a>
+    </nav>
+  </div>
+</header>
+
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <aside class="dash-sidebar" id="dash-sidebar">
+    <div class="dash-brand">
+      <span class="brand-mark" style="width:32px;height:32px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+      </span>
+      <div>
+        <div style="font-weight:700;font-size:.95rem;">EcoTrack UG</div>
+        <div style="font-size:.72rem;color:var(--muted);">Resident portal</div>
+      </div>
+    </div>
+    <ul class="dash-nav" id="dash-nav">
+      <li><a href="#home" class="active" data-view="home"><span class="icon">🏠</span> Home</a></li>
+      <li><a href="#schedule" data-view="schedule"><span class="icon"></span> Schedule Pickup</a></li>
+      <li><a href="#track" data-view="track"><span class="icon"></span> Track Pickup</a></li>
+      <li><a href="#history" data-view="history"><span class="icon"></span> History</a></li>
+      <li><a href="#map" data-view="map"><span class="icon">📍</span> Drop-off Map</a></li>
+      <li><a href="#profile" data-view="profile"><span class="icon">👤</span> Profile</a></li>
+      <li style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);"></li>
+            <li><a href="index.html"><span class="icon">🌐</span> Public site</a></li>
+    </ul>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="dash-main">
+
+    <!-- TOP BAR -->
+    <div class="dash-head">
+      <button class="dash-menu-toggle" id="dash-menu-toggle" type="button" aria-label="Open dashboard navigation" aria-expanded="false" aria-controls="dash-sidebar">☰</button>
+      <div>
+        <h1 id="view-title">Hello, Sarah 👋</h1>
+        <div class="sub" id="view-sub">Let's keep Kampala clean.</div>
+      </div>
+      <div class="dash-head-actions">
+        <button class="icon-btn" type="button" aria-label="Notifications" data-action="notifications">
+          🔔
+          <span class="badge">2</span>
+        </button>
+        <button class="icon-btn" type="button" aria-label="Help" data-action="help">❓</button>
+      </div>
+    </div>
+
+    <!-- ============ HOME VIEW ============ -->
+    <section class="view active" id="view-home">
+
+      <div class="welcome-ribbon">
+        <div class="welcome-ribbon-copy">
+          <div class="welcome-ribbon-icon" aria-hidden="true">♻️</div>
+          <div>
+            <h2>Welcome back, Sarah! Sort before you toss.</h2>
+            <p>Keep different types of waste separate before collection. It helps make sorting, recycling and responsible disposal easier.</p>
+          </div>
+        </div>
+        <a href="#schedule" class="btn btn-primary" data-view-link="schedule">Sort &amp; schedule a pickup →</a>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card primary">
+          <div>
+            <div class="stat-label">Total Waste Collected</div>
+            <div class="stat-value">12.4 kg</div>
+            <div class="stat-delta up">↑ 18% this month</div>
+          </div>
+          <div class="stat-icon"></div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Collections This Month</div>
+            <div class="stat-value">6</div>
+            <div class="stat-delta up">↑ 2 vs last month</div>
+          </div>
+          <div class="stat-icon">📦</div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Green Points</div>
+            <div class="stat-value">320</div>
+            <div class="stat-delta up">↑ 40 pts</div>
+          </div>
+          <div class="stat-icon">⭐</div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">CO₂e Avoided</div>
+            <div class="stat-value">5.8 kg</div>
+            <div class="stat-delta up">Modelled</div>
+          </div>
+          <div class="stat-icon">🌍</div>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom:1rem">Waste Categories</h3>
+      <div class="cat-grid" id="cat-grid">
+        <div class="cat-card" data-cat="organic">
+          <div class="cat-icon organic">🍃</div>
+          <h4>Organic</h4>
+          <p>Food waste, garden waste</p>
+        </div>
+        <div class="cat-card" data-cat="plastic">
+          <div class="cat-icon plastic">🧴</div>
+          <h4>Plastic</h4>
+          <p>Bottles, packaging, bags</p>
+        </div>
+        <div class="cat-card" data-cat="paper">
+          <div class="cat-icon paper">📄</div>
+          <h4>Paper</h4>
+          <p>Paper, cardboard, cartons</p>
+        </div>
+        <div class="cat-card" data-cat="glass">
+          <div class="cat-icon glass">🍾</div>
+          <h4>Glass</h4>
+          <p>Bottles, jars, broken glass</p>
+        </div>
+        <div class="cat-card" data-cat="metal">
+          <div class="cat-icon metal">🥫</div>
+          <h4>Metal</h4>
+          <p>Cans, foil, metal packaging</p>
+        </div>
+        <div class="cat-card" data-cat="ewaste">
+          <div class="cat-icon ewaste">💻</div>
+          <h4>E-Waste</h4>
+          <p>Devices, batteries, cables</p>
+        </div>
+      </div>
+
+      <h3 style="margin:2rem 0 1rem">Next Collection</h3>
+      <div class="history-item">
+        <div class="history-icon" style="background:var(--leaf-soft);color:var(--g-700);">🚛</div>
+        <div class="h-main">
+          <h4>Organic · 4.2 kg</h4>
+          <div class="h-meta">20 December 2026 · 08:00 – 10:00 AM · Nakawa</div>
+        </div>
+        <div class="h-right">
+          <span class="h-status status-scheduled">Scheduled</span>
+        </div>
+      </div>
+
+      <div style="margin-top:1.5rem">
+        <h3 style="margin-bottom:.75rem">Your live pickup requests</h3>
+        <p class="ai-demo-note" style="margin-bottom:.5rem">Demo sync works when both AI pages are open from the same localhost address in this browser.</p>
+        <div id="shared-request-status-list" class="history-list" aria-live="polite"></div>
+      </div>
+
+      <div style="margin-top:2rem">
+        <a href="#schedule" class="btn btn-primary" data-view-link="schedule">Schedule a Pickup →</a>
+      </div>
+    </section>
+
+    <!-- ============ SCHEDULE VIEW ============ -->
+    <section class="view" id="view-schedule">
+
+      <h2 style="margin-bottom:1.5rem">Schedule a Pickup</h2>
+
+      <div class="calendar">
+        <div class="cal-head">
+          <h3 id="cal-month">December 2026</h3>
+          <div class="cal-nav">
+            <button data-cal="prev">‹</button>
+            <button data-cal="next">›</button>
+          </div>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+
+      <h3 style="margin-bottom:.75rem">Select Time</h3>
+      <div class="time-grid" id="time-grid">
+        <div class="time-slot" data-time="08:00 - 10:00">08:00 – 10:00</div>
+        <div class="time-slot" data-time="10:00 - 12:00">10:00 – 12:00</div>
+        <div class="time-slot" data-time="13:00 - 15:00">13:00 – 15:00</div>
+        <div class="time-slot" data-time="15:00 - 17:00">15:00 – 17:00</div>
+      </div>
+
+      <h3 style="margin-bottom:.75rem">Address</h3>
+      <div class="address-card selected" data-addr="home">
+        <div class="address-icon">🏠</div>
+        <div>
+          <h4>Home</h4>
+          <p>Plot 12, Melati Road, Nakawa Division</p>
+        </div>
+      </div>
+      <div class="address-card" data-addr="work" style="margin-top:.75rem">
+        <div class="address-icon">🏢</div>
+        <div>
+          <h4>Work</h4>
+          <p>Office 4B, Kampala Road, Central Division</p>
+        </div>
+      </div>
+
+      <div class="ai-photo-panel">
+        <h3>Show us the waste</h3>
+        <p style="color:var(--muted);font-size:.86rem;margin-top:.35rem">Upload one clear photo of the items for this pickup. Keep different waste types in separate requests where possible.</p>
+        <div class="ai-photo-actions">
+          <input class="ai-photo-input" type="file" id="waste-photo" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-hint photo-error" />
+          <label for="waste-photo" class="btn btn-outline">Choose or take a photo</label>
+          <span id="photo-file-name" style="font-size:.82rem;color:var(--muted)">No photo selected</span>
+        </div>
+        <p class="ai-demo-note" id="photo-hint">JPG, PNG or WebP · up to 8 MB. Your image is only previewed in this prototype; it is not uploaded.</p>
+        <p id="photo-error" role="alert" style="display:none;color:var(--danger);font-size:.82rem;margin-top:.5rem"></p>
+        <div class="ai-photo-preview" id="photo-preview" aria-live="polite">
+          <img id="waste-photo-image" alt="Preview of the selected waste" />
+          <div class="ai-result" id="ai-result">
+            <div class="ai-result-label">Sample AI prediction</div>
+            <div class="ai-result-value"><span id="ai-category">Plastic</span> · <span id="ai-confidence">92%</span></div>
+            <p class="ai-demo-note">Example result for interface preview only. The CNN is not connected, and this is not an analysis of your photo.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="use-sample-suggestion" style="margin-top:.75rem">Use this sample suggestion</button>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="remove-waste-photo">Remove photo</button>
+        </div>
+      </div>
+
+      <h3 style="margin:1.5rem 0 .35rem">Confirm the waste type</h3>
+      <p style="color:var(--muted);font-size:.84rem;margin-bottom:.75rem">The sample suggestion is not a real AI result. Choose the correct type yourself, or change it if the suggestion is wrong.</p>
+      <div class="cat-grid" id="schedule-cats">
+        <div class="cat-card" data-cat="organic"><div class="cat-icon organic">🍃</div><h4>Organic</h4></div>
+        <div class="cat-card" data-cat="plastic"><div class="cat-icon plastic">🧴</div><h4>Plastic</h4></div>
+        <div class="cat-card" data-cat="paper"><div class="cat-icon paper">📄</div><h4>Paper</h4></div>
+        <div class="cat-card" data-cat="glass"><div class="cat-icon glass">🍾</div><h4>Glass</h4></div>
+        <div class="cat-card" data-cat="metal"><div class="cat-icon metal">🥫</div><h4>Metal</h4></div>
+        <div class="cat-card" data-cat="ewaste"><div class="cat-icon ewaste">💻</div><h4>E-Waste</h4></div>
+        <div class="cat-card" data-cat="mixed"><div class="cat-icon">♻️</div><h4>Mixed / Not sure</h4></div>
+      </div>
+      <p id="category-selection-status" class="ai-demo-note" aria-live="polite">No waste type selected yet.</p>
+
+      <div class="field" style="margin-top:1.5rem">
+        <label for="sched-notes">Notes (optional)</label>
+        <textarea id="sched-notes" placeholder="e.g. Large items, special handling, gate code…"></textarea>
+      </div>
+
+      <div style="margin-top:1.5rem;display:flex;gap:.75rem;flex-wrap:wrap">
+        <button class="btn btn-primary" id="confirm-schedule">Confirm Schedule →</button>
+        <button class="btn btn-outline" data-view-link="home">Cancel</button>
+      </div>
+
+      <div id="schedule-receipt" style="margin-top:1.5rem"></div>
+    </section>
+
+    <!-- ============ TRACK VIEW ============ -->
+    <section class="view" id="view-track">
+
+      <h2 style="margin-bottom:1.5rem">Track Your Pickup</h2>
+
+      <div class="map-box">
+        <div class="map-route">
+          <svg viewBox="0 0 400 380" preserveAspectRatio="none">
+            <path d="M 190 200 Q 160 160 145 125" stroke="#1a5d3a" stroke-width="3" fill="none" stroke-dasharray="6,4"/>
+          </svg>
+        </div>
+        <div class="map-pin user" title="Your home"></div>
+        <div class="map-pin driver" title="Collector en route"></div>
+        <div class="map-pin dropoff" title="Disposal point"></div>
+      </div>
+
+      <div style="background:var(--leaf-soft);border-radius:var(--r-md);padding:1rem;margin-top:1rem;display:flex;align-items:center;gap:.75rem">
+        <span style="font-size:1.5rem">🚛</span>
+        <div>
+          <div style="font-weight:700;color:var(--g-800)">Arriving in 12 min</div>
+          <div style="font-size:.82rem;color:var(--muted)">Budi Santoso · Waste Collection Driver</div>
+        </div>
+      </div>
+
+      <div class="driver-card" style="margin-top:1rem">
+        <div class="driver-avatar">BS</div>
+        <div class="driver-info">
+          <h4>Budi Santoso</h4>
+          <p>Collector ID: C-12 · 4.8★ rating</p>
+        </div>
+        <div class="driver-actions">
+          <button class="btn btn-outline btn-sm" type="button" data-action="call">📞 Call</button>
+          <button class="btn btn-outline btn-sm" type="button" data-action="message">💬 Message</button>
+        </div>
+      </div>
+
+      <h3 style="margin:2rem 0 1rem">Progress</h3>
+      <div class="progress-track">
+        <div class="progress-step done">
+          <div class="progress-dot">✓</div>
+          <div class="label">Assigned<br/><small style="color:var(--muted)">08:12</small></div>
+        </div>
+        <div class="progress-step active">
+          <div class="progress-dot">🚛</div>
+          <div class="label">On the way<br/><small style="color:var(--muted)">08:26</small></div>
+        </div>
+        <div class="progress-step">
+          <div class="progress-dot">3</div>
+          <div class="label">Arrived</div>
+        </div>
+        <div class="progress-step">
+          <div class="progress-dot">4</div>
+          <div class="label">Collected</div>
+        </div>
+      </div>
+
+      <div class="history-item">
+        <div class="history-icon" style="background:var(--leaf-soft);color:var(--g-700);">🍃</div>
+        <div class="h-main">
+          <h4>Organic · 4.2 kg</h4>
+          <div class="h-meta">Plot 12, Melati Road · Nakawa</div>
+        </div>
+        <div class="h-right">
+          <span class="h-status status-pending">In transit</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HISTORY VIEW ============ -->
+    <section class="view" id="view-history">
+
+      <h2 style="margin-bottom:1rem">History</h2>
+
+      <div class="filter-tabs" id="history-filters">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="pickup">Pickup</button>
+        <button class="filter-tab" data-filter="dropoff">Drop Off</button>
+      </div>
+
+      <div class="history-list" id="history-list">
+        <div class="history-item" data-type="pickup">
+          <div class="history-icon" style="background:#dbeafe;color:#1d4ed8">🧴</div>
+          <div class="h-main">
+            <h4>Plastic</h4>
+            <div class="h-meta">24 Sep 2026 · 08:00 AM</div>
+          </div>
+          <div class="h-right">
+            <div class="h-mass">2.5 kg</div>
+            <span class="h-status status-collected">Collected</span>
+          </div>
+        </div>
+        <div class="history-item" data-type="pickup">
+          <div class="history-icon" style="background:#e6f4d8;color:#3a7d1f">🍃</div>
+          <div class="h-main">
+            <h4>Organic</h4>
+            <div class="h-meta">20 Sep 2026 · 09:15 AM</div>
+          </div>
+          <div class="h-right">
+            <div class="h-mass">1.6 kg</div>
+            <span class="h-status status-collected">Collected</span>
+          </div>
+        </div>
+        <div class="history-item" data-type="pickup">
+          <div class="history-icon" style="background:#fef3c7;color:#b45309">📄</div>
+          <div class="h-main">
+            <h4>Paper</h4>
+            <div class="h-meta">15 Sep 2026 · 10:30 AM</div>
+          </div>
+          <div class="h-right">
+            <div class="h-mass">3.2 kg</div>
+            <span class="h-status status-collected">Collected</span>
+          </div>
+        </div>
+        <div class="history-item" data-type="dropoff">
+          <div class="history-icon" style="background:#ede9fe;color:#6d28d9">🍾</div>
+          <div class="h-main">
+            <h4>Glass · Dropped at Recycling Center Melati</h4>
+            <div class="h-meta">10 Sep 2026 · 02:45 PM</div>
+          </div>
+          <div class="h-right">
+            <div class="h-mass">1.1 kg</div>
+            <span class="h-status status-collected">Collected</span>
+          </div>
+        </div>
+        <div class="history-item" data-type="pickup">
+          <div class="history-icon" style="background:#e5e7eb;color:#4b5563">🥫</div>
+          <div class="h-main">
+            <h4>Metal</h4>
+            <div class="h-meta">05 Sep 2026 · 11:20 AM</div>
+          </div>
+          <div class="h-right">
+            <div class="h-mass">2.0 kg</div>
+            <span class="h-status status-collected">Collected</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MAP VIEW ============ -->
+    <section class="view" id="view-map">
+
+      <h2 style="margin-bottom:1rem">Drop-off Locations</h2>
+
+      <div class="field" style="margin-bottom:1rem">
+        <input type="search" class="search-input" id="map-search" placeholder="Search location…" />
+      </div>
+
+      <div class="filter-tabs" id="map-filters">
+        <button class="filter-tab active" data-mapfilter="all">All</button>
+        <button class="filter-tab" data-mapfilter="recycling">Recycling Center</button>
+        <button class="filter-tab" data-mapfilter="tps">TPS</button>
+        <button class="filter-tab" data-mapfilter="ewaste">E-Waste</button>
+      </div>
+
+      <div class="map-box" style="height:420px;margin-bottom:1.5rem">
+        <div class="map-pin dropoff" style="top:30%;left:25%"></div>
+        <div class="map-pin dropoff" style="top:50%;left:55%"></div>
+        <div class="map-pin dropoff" style="top:65%;left:35%"></div>
+        <div class="map-pin user" style="top:45%;left:45%"></div>
+      </div>
+
+      <div class="history-item location-card" data-location="recycling center melati nakawa" data-maptype="recycling">
+        <div class="history-icon" style="background:var(--leaf-soft);color:var(--g-700)">♻</div>
+        <div class="h-main">
+          <h4>Recycling Center Melati</h4>
+          <div class="h-meta">📍 1.2 km · 5 min · Jl. Melati No. 45, Nakawa</div>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" data-action="directions" data-place="Recycling Center Melati">Get Directions</button>
+      </div>
+
+      <div class="history-item location-card" data-location="tps kireka nakawa" data-maptype="tps" style="margin-top:.75rem">
+        <div class="history-icon" style="background:var(--clay-soft);color:var(--clay)">♻</div>
+        <div class="h-main">
+          <h4>TPS Kireka</h4>
+          <div class="h-meta">📍 3.4 km · 12 min · Kireka, Nakawa Division</div>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" data-action="directions" data-place="TPS Kireka">Get Directions</button>
+      </div>
+
+      <div class="history-item location-card" data-location="e-waste hub kampala central" data-maptype="ewaste" style="margin-top:.75rem">
+        <div class="history-icon" style="background:#fee2e2;color:#b91c1c">💻</div>
+        <div class="h-main">
+          <h4>E-Waste Hub Kampala</h4>
+          <div class="h-meta">📍 5.1 km · 18 min · Kampala Road, Central</div>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" data-action="directions" data-place="E-Waste Hub Kampala">Get Directions</button>
+      </div>
+    </section>
+
+    <!-- ============ PROFILE VIEW ============ -->
+    <section class="view" id="view-profile">
+
+      <div class="profile-card">
+        <div class="profile-avatar">SN</div>
+        <div class="profile-info">
+          <h2>Sarah Namusoke</h2>
+          <p>sarah.n@example.com · +256 7XX XXX XXX</p>
+        </div>
+        <div class="green-points">
+          <div class="lbl">Green Points</div>
+          <div class="pts">320</div>
+          <div class="lbl">Keep recycling!</div>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom:1rem">Settings</h3>
+      <div class="settings-list">
+        <div class="settings-item" role="button" tabindex="0" data-action="addresses">
+          <div class="s-icon">📍</div>
+          <div class="s-main">
+            <h4>My Addresses</h4>
+            <p>Manage pickup and drop-off locations</p>
+          </div>
+          <div class="chev">›</div>
+        </div>
+        <div class="settings-item" role="button" tabindex="0" data-action="notifications">
+          <div class="s-icon">🔔</div>
+          <div class="s-main">
+            <h4>Notifications</h4>
+            <p>Collection reminders and updates</p>
+          </div>
+          <div class="chev">›</div>
+        </div>
+        <div class="settings-item" role="button" tabindex="0" data-action="payment">
+          <div class="s-icon">💳</div>
+          <div class="s-main">
+            <h4>Payment Method</h4>
+            <p>Mobile Money · MTN</p>
+          </div>
+          <div class="chev">›</div>
+        </div>
+        <div class="settings-item" role="button" tabindex="0" data-action="language">
+          <div class="s-icon">🌐</div>
+          <div class="s-main">
+            <h4>Language</h4>
+            <p>English</p>
+          </div>
+          <div class="chev">›</div>
+        </div>
+        <div class="settings-item" role="button" tabindex="0" data-action="help">
+          <div class="s-icon">❓</div>
+          <div class="s-main">
+            <h4>Help & Support</h4>
+            <p>FAQ, contact us</p>
+          </div>
+          <div class="chev">›</div>
+        </div>
+        <div class="settings-item" role="button" tabindex="0" data-action="about">
+          <div class="s-icon">ℹ️</div>
+          <div class="s-main">
+            <h4>About</h4>
+            <p>App version 1.0.0</p>
+          </div>
+          <div class="chev">›</div>
+        </div>
+        <div class="settings-item" role="button" tabindex="0" data-action="logout" style="border-color:#f5c6c0;background:#fbe9e7;margin-top:.5rem">
+          <div class="s-icon" style="background:#fee2e2;color:#b91c1c">🚪</div>
+          <div class="s-main">
+            <h4 style="color:#b91c1c">Log Out</h4>
+            <p>Sign out of your account</p>
+          </div>
+          <div class="chev">›</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+<script src="chatbot.js"></script>
+<script src="demo-request-store.js"></script>
+<script>
+(function () {
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  /* ---------- View switching ---------- */
+  const TITLES = {
+    home:     ['Hello, Sarah 👋', "Let's keep Kampala clean."],
+    schedule: ['Schedule a Pickup', 'Choose date, time and waste type.'],
+    track:    ['Track Your Pickup', 'Live status of your active collection.'],
+    history:  ['History', 'All your past collections and drop-offs.'],
+    map:      ['Drop-off Locations', 'Find recycling centers and TPS near you.'],
+    profile:  ['Profile', 'Manage your account and preferences.']
+  };
+
+  function activateView(name) {
+    $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+    $$('#dash-nav a').forEach(a => a.classList.toggle('active', a.dataset.view === name));
+    const [t, s] = TITLES[name] || ['', ''];
+    $('#view-title').textContent = t;
+    $('#view-sub').textContent = s;
+    if (location.hash !== '#' + name) {
+      try { history.pushState({ view: name }, '', '#' + name); } catch (_) {}
+    }
+    window.scrollTo(0, 0);
+    closeDashboardNav();
+  }
+
+  $$('#dash-nav a[data-view]').forEach(a => {
+    a.addEventListener('click', e => { e.preventDefault(); activateView(a.dataset.view); });
+  });
+  $$('[data-view-link]').forEach(el => {
+    el.addEventListener('click', e => { e.preventDefault(); activateView(el.dataset.viewLink); });
+  });
+  document.addEventListener('click', e => {
+    const link = e.target.closest('[data-view-link]');
+    if (link) {
+      e.preventDefault();
+      activateView(link.dataset.viewLink);
+    }
+  });
+
+  const initial = location.hash.replace('#', '');
+  if (TITLES[initial]) activateView(initial);
+  window.addEventListener('popstate', () => {
+    const name = location.hash.replace('#', '');
+    if (TITLES[name]) activateView(name);
+  });
+
+  /* ---------- Mobile dashboard navigation ---------- */
+  const dashSidebar = $('#dash-sidebar');
+  const dashMenu = $('#dash-menu-toggle');
+  function closeDashboardNav() {
+    dashSidebar.classList.remove('open');
+    dashMenu.setAttribute('aria-expanded', 'false');
+  }
+  dashMenu.addEventListener('click', () => {
+    const open = !dashSidebar.classList.contains('open');
+    dashSidebar.classList.toggle('open', open);
+    dashMenu.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeDashboardNav();
+  });
+  window.matchMedia('(min-width: 901px)').addEventListener('change', e => {
+    if (e.matches) closeDashboardNav();
+  });
+
+  /* ---------- Category selection ---------- */
+  let scheduleCategorySource = 'manual';
+  function selectCategory(c, source) {
+    const parent = c.parentElement;
+    parent.querySelectorAll('.cat-card').forEach(x => x.classList.remove('selected'));
+    c.classList.add('selected');
+    parent.querySelectorAll('.cat-card').forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+    if (parent.id === 'schedule-cats') {
+      scheduleCategorySource = source === 'sample' ? 'sample' : 'manual';
+      const categoryName = c.querySelector('h4').textContent;
+      $('#category-selection-status').textContent = source === 'sample'
+        ? `You confirmed the sample suggestion: ${categoryName}.`
+        : `Selected by you: ${categoryName}.`;
+    }
+  }
+
+  $$('.cat-card').forEach(c => {
+    c.setAttribute('role', 'button');
+    c.setAttribute('tabindex', '0');
+    c.addEventListener('click', () => selectCategory(c));
+    c.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectCategory(c); }
+    });
+  });
+
+  /* ---------- Waste photo preview (CNN placeholder) ---------- */
+  const photoInput = $('#waste-photo');
+  let photoPreviewUrl = null;
+  function clearWastePhoto() {
+    if (photoPreviewUrl) URL.revokeObjectURL(photoPreviewUrl);
+    photoPreviewUrl = null;
+    photoInput.value = '';
+    $('#waste-photo-image').removeAttribute('src');
+    $('#photo-preview').style.display = 'none';
+    $('#ai-result').style.display = 'none';
+    $('#photo-file-name').textContent = 'No photo selected';
+  }
+
+  photoInput.addEventListener('change', () => {
+    const file = photoInput.files && photoInput.files[0];
+    $('#photo-error').style.display = 'none';
+    if (!file) return;
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      $('#photo-error').textContent = 'Please choose a JPG, PNG or WebP image.';
+      $('#photo-error').style.display = 'block';
+      clearWastePhoto();
+      return;
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      $('#photo-error').textContent = 'This image is larger than 8 MB. Choose a smaller image.';
+      $('#photo-error').style.display = 'block';
+      clearWastePhoto();
+      return;
+    }
+    if (photoPreviewUrl) URL.revokeObjectURL(photoPreviewUrl);
+    photoPreviewUrl = URL.createObjectURL(file);
+    $('#waste-photo-image').src = photoPreviewUrl;
+    $('#photo-preview').style.display = 'flex';
+    $('#ai-result').style.display = 'block';
+    $('#photo-file-name').textContent = file.name;
+    $('#category-selection-status').textContent = 'Review the sample suggestion, confirm it, or choose another type below.';
+  });
+  $('#remove-waste-photo').addEventListener('click', clearWastePhoto);
+  $('#use-sample-suggestion').addEventListener('click', () => {
+    selectCategory($('#schedule-cats .cat-card[data-cat="plastic"]'), 'sample');
+  });
+
+  /* ---------- Calendar ---------- */
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const currentToday = new Date(today);
+  let calDate = new Date(today.getFullYear(), today.getMonth(), 1);
+  let selectedDay = today.getDate();
+
+  function renderCalendar() {
+    const year = calDate.getFullYear();
+    const month = calDate.getMonth();
+    $('#cal-month').textContent = `${MONTHS[month]} ${year}`;
+
+    const first = new Date(year, month, 1);
+    const last = new Date(year, month + 1, 0);
+    const startDow = first.getDay();
+    const daysInMonth = last.getDate();
+    const prevDays = new Date(year, month, 0).getDate();
+    let html = DOW.map(d => `<div class="cal-dow">${d}</div>`).join('');
+
+    // previous month tail
+    for (let i = startDow - 1; i >= 0; i--) {
+      html += `<button class="cal-day other">${prevDays - i}</button>`;
+    }
+    // current month
+    for (let d = 1; d <= daysInMonth; d++) {
+      const date = new Date(year, month, d);
+      const isPast = date < currentToday;
+      const isToday = currentToday.getDate() === d && currentToday.getMonth() === month && currentToday.getFullYear() === year;
+      const isSel = d === selectedDay;
+      html += `<button type="button" class="cal-day${isToday ? ' today' : ''}${isSel ? ' selected' : ''}" data-day="${d}"${isPast ? ' disabled aria-disabled="true" title="Past date"' : ''}>${d}</button>`;
+    }
+    // next month head
+    const totalCells = startDow + daysInMonth;
+    const tail = (7 - (totalCells % 7)) % 7;
+    for (let i = 1; i <= tail; i++) {
+      html += `<button class="cal-day other">${i}</button>`;
+    }
+
+    $('#cal-grid').innerHTML = html;
+
+    $$('#cal-grid .cal-day:not(.other)').forEach(b => {
+      b.addEventListener('click', () => {
+        selectedDay = parseInt(b.dataset.day, 10);
+        renderCalendar();
+      });
+    });
+  }
+
+  $('[data-cal="prev"]').addEventListener('click', () => {
+    const previous = new Date(calDate.getFullYear(), calDate.getMonth() - 1, 1);
+    const currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    if (previous < currentMonth) return;
+    calDate.setMonth(calDate.getMonth() - 1);
+    selectedDay = calDate.getMonth() === today.getMonth() && calDate.getFullYear() === today.getFullYear()
+      ? today.getDate()
+      : 1;
+    renderCalendar();
+  });
+  $('[data-cal="next"]').addEventListener('click', () => {
+    calDate.setMonth(calDate.getMonth() + 1);
+    selectedDay = calDate.getMonth() === today.getMonth() && calDate.getFullYear() === today.getFullYear()
+      ? today.getDate()
+      : 1;
+    renderCalendar();
+  });
+  renderCalendar();
+
+  /* ---------- Time slots ---------- */
+  $$('.time-slot').forEach(s => {
+    s.setAttribute('role', 'button');
+    s.setAttribute('tabindex', '0');
+    const selectTime = () => {
+      $$('.time-slot').forEach(x => x.classList.remove('selected'));
+      s.classList.add('selected');
+      $$('.time-slot').forEach(x => x.setAttribute('aria-pressed', String(x === s)));
+    };
+    s.addEventListener('click', selectTime);
+    s.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectTime(); }
+    });
+  });
+
+  /* ---------- Address selection ---------- */
+  $$('.address-card').forEach(a => {
+    a.setAttribute('role', 'button');
+    a.setAttribute('tabindex', '0');
+    const selectAddress = () => {
+      $$('.address-card').forEach(x => x.classList.remove('selected'));
+      a.classList.add('selected');
+      $$('.address-card').forEach(x => x.setAttribute('aria-pressed', String(x === a)));
+    };
+    a.addEventListener('click', selectAddress);
+    a.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectAddress(); }
+    });
+  });
+
+  /* ---------- Shared demo request status ---------- */
+  const requestStatusLabels = {
+    pending: ['Pending', 'status-pending'],
+    assigned: ['Collector accepted', 'status-scheduled'],
+    collected: ['Collected', 'status-collected'],
+    issue: ['Needs attention', 'status-missed']
+  };
+  const requestIcons = {
+    organic: '🍃', plastic: '🧴', paper: '📄', glass: '🍾',
+    metal: '🥫', ewaste: '💻', mixed: '♻️'
+  };
+
+  function renderResidentRequests(requests) {
+    const list = $('#shared-request-status-list');
+    if (!list) return;
+    if (!requests) requests = window.EcoTrackDemoRequests.getAll();
+    if (!requests.length) {
+      list.innerHTML = '<div class="notice"><span class="n-icon">ℹ</span><span>Pickup requests you make here will appear with live collector updates.</span></div>';
+      return;
+    }
+
+    list.innerHTML = requests.map(request => {
+      const [statusLabel, statusClass] = requestStatusLabels[request.status] || ['Status update', 'status-pending'];
+      const latestUpdate = request.updates && request.updates[request.updates.length - 1];
+      const collectorMessage = latestUpdate && latestUpdate.actor === 'Collector'
+        ? `<div class="h-meta">Collector update: ${esc(latestUpdate.message)}</div>`
+        : '';
+      const confidence = request.sampleConfidence !== null && request.sampleConfidence !== undefined
+        ? `<div class="h-meta">Sample AI score: ${esc(request.sampleConfidence)}% · demo only</div>`
+        : '<div class="h-meta">Waste type selected manually</div>';
+      return `
+        <div class="history-item">
+          <div class="history-icon" style="background:var(--leaf-soft);color:var(--g-700)">${requestIcons[request.categoryCode] || '♻️'}</div>
+          <div class="h-main">
+            <h4>${esc(request.id)} · ${esc(request.category)}</h4>
+            <div class="h-meta">${esc(request.location)} · ${esc(request.date)} · ${esc(request.time)}</div>
+            ${confidence}
+            ${request.notes ? `<div class="h-meta">Your note: ${esc(request.notes)}</div>` : ''}
+            ${collectorMessage}
+          </div>
+          <div class="h-right"><span class="h-status ${statusClass}">${statusLabel}</span></div>
+        </div>`;
+    }).join('');
+  }
+
+  try {
+    renderResidentRequests();
+    window.EcoTrackDemoRequests.subscribe(renderResidentRequests);
+  } catch (error) {
+    console.error(error);
+    toast(`Could not load demo pickup requests: ${error.message}`);
+  }
+
+  /* ---------- Schedule confirm ---------- */
+  $('#confirm-schedule').addEventListener('click', () => {
+    const cat = $('#schedule-cats .cat-card.selected');
+    const time = $('.time-slot.selected');
+    if (!photoInput.files || !photoInput.files.length) {
+      toast('Please add a photo of the waste before continuing.');
+      photoInput.focus();
+      return;
+    }
+    if (!cat || !time) {
+      toast('Please confirm a waste type and select a time slot.');
+      return;
+    }
+    const catName = cat.querySelector('h4').textContent;
+    const addr = $('.address-card.selected p').textContent;
+    const dateStr = `${selectedDay} ${MONTHS[calDate.getMonth()]} ${calDate.getFullYear()}`;
+    let request;
+    try {
+      request = window.EcoTrackDemoRequests.create({
+        residentName: 'Sarah',
+        location: addr,
+        category: catName,
+        categoryCode: cat.dataset.cat,
+        date: dateStr,
+        time: time.textContent.trim(),
+        imageName: photoInput.files[0].name,
+        sampleConfidence: scheduleCategorySource === 'sample'
+          ? parseInt($('#ai-confidence').textContent, 10)
+          : null,
+        notes: $('#sched-notes').value.trim()
+      });
+    } catch (error) {
+      console.error(error);
+      toast(`Could not save this demo request: ${error.message}`);
+      return;
+    }
+
+    $('#schedule-receipt').innerHTML = `
+      <div class="notice" style="background:var(--leaf-soft);border-color:#cfe6bd">
+        <span class="n-icon">✓</span>
+        <span><strong>Pickup scheduled!</strong><br>
+        ${esc(catName)} · ${esc(time.textContent)} · ${esc(dateStr)}<br>
+        Photo: ${esc(photoInput.files[0].name)}<br>
+        Address: ${esc(addr)}<br>
+        Request ID: ${esc(request.id)} · Status: Pending<br><br>
+        <a href="#track" data-view-link="track" style="color:var(--g-700);font-weight:600">Track your pickup →</a></span>
+      </div>`;
+
+    renderResidentRequests();
+    toast('Pickup confirmed. You can track it in the Track view.');
+  });
+
+  /* ---------- History filter ---------- */
+  $$('#history-filters .filter-tab').forEach(t => {
+    t.addEventListener('click', () => {
+      $$('#history-filters .filter-tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      const f = t.dataset.filter;
+      $$('#history-list .history-item').forEach(i => {
+        i.style.display = (f === 'all' || i.dataset.type === f) ? 'flex' : 'none';
+      });
+    });
+  });
+
+  /* ---------- Map search and filters ---------- */
+  let mapFilter = 'all';
+  function applyMapFilters() {
+    const query = ($('#map-search')?.value || '').trim().toLowerCase();
+    $$('.location-card').forEach(card => {
+      const matchesType = mapFilter === 'all' || card.dataset.maptype === mapFilter;
+      const matchesSearch = !query || card.dataset.location.includes(query);
+      card.style.display = matchesType && matchesSearch ? 'flex' : 'none';
+    });
+  }
+  $$('#map-filters .filter-tab').forEach(t => {
+    t.addEventListener('click', () => {
+      $$('#map-filters .filter-tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      mapFilter = t.dataset.mapfilter;
+      applyMapFilters();
+    });
+  });
+  $('#map-search')?.addEventListener('input', applyMapFilters);
+
+  /* ---------- Prototype action feedback ---------- */
+  document.addEventListener('click', e => {
+    const actionElement = e.target.closest('[data-action]');
+    if (!actionElement) return;
+    const action = actionElement.dataset.action;
+    const messages = {
+      notifications: 'You have 2 new collection updates.',
+      help: 'Support is available through the Help & Support settings.',
+      call: 'Calling Budi Santoso…',
+      message: 'Opening your message with Budi Santoso…',
+      addresses: 'Address management is ready for your saved locations.',
+      payment: 'Your payment method is MTN Mobile Money.',
+      language: 'The dashboard is currently set to English.',
+      about: 'EcoTrack UG resident portal — version 1.0.0.',
+      directions: `Directions to ${actionElement.dataset.place || 'the selected location'} are ready.`
+    };
+    if (action === 'logout') {
+      if (window.confirm('Log out of EcoTrack UG?')) {
+        toast('Logged out of the demo.');
+      }
+      return;
+    }
+    if (messages[action]) toast(messages[action]);
+  });
+
+  $$('.settings-item[role="button"]').forEach(item => {
+    item.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        item.click();
+      }
+    });
+  });
+
+  /* ---------- Toast ---------- */
+  let toastTimer;
+  function toast(msg) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+  }
+  window.toast = toast;
+})();
+</script>
+</body>
+</html>
